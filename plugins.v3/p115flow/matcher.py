@@ -137,6 +137,7 @@ def evaluate(
     missing: Iterable[int],
     prefer: Sequence[str] = ("4K", "1080P"),
     year: Optional[str] = None,
+    max_tier: Optional[int] = None,
 ) -> Optional[Scored]:
     """给单个候选打分；不匹配返回 None。"""
     title = candidate.title or ""
@@ -187,6 +188,9 @@ def evaluate(
         score -= 5
 
     tier, quality = _quality_rank(title, prefer)
+    # 已有集是 4K 时，1080p 源不再用来补集，避免同一部剧画质混杂
+    if max_tier is not None and tier < 50 and tier > max_tier:
+        return None
     if tier < 50:
         score += max(0, 30 - 10 * tier)
         reasons.append(f"画质:{quality}")
@@ -214,6 +218,7 @@ def pick(
     prefer: Sequence[str] = ("4K", "1080P"),
     year: Optional[str] = None,
     limit: int = 5,
+    max_tier: Optional[int] = None,
 ) -> List[Scored]:
     """评估并按分数排序，按 URL 去重，返回前 ``limit`` 个。"""
     scored: List[Scored] = []
@@ -221,7 +226,7 @@ def pick(
     for candidate in candidates:
         if not candidate.url or candidate.url in seen:
             continue
-        result = evaluate(candidate, names, season, missing, prefer, year)
+        result = evaluate(candidate, names, season, missing, prefer, year, max_tier=max_tier)
         if result is None:
             continue
         seen.add(candidate.url)

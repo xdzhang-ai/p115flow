@@ -181,14 +181,24 @@ class SyncService:
         return f"{root}/{candidates[0]}"
 
     def _local_root(self, cloud_dir: str) -> Optional[Path]:
-        """把 115 目录映射回本地根目录（取最长前缀）。"""
+        """把 115 目录映射回本地根目录（取最长前缀）。
+
+        映射的本地侧写绝对路径时直接使用；写相对路径时以 ``strm_local_root`` 为根。
+        """
         best: Optional[Tuple[str, str]] = None
         for local_root, cloud_root in self._mappings():
             root = cloud_root.rstrip("/")
             if cloud_dir == root or cloud_dir.startswith(root + "/"):
                 if best is None or len(root) > len(best[1]):
                     best = (local_root, root)
-        return Path(best[0]) if best else None
+        if best is None:
+            return None
+        local = best[0]
+        if not local.startswith("/"):
+            base = str(self._config.get("strm_local_root") or "").rstrip("/")
+            if base:
+                return Path(base) / local
+        return Path(local)
 
     def _ensure_strms(
         self,
@@ -256,6 +266,23 @@ class SyncService:
             refresh_media_servers(dirs, list(names), self._logger)
         except Exception as exc:  # noqa: BLE001
             self._logger.warning(f"p115flow 刷新媒体库失败：{exc}")
+
+    def _existing_quality_tier(self, names: Iterable[str]) -> Optional[int]:
+        """从已有文件名推断当前画质档位（0=2160p，1=1080p，2=720p）。"""
+        best: Optional[int] = None
+        for name in names:
+            lower = str(name).lower()
+            if any(w in lower for w in ("2160p", "4k", "uhd")):
+                tier = 0
+            elif any(w in lower for w in ("1080p", "1080i")):
+                tier = 1
+            elif "720p" in lower:
+                tier = 2
+            else:
+                continue
+            if best is None or tier < best:
+                best = tier
+        return best
 
     def _search(self, keyword: str, kinds: Tuple[str, ...]) -> List[Candidate]:
         """搜索并转成候选；kinds 决定要 115 分享还是磁力/电驴。"""
@@ -364,6 +391,7 @@ class SyncService:
 
         cloud_dir = self._find_show_dir(title, year)
         local_names = self._walk_files(cloud_dir) if cloud_dir else []
+        min_tier = self._existing_quality_tier(local_names) if self._config.get("strict_quality") else None
         plan = build_plan(
             tmdb_id=int(media_id),
             season=int(season),
@@ -390,6 +418,7 @@ class SyncService:
             prefer=self._prefer(),
             year=year,
             limit=int(self._config.get("max_transfer_per_run") or 5),
+            max_tier=min_tier,
         )
 
         target_cid = self.p115.resolve_cid(target_dir, create=True)

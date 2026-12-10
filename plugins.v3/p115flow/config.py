@@ -32,6 +32,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "pansou_result_limit": 30,
     "pansou_timeout": 45,
     "quality_prefer": ["4K", "1080P"],
+    "strict_quality": True,
     # 网盘
     "p115_cookie": "",
     "transfer_root": "/电影",
@@ -141,6 +142,7 @@ def _tab_search(config: Dict[str, Any]) -> List[dict]:
         ),
         _row(_textarea("pansou_channels", "搜索频道白名单", "每行一个频道名，留空表示不限制")),
         _row(_text("quality_prefer", "画质偏好", "逗号分隔，例：4K,1080P")),
+        _row(_switch("strict_quality", "画质不降级", "已有 4K 时不再用 1080P 补集，避免同一部剧画质混杂")),
     ]
 
 
@@ -158,7 +160,7 @@ def _tab_netdisk(config: Dict[str, Any]) -> List[dict]:
 def _tab_strm(config: Dict[str, Any]) -> List[dict]:
     return [
         _row(
-            _text("strm_local_root", "STRM 根目录 *", "MoviePilot 容器内可写路径"),
+            _text("strm_local_root", "STRM 根目录", "目录映射写相对路径时以此为根；写绝对路径则以映射为准"),
             _text("moviepilot_address", "MoviePilot 地址 *", "例：http://your-host:port", "http://your-host:port"),
         ),
         _row(_textarea("path_mappings", "目录映射", "每行：本地目录#115目录，例：/library/国剧#/电影/国剧")),
