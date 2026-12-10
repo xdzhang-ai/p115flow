@@ -223,12 +223,28 @@ class P115:
 
     # ---------- 离线 ----------
 
-    def add_offline(self, urls: Iterable[str], target_cid: int) -> Dict[str, Any]:
-        """提交离线（云下载）任务，需 115 会员。"""
-        payload = {"urls": "\n".join(str(u) for u in urls if u), "wp_path_id": target_cid}
-        resp = self._call(self.client.clouddownload_task_add_url, payload)
-        if not (resp or {}).get("state", True):
-            raise P115Error(f"离线提交失败: {(resp or {}).get('error')}")
+    def add_offline(self, url: str, target_cid: int, savepath: str = "") -> Dict[str, Any]:
+        """提交单条离线（云下载）任务，需 115 会员。
+
+        :param url: HTTP/HTTPS/FTP/磁力/电驴链接
+        :param target_cid: 保存目录 cid
+        :param savepath: 目录下相对路径（可空）
+        """
+        url = str(url or "").strip()
+        if not url:
+            raise P115Error("离线链接为空")
+        payload: Dict[str, Any] = {"url": url, "wp_path_id": target_cid}
+        if savepath:
+            payload["savepath"] = savepath
+        resp = self._call(self.client.clouddownload_task_add_url, payload) or {}
+        if not resp.get("state"):
+            detail = (
+                resp.get("error_msg")
+                or (resp.get("data") or {}).get("error_msg")
+                or resp.get("error")
+                or "未知原因"
+            )
+            raise P115Error(f"离线提交失败: {detail}")
         return resp
 
     def offline_task(self, task_id: str) -> Dict[str, Any]:

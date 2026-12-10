@@ -10,18 +10,19 @@ import json
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 @dataclass
 class ShareLink:
-    """一条 115 分享链接。"""
+    """一条网盘分享或离线链接（115 分享 / 磁力 / 电驴）。"""
 
     title: str
     url: str
     password: str
     channel: str
     published_at: str
+    kind: str = "115"
 
     def as_dict(self) -> Dict[str, Any]:
         return {
@@ -30,6 +31,7 @@ class ShareLink:
             "password": self.password,
             "channel": self.channel,
             "published_at": self.published_at,
+            "kind": self.kind,
         }
 
 
@@ -50,8 +52,17 @@ class Pansou:
         self._timeout = max(5, min(int(timeout or 45), 120))
         self._channels = [c for c in (channels or []) if str(c).strip()]
 
-    def search(self, keyword: str, limit: int = 30, refresh: bool = False) -> List[ShareLink]:
-        """按关键词搜索，仅返回 115 分享。"""
+    def search(
+        self,
+        keyword: str,
+        limit: int = 30,
+        refresh: bool = False,
+        kinds: Tuple[str, ...] = ("115",),
+    ) -> List[ShareLink]:
+        """按关键词搜索，返回指定类型的链接（默认只要 115 分享）。
+
+        :param kinds: 允许的链接类型，如 ``("115",)``、``("115", "magnet", "ed2k")``
+        """
         keyword = (keyword or "").strip()
         if not keyword:
             return []
@@ -71,6 +82,7 @@ class Pansou:
         except json.JSONDecodeError as exc:
             raise PansouError(f"搜索响应不是合法 JSON: {str(exc)[:80]}") from exc
 
+        wanted = {str(k).lower() for k in kinds}
         results = ((doc or {}).get("data") or {}).get("results") or []
         links: List[ShareLink] = []
         for item in results:
@@ -78,10 +90,17 @@ class Pansou:
             published = str(item.get("datetime") or "")[:10]
             channel = str(item.get("channel") or "")
             for link in item.get("links") or []:
-                if str(link.get("type") or "").lower() != "115":
+                kind = str(link.get("type") or "").lower()
+                if kind not in wanted:
                     continue
                 url = str(link.get("url") or "").strip()
-                if "115" not in url:
+                if not url:
+                    continue
+                if kind == "115" and "115" not in url:
+                    continue
+                if kind == "magnet" and not url.startswith("magnet:"):
+                    continue
+                if kind == "ed2k" and not url.startswith("ed2k:"):
                     continue
                 links.append(
                     ShareLink(
@@ -90,6 +109,7 @@ class Pansou:
                         password=str(link.get("password") or ""),
                         channel=channel,
                         published_at=published,
+                        kind=kind,
                     )
                 )
                 if len(links) >= max(1, int(limit)):

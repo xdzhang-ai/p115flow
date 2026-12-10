@@ -49,6 +49,7 @@ class Candidate:
     password: str = ""
     channel: str = ""
     published_at: str = ""
+    kind: str = "115"
 
     def as_dict(self) -> dict:
         return {
@@ -57,6 +58,7 @@ class Candidate:
             "password": self.password,
             "channel": self.channel,
             "published_at": self.published_at,
+            "kind": self.kind,
         }
 
 

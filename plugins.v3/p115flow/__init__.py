@@ -11,6 +11,18 @@ from __future__ import annotations
 import threading
 from typing import Any, Dict, List, Optional, Tuple
 
+def _read_plugin_version() -> str:
+    """版本以 package.json 为单一来源，避免类属性和清单不一致。"""
+    try:
+        import json
+        from pathlib import Path
+
+        data = json.loads((Path(__file__).parent / "package.json").read_text(encoding="utf-8"))
+        return str(data.get("version") or "1.1.0")
+    except Exception:  # noqa: BLE001
+        return "1.1.0"
+
+
 from . import compat115  # noqa: F401  必须在任何 p115client 导入之前
 
 compat115.ensure()
@@ -40,7 +52,7 @@ class P115Flow(_PluginBase):
         "附带 115 存储驱动（可开关）"
     )
     plugin_icon = ""
-    plugin_version = "1.0.0"
+    plugin_version = _read_plugin_version()
     plugin_author = "xdzhang-ai"
     author_url = "https://github.com/xdzhang-ai"
     plugin_config_prefix = "p115flow_"

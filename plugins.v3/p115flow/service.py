@@ -1,13 +1,15 @@
-"""同步流程编排：订阅 → 缺集 → 搜索 → 转存 → STRM。
+"""同步流程编排：订阅 → 缺集/已有 → 搜索 → 转存或离线 → STRM。
 
-设计要点：
-- 宿主侧只读（订阅数据、TMDB、媒体服务器）
-- 所有失败只记日志与历史，不向上抛
-- 幂等：同一分享 code 只转存一次
+两类订阅分开处理：
+- 电视剧：按季集计算缺失，只转缺失集
+- 电影：没有季集概念，按「是否已有正片文件」判断，转存/离线整部
+
+所有失败只记日志与历史，不向上抛；单轮只处理有限个候选，避免风控。
 """
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -20,6 +22,12 @@ from .planner import PlanResult, build_plan
 from .strm import StrmError, build_content, map_cloud_to_local, parse_mappings, write_strm
 from .store import Store
 
+#: 视为正片的扩展名
+VIDEO_EXT = {".mkv", ".mp4", ".ts", ".avi", ".m2ts", ".rmvb", ".mov", ".wmv", ".flv", ".iso", ".mpg"}
+
+#: 明显不是正片的文件名片段
+_SAMPLE_HINTS = ("sample", "trailer", "预告", "花絮", "样片")
+
 
 @dataclass
 class SyncReport:
@@ -28,6 +36,7 @@ class SyncReport:
     scanned: int = 0
     planned: int = 0
     transferred: int = 0
+    offlined: int = 0
     skipped: int = 0
     failed: int = 0
     details: List[Dict[str, Any]] = field(default_factory=list)
@@ -40,6 +49,7 @@ class SyncReport:
             "scanned": self.scanned,
             "planned": self.planned,
             "transferred": self.transferred,
+            "offlined": self.offlined,
             "skipped": self.skipped,
             "failed": self.failed,
             "details": self.details[:50],
@@ -80,7 +90,19 @@ class SyncService:
             raw = [part.strip() for part in raw.replace("\n", ",").split(",")]
         return [str(item).strip() for item in raw if str(item).strip()]
 
-    # ---------- 工具 ----------
+    def _transfer_root(self) -> str:
+        return str(self._config.get("transfer_root") or "/").rstrip("/") or "/"
+
+    def _prefer(self) -> Tuple[str, ...]:
+        raw = self._config.get("quality_prefer") or ("4K", "1080P")
+        if isinstance(raw, str):
+            raw = [p.strip() for p in raw.split(",") if p.strip()]
+        return tuple(raw)
+
+    def _mappings(self) -> List[Tuple[str, str]]:
+        return parse_mappings(str(self._config.get("path_mappings") or ""))
+
+    # ---------- 基础操作 ----------
 
     def _walk_files(self, cloud_dir: str, depth: int = 2) -> List[str]:
         """递归收集目录下文件名（默认两层，够覆盖 剧名/季/集 结构）。"""
@@ -100,60 +122,156 @@ class SyncService:
                 names.append(item["name"])
         return names
 
-    def _show_dir(self, title: str, year: Optional[str]) -> Optional[str]:
-        """按名称在 transfer_root 下找到剧集目录。"""
-        root = str(self._config.get("transfer_root") or "/")
+    def _walk_entries(self, cloud_dir: str, depth: int = 2) -> List[Dict[str, Any]]:
+        """递归收集目录下的文件条目（含 pickcode 与大小）。"""
+        entries: List[Dict[str, Any]] = []
+        queue: List[Tuple[str, int]] = [(cloud_dir, 0)]
+        while queue:
+            path, level = queue.pop(0)
+            try:
+                items = self.p115.list_dir(path)
+            except P115Error:
+                continue
+            for item in items:
+                if item["is_dir"]:
+                    if level < depth:
+                        queue.append((f"{path.rstrip('/')}/{item['name']}", level + 1))
+                    continue
+                entries.append({**item, "dir": path})
+            continue
+        return entries
+
+    def _find_show_dir(self, title: str, year: Optional[str]) -> Optional[str]:
+        """在 transfer_root 下按名称找已存在的剧集/电影目录。"""
+        root = self._transfer_root()
         try:
             items = self.p115.list_dir(root)
         except P115Error:
             return None
+        candidates = []
         for item in items:
             if not item["is_dir"]:
                 continue
             name = item["name"]
             if title and title in name:
-                if year and str(year) in name:
-                    return f"{root.rstrip('/')}/{name}"
-                return f"{root.rstrip('/')}/{name}"
-        return None
+                candidates.append(name)
+        if not candidates:
+            return None
+        if year:
+            for name in candidates:
+                if str(year) in name:
+                    return f"{root}/{name}"
+        return f"{root}/{candidates[0]}"
 
-    def _mappings(self) -> List[Tuple[str, str]]:
-        return parse_mappings(str(self._config.get("path_mappings") or ""))
-
-    def _write_strms(self, files: Iterable[Dict[str, Any]], cloud_dir: str) -> int:
-        """为转存后的文件写 STRM，返回写入数量。"""
+    def _ensure_strms(self, cloud_dir: str, only_new: bool = True) -> int:
+        """给目录内视频补写 STRM，返回新写入数量。"""
         base = str(self._config.get("moviepilot_address") or "")
-        mappings = self._mappings()
-        local_dir = map_cloud_to_local(cloud_dir, mappings)
+        local_dir = map_cloud_to_local(cloud_dir, self._mappings())
         if local_dir is None:
-            self._logger.warning(f"p115flow 目录未匹配 path_mappings，跳过 STRM：{cloud_dir}")
             return 0
         written = 0
-        for item in files:
+        for item in self._walk_entries(cloud_dir):
+            if Path(item["name"]).suffix.lower() not in VIDEO_EXT:
+                continue
             pickcode = str(item.get("pickcode") or "")
             if not pickcode:
                 continue
             try:
                 content = build_content(base, pickcode)
-                stem = Path(str(item.get("name") or "unknown")).stem
-                if write_strm(content, local_dir, stem):
+                if write_strm(content, local_dir, Path(item["name"]).stem, overwrite=not only_new):
                     written += 1
             except (StrmError, OSError) as exc:
                 self._logger.warning(f"p115flow 写 STRM 失败：{exc}")
         return written
 
-    # ---------- 单条订阅 ----------
+    def _search(self, keyword: str, kinds: Tuple[str, ...]) -> List[Candidate]:
+        """搜索并转成候选；kinds 决定要 115 分享还是磁力/电驴。"""
+        out: List[Candidate] = []
+        try:
+            links = self.pansou.search(
+                keyword,
+                limit=int(self._config.get("pansou_result_limit") or 30),
+                kinds=kinds,
+            )
+        except PansouError as exc:
+            self._logger.warning(f"p115flow 搜索失败（{keyword}）：{exc}")
+            return out
+        for link in links:
+            out.append(
+                Candidate(
+                    title=link.title,
+                    url=link.url,
+                    password=link.password,
+                    channel=link.channel,
+                    published_at=link.published_at,
+                    kind=link.kind,
+                )
+            )
+        return out
 
-    def sync_subscription(self, sub: Any, dry_run: bool = False) -> Dict[str, Any]:
-        """处理一条订阅，返回结果摘要。"""
+    # ---------- 转存与离线 ----------
+
+    def _receive_share(self, candidate: Candidate, target_cid: int, keep: Optional[Iterable[int]] = None) -> int:
+        """把 115 分享中需要文件转到目标目录，返回转存文件数。"""
+        share_code, receive_code = self.p115.parse_share(candidate.url)
+        if self._store and self._store.seen(share_code):
+            return 0
+        try:
+            files = self.p115.list_share(candidate.url)
+        except P115ShareExpired:
+            self._logger.warning(f"p115flow 分享已失效：{candidate.url}")
+            return 0
+
+        videos = [
+            f for f in files
+            if Path(str(f.get("name") or "")).suffix.lower() in VIDEO_EXT
+            and not any(h in str(f.get("name") or "").lower() for h in _SAMPLE_HINTS)
+        ]
+        if not videos:
+            return 0
+        if keep is not None:
+            keep_set = set(keep)
+            videos = [f for f in videos if _episode_of(f["name"]) in keep_set]
+            if not videos:
+                return 0
+
+        try:
+            self.p115.receive(share_code, receive_code, [f["id"] for f in videos], target_cid)
+        except P115Error as exc:
+            self._logger.warning(f"p115flow 转存失败：{exc}")
+            return 0
+        if self._store:
+            self._store.mark_seen(share_code)
+        return len(videos)
+
+    def _submit_offline(self, candidate: Candidate, target_cid: int) -> Dict[str, Any]:
+        """提交离线下载；非会员或未启用时直接返回原因。"""
+        if not self._config.get("enable_offline"):
+            return {"status": "offline_disabled"}
+        try:
+            info = self.p115.user_info()
+        except P115Error as exc:
+            return {"status": "offline_failed", "reason": f"账号校验失败：{exc}"}
+        if not info.get("is_vip"):
+            return {"status": "need_vip", "reason": "离线下载需要 115 会员"}
+
+        try:
+            self.p115.add_offline(candidate.url, target_cid)
+        except P115Error as exc:
+            return {"status": "offline_failed", "reason": str(exc)[:160]}
+        return {"status": "offline_submitted"}
+
+    # ---------- 电视剧 ----------
+
+    def sync_tv(self, sub: Any, dry_run: bool = False) -> Dict[str, Any]:
         title = str(getattr(sub, "name", "") or "")
         year = str(getattr(sub, "year", "") or "") or None
         media_id = str(getattr(sub, "media_id", "") or "")
         season = getattr(sub, "season", None)
         if not media_id or season is None:
-            return {"title": title, "status": "skip", "reason": "缺少 TMDB ID 或季号（暂只处理电视剧）"}
+            return {"title": title, "type": "电视剧", "status": "skip", "reason": "缺少 TMDB ID 或季号"}
 
-        cloud_dir = self._show_dir(title, year)
+        cloud_dir = self._find_show_dir(title, year)
         local_names = self._walk_files(cloud_dir) if cloud_dir else []
         plan = build_plan(
             tmdb_id=int(media_id),
@@ -163,83 +281,172 @@ class SyncService:
             total_episode=getattr(sub, "total_episode", None),
         )
         if not plan.missing:
-            return {"title": title, "status": "skip", "reason": "没有缺失集", "plan": plan.as_dict()}
+            return {"title": title, "type": "电视剧", "status": "skip", "reason": "没有缺失集", "plan": plan.as_dict()}
         if dry_run:
-            return {"title": title, "status": "dry_run", "plan": plan.as_dict()}
+            return {"title": title, "type": "电视剧", "status": "dry_run", "plan": plan.as_dict()}
 
+        target_dir = cloud_dir or f"{self._transfer_root()}/{title}"
         keywords = [f"{title} 第{int(season)}季", f"{title} S{int(season):02d}", title]
         candidates: List[Candidate] = []
         for keyword in keywords:
-            try:
-                for link in self.pansou.search(keyword, limit=int(self._config.get("pansou_result_limit") or 30)):
-                    candidates.append(
-                        Candidate(
-                            title=link.title,
-                            url=link.url,
-                            password=link.password,
-                            channel=link.channel,
-                            published_at=link.published_at,
-                        )
-                    )
-            except PansouError as exc:
-                self._logger.warning(f"p115flow 搜索失败（{keyword}）：{exc}")
-        if not candidates:
-            return {"title": title, "status": "no_candidate", "plan": plan.as_dict()}
+            candidates.extend(self._search(keyword, ("115",)))
 
-        names = [title] + ([str(getattr(sub, "name", ""))] if title else [])
         chosen = pick(
             candidates,
-            names=[n for n in names if n],
+            names=[title],
             season=int(season),
             missing=plan.missing,
-            prefer=self._config.get("quality_prefer") or ("4K", "1080P"),
+            prefer=self._prefer(),
             year=year,
             limit=int(self._config.get("max_transfer_per_run") or 5),
         )
-        if not chosen:
-            return {"title": title, "status": "no_match", "plan": plan.as_dict(), "candidates": len(candidates)}
 
-        target_dir = cloud_dir or f"{str(self._config.get('transfer_root') or '/').rstrip('/')}/{title}"
         target_cid = self.p115.resolve_cid(target_dir, create=True)
-
         transferred = 0
-        written = 0
         for item in chosen:
-            share_code, receive_code = self.p115.parse_share(item.candidate.url)
-            if self._store and self._store.seen(share_code):
-                continue
-            try:
-                files = self.p115.list_share(item.candidate.url)
-            except P115ShareExpired:
-                self._logger.warning(f"p115flow 分享已失效：{item.candidate.url}")
-                continue
-            wanted = [f for f in files if _episode_of(f["name"]) in set(plan.missing)]
-            if not wanted:
-                continue
-            try:
-                self.p115.receive(share_code, receive_code, [f["id"] for f in wanted], target_cid)
-            except P115Error as exc:
-                self._logger.warning(f"p115flow 转存失败：{exc}")
-                continue
-            transferred += len(wanted)
-            if self._store:
-                self._store.mark_seen(share_code)
-            time.sleep(max(0.5, float(self._config.get("max_transfer_per_run") or 1) * 0.2))
-            try:
-                written += self._write_strms(self.p115.list_dir(target_dir), target_dir)
-            except P115Error as exc:
-                self._logger.warning(f"p115flow 读取转存结果失败：{exc}")
-            break  # 一轮只处理一个候选，避免批量风控
+            count = self._receive_share(item.candidate, target_cid, keep=plan.missing)
+            if count:
+                transferred += count
+                self._logger.info(f"p115flow 转存 {title} 第{season}季 {count} 个文件")
+                break
+
+        written = self._ensure_strms(target_dir) if transferred else 0
+
+        if not transferred:
+            offline_candidates: List[Candidate] = []
+            for keyword in keywords:
+                offline_candidates.extend(self._search(keyword, ("magnet", "ed2k")))
+            offline_pick = pick(
+                offline_candidates,
+                names=[title],
+                season=int(season),
+                missing=plan.missing,
+                prefer=self._prefer(),
+                year=year,
+                limit=1,
+            )
+            if offline_pick:
+                result = self._submit_offline(offline_pick[0].candidate, target_cid)
+                return {
+                    "title": title,
+                    "type": "电视剧",
+                    "status": result.get("status"),
+                    "reason": result.get("reason", ""),
+                    "plan": plan.as_dict(),
+                    "candidates": len(candidates),
+                }
+            return {
+                "title": title,
+                "type": "电视剧",
+                "status": "no_match",
+                "plan": plan.as_dict(),
+                "candidates": len(candidates),
+            }
 
         return {
             "title": title,
-            "status": "ok" if transferred else "no_transfer",
+            "type": "电视剧",
+            "status": "ok",
             "plan": plan.as_dict(),
             "transferred": transferred,
             "strm_written": written,
         }
 
+    # ---------- 电影 ----------
+
+    def sync_movie(self, sub: Any, dry_run: bool = False) -> Dict[str, Any]:
+        title = str(getattr(sub, "name", "") or "")
+        year = str(getattr(sub, "year", "") or "") or None
+        if not title:
+            return {"title": title, "type": "电影", "status": "skip", "reason": "缺少片名"}
+
+        cloud_dir = self._find_show_dir(title, year)
+        existing = [
+            name for name in (self._walk_files(cloud_dir) if cloud_dir else [])
+            if Path(name).suffix.lower() in VIDEO_EXT
+        ]
+        if existing:
+            return {"title": title, "type": "电影", "status": "skip", "reason": "正片已存在", "files": len(existing)}
+
+        keywords = [f"{title} {year}" if year else title, title]
+        candidates: List[Candidate] = []
+        for keyword in keywords:
+            candidates.extend(self._search(keyword, ("115",)))
+
+        chosen = pick(
+            candidates,
+            names=[title],
+            season=None,
+            missing=[],
+            prefer=self._prefer(),
+            year=year,
+            limit=1,
+        )
+        if dry_run:
+            return {
+                "title": title,
+                "type": "电影",
+                "status": "dry_run",
+                "reason": f"115 候选 {len(candidates)} 条，可用 {len(chosen)} 条",
+                "candidates": len(candidates),
+                "matched": len(chosen),
+            }
+        if chosen:
+            target_dir = f"{self._transfer_root()}/{title}" + (f" ({year})" if year else "")
+            target_cid = self.p115.resolve_cid(target_dir, create=True)
+            count = self._receive_share(chosen[0].candidate, target_cid)
+            if count:
+                written = self._ensure_strms(target_dir)
+                return {
+                    "title": title,
+                    "type": "电影",
+                    "status": "ok",
+                    "transferred": count,
+                    "strm_written": written,
+                }
+
+        offline_candidates: List[Candidate] = []
+        for keyword in keywords:
+            offline_candidates.extend(self._search(keyword, ("magnet", "ed2k")))
+        offline_pick = pick(
+            offline_candidates,
+            names=[title],
+            season=None,
+            missing=[],
+            prefer=self._prefer(),
+            year=year,
+            limit=1,
+        )
+        if offline_pick:
+            target_dir = f"{self._transfer_root()}/{title}" + (f" ({year})" if year else "")
+            target_cid = self.p115.resolve_cid(target_dir, create=True)
+            result = self._submit_offline(offline_pick[0].candidate, target_cid)
+            return {
+                "title": title,
+                "type": "电影",
+                "status": result.get("status"),
+                "reason": result.get("reason", ""),
+                "candidates": len(candidates),
+            }
+
+        return {"title": title, "type": "电影", "status": "no_match", "candidates": len(candidates)}
+
     # ---------- 入口 ----------
+
+    def sync_subscription(self, sub: Any, dry_run: bool = False) -> Dict[str, Any]:
+        """按订阅类型分派到电视剧或电影流程。"""
+        mtype = str(getattr(sub, "type", "") or "")
+        try:
+            if mtype == "电影":
+                return self.sync_movie(sub, dry_run=dry_run)
+            return self.sync_tv(sub, dry_run=dry_run)
+        except P115Error as exc:
+            return {
+                "title": str(getattr(sub, "name", "") or ""),
+                "type": mtype or "未知",
+                "status": "error",
+                "reason": str(exc)[:200],
+            }
 
     def run(self, dry_run: Optional[bool] = None) -> SyncReport:
         """执行一轮同步（只处理 N/R 状态订阅）。"""
@@ -268,7 +475,9 @@ class SyncService:
                 report.planned += 1
             elif status == "ok":
                 report.transferred += int(result.get("transferred") or 0)
-            elif status in ("skip", "no_candidate", "no_match", "no_transfer"):
+            elif status == "offline_submitted":
+                report.offlined += 1
+            elif status in ("skip", "no_candidate", "no_match", "no_transfer", "need_vip", "offline_disabled", "offline_failed"):
                 report.skipped += 1
             report.add(**result)
 
@@ -276,7 +485,7 @@ class SyncService:
                 self._store.add_history(
                     title=str(result.get("title") or ""),
                     action="sync",
-                    status="success" if status in ("ok", "dry_run") else status,
+                    status="success" if status in ("ok", "dry_run", "offline_submitted") else status,
                     message=str(result.get("reason") or ""),
                     subscribe_id=getattr(sub, "id", None),
                     season=getattr(sub, "season", None),
@@ -286,8 +495,6 @@ class SyncService:
 
 def _episode_of(filename: str) -> Optional[int]:
     """从文件名提取集号（供缺集过滤）。"""
-    import re
-
     match = re.search(r"[Ss]\d{1,2}[\s._-]*[Ee](\d{1,4})", str(filename))
     if not match:
         match = re.search(r"第\s*(\d{1,4})\s*[集话話]", str(filename))
