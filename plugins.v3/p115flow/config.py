@@ -72,3 +72,156 @@ def missing_required(config: Dict[str, Any]) -> List[str]:
         for key, label in REQUIRED_KEYS.items()
         if not str(config.get(key) or "").strip()
     ]
+
+
+# ---------------------------------------------------------------------------
+# 配置页（Vuetify 模式，无需前端构建）
+# ---------------------------------------------------------------------------
+
+#: 界面模式：tabs = VTabs 分页；panels = VExpansionPanels 折叠分组
+UI_MODE = "tabs"
+
+_TABS = [
+    ("tab-basic", "基础"),
+    ("tab-search", "搜索"),
+    ("tab-netdisk", "网盘"),
+    ("tab-strm", "STRM"),
+    ("tab-storage", "存储"),
+]
+
+
+def _text(model: str, label: str, hint: str = "", placeholder: str = "", password: bool = False) -> dict:
+    props = {
+        "model": model,
+        "label": label,
+        "placeholder": placeholder,
+        "persistent-hint": True,
+    }
+    if hint:
+        props["hint"] = hint
+    if password:
+        props["type"] = "password"
+        props["autocomplete"] = "new-password"
+    return {"component": "VTextField", "props": props}
+
+
+def _switch(model: str, label: str, hint: str = "") -> dict:
+    props = {"model": model, "label": label}
+    if hint:
+        props["hint"] = hint
+        props["persistent-hint"] = True
+    return {"component": "VSwitch", "props": props}
+
+
+def _textarea(model: str, label: str, hint: str = "") -> dict:
+    props = {"model": model, "label": label, "rows": 4, "persistent-hint": True}
+    if hint:
+        props["hint"] = hint
+    return {"component": "VTextArea", "props": props}
+
+
+def _row(*items: dict) -> dict:
+    return {"component": "VRow", "content": [{"component": "VCol", "props": {"cols": 12}, "content": [i]} for i in items]}
+
+
+def _tab_basic(config: Dict[str, Any]) -> List[dict]:
+    return [
+        _row(
+            _switch("enabled", "启用插件", "关闭时不会执行任何同步"),
+            _switch("notify", "同步后通知"),
+            _switch("dry_run", "试运行", "只计算不转存，用于验证匹配规则"),
+        ),
+        _row(_text("cron", "同步周期（Cron）", "事件触发为主，这里是兜底周期，例：0 */2 * * *")),
+    ]
+
+
+def _tab_search(config: Dict[str, Any]) -> List[dict]:
+    return [
+        _row(
+            _text("pansou_url", "网盘搜索地址 *", "例：http://your-host:port", "http://your-host:port"),
+            _text("pansou_result_limit", "单次结果上限"),
+            _text("pansou_timeout", "超时（秒）"),
+        ),
+        _row(_textarea("pansou_channels", "搜索频道白名单", "每行一个频道名，留空表示不限制")),
+        _row(_text("quality_prefer", "画质偏好", "逗号分隔，例：4K,1080P")),
+    ]
+
+
+def _tab_netdisk(config: Dict[str, Any]) -> List[dict]:
+    return [
+        _row(_text("p115_cookie", "115 Cookie *", "在浏览器登录 115 后从开发者工具获取", password=True)),
+        _row(
+            _text("transfer_root", "转存根目录", "115 内路径，例：/电影"),
+            _text("max_transfer_per_run", "单轮转存上限", "防止触发风控，建议不超过 5"),
+        ),
+        _row(_switch("enable_offline", "无分享时尝试离线下载", "需要 115 会员；非会员会自动跳过")),
+    ]
+
+
+def _tab_strm(config: Dict[str, Any]) -> List[dict]:
+    return [
+        _row(
+            _text("strm_local_root", "STRM 根目录 *", "MoviePilot 容器内可写路径"),
+            _text("moviepilot_address", "MoviePilot 地址 *", "例：http://your-host:port", "http://your-host:port"),
+        ),
+        _row(_textarea("path_mappings", "目录映射", "每行：本地目录#115目录，例：/library/国剧#/电影/国剧")),
+        _row(_text("mediaserver_name", "媒体服务器名称", "留空则跳过刷新")),
+    ]
+
+
+def _tab_storage(config: Dict[str, Any]) -> List[dict]:
+    return [
+        _row(
+            _switch("enable_storage", "启用 115 存储驱动", "启用后可在 MoviePilot 存储中选择该盘"),
+            _text("storage_display_name", "存储显示名"),
+            _switch("storage_readonly", "只读挂载"),
+        ),
+    ]
+
+
+def build_form(config: Dict[str, Any] | None = None) -> List[dict]:
+    """构建配置表单：默认 Tab 分页，失败可切折叠面板（内容同源）。"""
+    config = config or DEFAULT_CONFIG
+    panels = [
+        ("基础", _tab_basic(config)),
+        ("搜索", _tab_search(config)),
+        ("网盘", _tab_netdisk(config)),
+        ("STRM", _tab_strm(config)),
+        ("存储", _tab_storage(config)),
+    ]
+
+    if UI_MODE == "tabs":
+        tabs = {
+            "component": "VTabs",
+            "props": {"model": "activeTab", "grow": True},
+            "content": [
+                {"component": "VTab", "props": {"value": key}, "text": label}
+                for key, label in _TABS
+            ],
+        }
+        window = {
+            "component": "VWindow",
+            "props": {"model": "activeTab"},
+            "content": [
+                {"component": "VWindowItem", "props": {"value": key}, "content": content}
+                for (key, _label), (_title, content) in zip(_TABS, panels)
+            ],
+        }
+        return [tabs, window]
+
+    return [
+        {
+            "component": "VExpansionPanels",
+            "props": {"multiple": False, "variant": "accordion"},
+            "content": [
+                {
+                    "component": "VExpansionPanel",
+                    "content": [
+                        {"component": "VExpansionPanelTitle", "text": title},
+                        {"component": "VExpansionPanelText", "content": content},
+                    ],
+                }
+                for title, content in panels
+            ],
+        }
+    ]

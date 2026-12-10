@@ -1,25 +1,33 @@
 """115 订阅直连插件入口。
 
-设计约束（见 docs/PLAN.md）：
+约束（见 docs/PLAN.md）：
 - 不 monkeypatch 宿主：只读订阅数据，不改订阅表、不替换调度器任务
-- 通过 ``EventType.SubscribeAdded/Modified/Complete`` 接入 MoviePilot 原生订阅流程
-- cron 仅作为兜底
+- 通过订阅事件接入 MoviePilot 原生订阅流程，cron 仅作兜底
+- 所有外部依赖（地址、凭证）来自配置，代码内不写死
 """
 
 from __future__ import annotations
 
+import threading
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import compat115  # noqa: F401  必须在任何 p115client 导入之前
 
 compat115.ensure()
 
+from fastapi import Body, Query, Request  # noqa: E402
+from starlette.responses import JSONResponse, Response  # noqa: E402
+
 from app.plugins import _PluginBase  # noqa: E402
 from app.sdk.logging import logger  # noqa: E402
 from app.sdk.events import eventmanager  # noqa: E402
 from app.schemas.types import EventType  # noqa: E402
 
-from .config import DEFAULT_CONFIG, merge_config, missing_required  # noqa: E402
+from .client115 import P115, P115AuthError, P115Error  # noqa: E402
+from .config import DEFAULT_CONFIG, build_form, merge_config, missing_required  # noqa: E402
+from .redirect import build_redirect_response  # noqa: E402
+from .service import SyncService  # noqa: E402
+from .store import Store  # noqa: E402
 
 
 class P115Flow(_PluginBase):
@@ -42,11 +50,13 @@ class P115Flow(_PluginBase):
         super().__init__()
         self._config: Dict[str, Any] = dict(DEFAULT_CONFIG)
         self._enabled = False
+        self._store: Optional[Store] = None
+        self._service: Optional[SyncService] = None
+        self._lock = threading.Lock()
 
     # ---------- 生命周期 ----------
 
     def init_plugin(self, config: Optional[Dict[str, Any]] = None) -> None:
-        """生效配置。必填项缺失时保持「未启用」并给出提示，绝不抛异常。"""
         self._config = merge_config(config)
         self._enabled = bool(self._config.get("enabled"))
 
@@ -58,56 +68,232 @@ class P115Flow(_PluginBase):
         if lacking:
             self._enabled = False
             logger.warning(
-                f"{self.plugin_name} 缺少必填配置（{('、'.join(lacking))}），同步不会启动"
+                f"{self.plugin_name} 缺少必填配置（{'、'.join(lacking)}），同步不会启动"
             )
             return
 
-        if not self._enabled:
-            logger.info(f"{self.plugin_name} 已配置但未启用")
-            return
+        try:
+            self._store = Store(self.get_data_path() / "p115flow.db")
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"{self.plugin_name} 初始化本地存储失败：{exc}")
+            self._store = None
 
-        logger.info(f"{self.plugin_name} 已启用，同步周期：{self._config.get('cron')}")
+        self._service = SyncService(self._config, logger, self._store)
+        if self._enabled:
+            logger.info(
+                f"{self.plugin_name} 已启用，兜底周期：{self._config.get('cron')}；"
+                f"转存根目录：{self._config.get('transfer_root')}"
+            )
+        else:
+            logger.info(f"{self.plugin_name} 已配置但未启用")
 
     def get_state(self) -> bool:
         return self._enabled
 
     def stop_service(self) -> None:
-        """停止插件服务（当前无外部调度器，保留钩子）。"""
+        self._service = None
         return None
 
     # ---------- 界面 ----------
 
     def get_form(self) -> Tuple[List[dict], Dict[str, Any]]:
-        """配置页。P4 里程碑填充分页表单，当前返回默认值占位。"""
-        return [], dict(DEFAULT_CONFIG)
+        return build_form(dict(DEFAULT_CONFIG)), dict(DEFAULT_CONFIG)
 
     def get_page(self) -> Optional[List[dict]]:
-        """详情页。P4 里程碑填充同步历史表格。"""
-        return None
+        if self._store is None:
+            return None
+        rows = self._store.history(limit=30)
+        summary = self._store.summary()
+        return [
+            {
+                "component": "VRow",
+                "props": {"class": "mb-2"},
+                "content": [
+                    {
+                        "component": "VCol",
+                        "props": {"cols": 6, "md": 3},
+                        "content": [{"component": "VCard", "props": {"variant": "tonal", "color": "primary"},
+                                     "content": [{"component": "VCardText",
+                                                  "content": [{"component": "div", "text": f"总记录 {summary['total']}"}]}]}],
+                    },
+                    {
+                        "component": "VCol",
+                        "props": {"cols": 6, "md": 3},
+                        "content": [{"component": "VCard", "props": {"variant": "tonal", "color": "success"},
+                                     "content": [{"component": "VCardText",
+                                                  "content": [{"component": "div", "text": f"成功 {summary['success']}"}]}]}],
+                    },
+                ],
+            },
+            {
+                "component": "VTable",
+                "props": {"density": "compact"},
+                "content": [
+                    {"component": "thead", "content": [{"component": "tr", "content": [
+                        {"component": "th", "text": h} for h in ("时间", "订阅", "季", "动作", "状态", "说明")
+                    ]}]},
+                    {"component": "tbody", "content": [
+                        {"component": "tr", "content": [
+                            {"component": "td", "text": str(row.get("ts", ""))},
+                            {"component": "td", "text": str(row.get("title") or "")},
+                            {"component": "td", "text": str(row.get("season") or "")},
+                            {"component": "td", "text": str(row.get("action") or "")},
+                            {"component": "td", "text": str(row.get("status") or "")},
+                            {"component": "td", "text": str(row.get("message") or "")[:60]},
+                        ]} for row in rows
+                    ]},
+                ],
+            },
+        ]
 
     # ---------- 接口 ----------
 
     def get_api(self) -> List[Dict[str, Any]]:
-        """插件 API（P4 里程碑实现 /sync、/status、/history）。"""
-        return []
+        return [
+            {
+                "path": "/sync",
+                "endpoint": self.api_sync,
+                "methods": ["POST"],
+                "summary": "执行一轮同步",
+            },
+            {
+                "path": "/status",
+                "endpoint": self.api_status,
+                "methods": ["GET"],
+                "summary": "查看插件状态",
+            },
+            {
+                "path": "/history",
+                "endpoint": self.api_history,
+                "methods": ["GET"],
+                "summary": "查看同步历史",
+            },
+            {
+                "path": "/redirect_url",
+                "endpoint": self.api_redirect,
+                "methods": ["GET", "HEAD"],
+                "allow_anonymous": True,
+                "summary": "STRM 播放跳转（302）",
+            },
+        ]
+
+    def api_sync(self, payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+        if not self._enabled:
+            return {"success": False, "message": "插件未启用或配置不完整"}
+        if self._service is None:
+            return {"success": False, "message": "同步服务未初始化"}
+        dry_run = bool((payload or {}).get("dry_run", self._config.get("dry_run")))
+        report = self._service.run(dry_run=dry_run)
+        return {"success": True, "message": "完成", "data": report.as_dict()}
+
+    def api_status(self) -> Dict[str, Any]:
+        return {
+            "success": True,
+            "data": {
+                "enabled": self._enabled,
+                "cron": self._config.get("cron"),
+                "transfer_root": self._config.get("transfer_root"),
+                "strm_local_root": self._config.get("strm_local_root"),
+                "mediaserver_name": self._config.get("mediaserver_name"),
+                "store": self._store.summary() if self._store else {},
+            },
+        }
+
+    def api_history(self) -> Dict[str, Any]:
+        return {"success": True, "data": self._store.history(50) if self._store else []}
+
+    def api_redirect(
+        self,
+        request: Request,
+        pickcode: str = Query(default="", description="115 pickcode"),
+        file_name: str = Query(default="", description="文件名（用于响应头）"),
+    ) -> Response:
+        cookie = str(self._config.get("p115_cookie") or "")
+        try:
+            api = P115(cookie)
+        except P115AuthError:
+            return JSONResponse({"error": "115 Cookie 未配置或不可用"}, status_code=503)
+        except P115Error as exc:
+            return JSONResponse({"error": f"115 客户端初始化失败: {str(exc)[:120]}"}, status_code=500)
+        user_agent = request.headers.get("User-Agent") or ""
+        return build_redirect_response(api, pickcode, file_name, user_agent=user_agent)
+
+    # ---------- 定时服务 ----------
 
     def get_service(self) -> Optional[List[Dict[str, Any]]]:
-        """定时兜底服务（P4 里程碑实现）。"""
-        return None
+        if not self._enabled:
+            return None
+        cron = str(self._config.get("cron") or "0 */2 * * *").strip()
+        return [
+            {
+                "id": "p115flow_sync",
+                "name": "115 订阅直连同步",
+                "trigger": cron,
+                "func": self.run_sync_service,
+                "kwargs": {},
+            }
+        ]
 
-    # ---------- 原生订阅事件接入 ----------
+    def run_sync_service(self) -> None:
+        if not self._enabled or self._service is None:
+            return
+        try:
+            report = self._service.run()
+            logger.info(f"{self.plugin_name} 定时同步完成：{report.as_dict().get('transferred')} 个文件")
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"{self.plugin_name} 定时同步异常：{exc}")
+
+    # ---------- 原生订阅事件 ----------
 
     @eventmanager.register(EventType.SubscribeAdded)
     def on_subscribe_added(self, event: Any) -> None:
-        """订阅新增：入队并触发一次同步（P3 里程碑实现）。"""
-        logger.info(f"{self.plugin_name} 收到 SubscribeAdded 事件")
+        self._dispatch_event("SubscribeAdded", event)
 
     @eventmanager.register(EventType.SubscribeModified)
     def on_subscribe_modified(self, event: Any) -> None:
-        """订阅修改：入队并触发一次同步（P3 里程碑实现）。"""
-        logger.info(f"{self.plugin_name} 收到 SubscribeModified 事件")
+        self._dispatch_event("SubscribeModified", event)
 
     @eventmanager.register(EventType.SubscribeComplete)
     def on_subscribe_complete(self, event: Any) -> None:
-        """订阅完成：停止追更（P3 里程碑实现）。"""
-        logger.info(f"{self.plugin_name} 收到 SubscribeComplete 事件")
+        self._dispatch_event("SubscribeComplete", event)
+
+    def _dispatch_event(self, name: str, event: Any) -> None:
+        data = getattr(event, "event_data", None)
+        subscribe_id = getattr(data, "subscribe_id", None)
+        logger.info(f"{self.plugin_name} 收到 {name}：subscribe_id={subscribe_id}")
+        if not self._enabled or subscribe_id is None:
+            return
+        if name == "SubscribeComplete":
+            if self._store:
+                self._store.add_history(
+                    title=f"订阅 {subscribe_id}", action="complete", status="info",
+                    message="订阅完成，停止追更", subscribe_id=int(subscribe_id),
+                )
+            return
+        threading.Thread(
+            target=self._sync_one, args=(int(subscribe_id),), daemon=True, name="p115flow-event"
+        ).start()
+
+    def _sync_one(self, subscribe_id: int) -> None:
+        """事件触发的单订阅同步（线程内执行，异常不外抛）。"""
+        if self._service is None:
+            return
+        try:
+            from app.db.oper.subscribe import SubscribeOper  # 延迟导入
+
+            sub = SubscribeOper().get(subscribe_id)
+            if sub is None:
+                logger.warning(f"{self.plugin_name} 未找到订阅 {subscribe_id}")
+                return
+            with self._lock:
+                result = self._service.sync_subscription(sub, dry_run=bool(self._config.get("dry_run")))
+            logger.info(f"{self.plugin_name} 事件同步结果：{result.get('status')} {result.get('title', '')}")
+            if self._store:
+                self._store.add_history(
+                    title=str(result.get("title") or ""), action="event_sync",
+                    status=str(result.get("status")), message=str(result.get("reason") or ""),
+                    subscribe_id=subscribe_id, season=getattr(sub, "season", None),
+                )
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"{self.plugin_name} 事件同步异常（订阅 {subscribe_id}）：{exc}")
+
