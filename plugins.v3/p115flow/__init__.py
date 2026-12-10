@@ -109,10 +109,10 @@ class P115Flow(_PluginBase):
     STORAGE_TYPE = "p115flow"
 
     def _register_storage(self) -> None:
-        """注册 115 存储驱动。
+        """准备 115 存储操作对象（不写入宿主存储表）。
 
-        宿主 ``add_storage`` 每次都会追加一条新记录，因此这里先查重，
-        避免每次重载插件都在存储页堆出一条“未配置”的空条目。
+        宿主每次 ``add_storage`` 都会追加一条新记录，且其浏览/整理不认插件对象，
+        因此这里只初始化操作对象，供 StorageOperSelection 事件使用。
         """
         name = str(self._config.get("storage_display_name") or "115网盘").strip()
         try:
@@ -124,15 +124,13 @@ class P115Flow(_PluginBase):
                 logger,
                 readonly=bool(self._config.get("storage_readonly")),
             )
-            existing = [
-                item for item in (StorageHelper.get_storagies() or [])
-                if str(getattr(item, "type", "")) == self.STORAGE_TYPE
-            ]
-            if existing:
-                logger.info(f"{self.plugin_name} 存储驱动已存在，跳过重复注册：{name}")
-                return
-            StorageHelper().add_storage(storage=self.STORAGE_TYPE, name=name, conf={})
-            logger.info(f"{self.plugin_name} 已注册存储驱动：{name}（类型 {self.STORAGE_TYPE}）")
+            # 不再向宿主写入存储记录：
+            # MoviePilot 的浏览/整理走内置存储模块，不认插件提供的存储对象，
+            # 自动 add_storage 只会反复在存储页留下一张无法使用的“未配置”卡片。
+            logger.info(
+                f"{self.plugin_name} 存储操作对象已就绪（{name}），"
+                "如无内置 115 存储请直接使用内置类型并填写 Cookie"
+            )
         except Exception as exc:  # noqa: BLE001
             self._storage_oper = None
             logger.warning(f"{self.plugin_name} 注册存储驱动失败：{exc}")
