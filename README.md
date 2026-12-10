@@ -1,53 +1,95 @@
-# p115flow
+# p115flow · 115 订阅直连（MoviePilot 插件）
 
-MoviePilot V3 插件：**订阅缺集 → 网盘搜索 → 云端转存/离线 → 生成 STRM → 刷新媒体库**，
-并可选提供 115 网盘存储驱动。
+订阅缺集 → 网盘搜索 → 云端转存 / 离线 → 生成 STRM → 刷新媒体库，全程走 MoviePilot **原生订阅流程**。
+附带可选的 115 存储驱动。
 
-全程云端操作，不下载到本地；不修改宿主订阅数据；不 monkeypatch 宿主。
+- 播放走 302 跳转，视频数据不经过 MoviePilot
+- 插件内**不含任何地址、密钥**：所有外部依赖都在配置页填写
+- 不修改宿主：只读订阅数据，不改订阅表、不替换调度任务
 
 ## 安装
 
-在 MoviePilot 的「插件市场」中添加本仓库地址：
+1. 设置 → 插件市场 → 添加仓库：`https://github.com/xdzhang-ai/p115flow`
+2. 刷新插件市场，安装 **115 订阅直连**
+3. 打开插件配置，按分组填写（见下）
 
-```
-https://github.com/xdzhang-ai/p115flow
-```
+## 配置项
 
-或把 `plugins.v3/p115flow` 放到 MoviePilot 的 `/config/plugins/p115flow`。
-
-## 配置
-
-所有外部依赖都在插件配置页填写，**代码内不含任何地址与密钥**。
-
-| 分组 | 配置项 | 说明 |
+| 分组 | 配置 | 说明 |
 | --- | --- | --- |
-| 基础 | `enabled` / `notify` / `cron` / `dry_run` | 开关、通知、同步周期、试运行 |
-| 搜索 | `pansou_url` | 网盘搜索服务地址，例：`http://your-host:port` |
-| 搜索 | `pansou_channels` | 频道白名单（只填名称） |
-| 搜索 | `pansou_result_limit` / `pansou_timeout` / `quality_prefer` | 搜索参数与画质偏好 |
-| 网盘 | `p115_cookie` | 115 登录凭证，用户自填 |
-| 网盘 | `transfer_root` / `enable_offline` / `max_transfer_per_run` | 转存落点、是否启用离线、单轮上限 |
-| STRM | `strm_local_root` | STRM 写入根目录（MoviePilot 容器内路径） |
-| STRM | `path_mappings` | 每行 `本地目录#115目录` |
-| STRM | `moviepilot_address` | 用于拼接 STRM 内容，例：`http://your-host:port` |
-| STRM | `mediaserver_name` | 需要刷新的媒体服务器名称 |
-| 存储 | `enable_storage` / `storage_display_name` / `storage_readonly` | 115 存储驱动开关与显示名 |
+| 基础 | 启用插件 | 关闭后不同步 |
+| | 试运行 | 只计算缺集与候选，不转存 |
+| | 同步周期 | Cron 兜底，默认 `0 */2 * * *` |
+| 搜索 | 网盘搜索地址 * | pansou 兼容服务，如 `http://你的地址:端口` |
+| | 搜索频道白名单 | 每行一个，留空不限制 |
+| | 画质偏好 | 如 `4K,1080P` |
+| 网盘 | 115 Cookie * | 浏览器登录 115 后获取 |
+| | 转存根目录 | 115 内路径，如 `/电影` |
+| | 单轮转存上限 | 防风控，建议 ≤ 5 |
+| | 无分享时尝试离线 | 需 115 会员，非会员自动跳过 |
+| STRM | STRM 根目录 * | 容器内可写路径 |
+| | MoviePilot 地址 * | STRM 内容里的前缀，如 `http://你的地址:端口` |
+| | 目录映射 | 每行 `本地目录#115目录` |
+| | 媒体服务器名称 | 留空不刷新 |
+| 存储 | 启用 115 存储驱动 | 注册为 MoviePilot 存储（只读/读写可切） |
 
-## 工作方式
+\* 为必填；缺任意一项插件不会启动同步，只记一条警告。
 
-1. 监听 MoviePilot 原生订阅事件（新增 / 修改 / 完成），事件驱动 + 定时兜底
-2. 读取订阅（只读），结合季集信息与网盘已有文件计算缺失集
-3. 调用网盘搜索服务，仅取 115 分享链接，按季集与画质择优
-4. 云端转存到指定目录（无分享时可走离线，需会员）
-5. 为每个文件生成 `.strm`，内容指向本插件的 302 端点
-6. 通知媒体服务器刷新，播放器取流时 302 跳转到网盘直链
+## 工作流程
 
-## 依赖说明
+```
+订阅事件（新增/变更）或 Cron
+      ↓
+读取订阅（只读）→ TMDB 已播集 × 网盘已有集 = 缺集
+      ↓
+pansou 搜索 → 标题归一化 / 季号校验 / 集号覆盖 / 画质打分 → 择优
+      ↓
+读取分享内文件 → 只转缺失集 → 转存到目标目录
+      ↓
+为每个文件写 .strm（内容一行：MoviePilot 跳转地址）
+      ↓
+通知媒体服务器刷新
+```
 
-`requirements.txt` 固定 `p115client==0.0.9.6.5.1`。
-该版本依赖 `concurrenttools` 的旧函数名，而新版 concurrenttools 已改名，
-因此插件启动时通过 `compat115.py` 自动补齐别名（见该文件注释）。
+播放时：`.strm` → `GET /api/v1/plugin/P115Flow/redirect_url?pickcode=...` → 302 → 115 CDN。
+该端点允许匿名访问（播放器不带 API Key）。
+
+## 接口
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/v1/plugin/P115Flow/sync` | 执行一轮同步，body `{"dry_run": true}` 可试运行 |
+| GET | `/api/v1/plugin/P115Flow/status` | 插件状态 |
+| GET | `/api/v1/plugin/P115Flow/history` | 同步历史 |
+| GET | `/api/v1/plugin/P115Flow/redirect_url` | 播放跳转（匿名） |
+
+## 已知限制
+
+- **只处理电视剧**：电影订阅暂不处理（缺季/集概念），会跳过并记日志
+- **115 存储驱动上传未实现**：`upload` 明确返回 False，避免半成品写入影响整理
+- **分享转存不消耗云下载配额**，离线下载才消耗；离线需会员
+- pansou 的 115 结果偏少，部分剧集可能长期无 115 源，此时插件只记录“无候选”
+- 配置页默认**折叠分组**；`config.UI_MODE = "tabs"` 可切分页，但个别构建未注册 `VTabs` 时会空白，切换前先确认能正常打开
+
+## 目录结构
+
+```
+plugins.v3/p115flow/
+├── __init__.py     插件入口：生命周期、表单、接口、事件、定时
+├── config.py       默认配置 + 表单构建
+├── compat115.py    p115client × concurrenttools 兼容垫片
+├── client115.py    115 业务客户端（列表/分享/转存/直链）
+├── pansou.py       网盘搜索客户端
+├── planner.py      缺集计算（TMDB × 网盘）
+├── matcher.py      候选择优
+├── service.py      流程编排
+├── strm.py         STRM 生成与路径映射
+├── refresh.py      媒体库刷新
+├── redirect.py     302 跳转
+├── storage115.py   115 存储驱动
+└── store.py        本地 SQLite（历史 / 幂等）
+```
 
 ## 许可
 
-GPL-3.0，详见 `LICENSE`。
+GPL-3.0

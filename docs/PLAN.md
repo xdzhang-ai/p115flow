@@ -63,3 +63,36 @@ grep -rnE '([0-9]{1,3}\.){3}[0-9]{1,3}|https?://[0-9]|api[_-]?key|token' --inclu
 ```
 
 预期仅命中占位符与键名。
+
+
+---
+
+## 实施状态（2026-12-11）
+
+| 里程碑 | 内容 | 状态 |
+| --- | --- | --- |
+| P0 | 骨架、清单、依赖垫片 | ✅ 容器内验证 |
+| P1 | 115 客户端、搜索客户端 | ✅ 真实账号验证 |
+| P2 | 缺集、择优、STRM、存储 | ✅ 规则与写入验证 |
+| P3 | 转存编排 | ✅ 真实转存 0.98GB 单集并清场 |
+| P4 | 302、表单、接口、订阅事件 | ✅ 装上实例验证 |
+| P5 | 115 存储驱动 | ✅ 列举/存在/取项/只读拒写验证 |
+| P6 | 回归 | ✅ status / dry-run / 302 / 事件 / 表单 |
+
+### 实测记录
+
+- 缺集：镀金时代 S4（TMDB 81723）已播 6 集 → 缺 1–6
+- 择优：4K 整季 169 分 > 1080p「更新至 5 集」146 分；季号不符资源被拒
+- 转存：分享内单集 0.98GB → `/电影/美剧/_p115flow_test`，pickcode 换取 115cdn 直链
+- 302：`/api/v1/plugin/P115Flow/redirect_url` 返回 302；非法 pickcode 返回 400
+- 事件：新建订阅后日志出现 `收到 SubscribeAdded：subscribe_id=2` 并触发单订阅同步
+- 表单：`render_mode=vuetify`，`conf = [VExpansionPanels]`
+
+### 踩坑记录
+
+1. `p115client` 需要 `compat115` 垫片（`threadpool_map`/`taskgroup_map` 已改名）
+2. `fs_files` 不解析路径，必须自建 `path → cid` 缓存
+3. `fs.walk()` 返回 `(root, dirs, files)` 且元素是 `AttrDict`
+4. 订阅事件载荷是 **dict**，不能用 `getattr`
+5. `FileItem.path` 必须是 `str`，不能用 `Path`
+6. 同版本号重装会被跳过，改代码后必须升版本
