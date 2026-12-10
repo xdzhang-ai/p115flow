@@ -214,8 +214,10 @@ class SyncService:
                 if kind == "movie":
                     target = build_movie_strm_path(local_root, title, year, tmdb_id)
                 else:
-                    episode = _episode_of(item["name"])
+                    file_season, episode = _season_episode_of(item["name"])
                     if not episode or season is None:
+                        continue
+                    if file_season is not None and file_season != int(season):
                         continue
                     target = build_series_strm_path(
                         local_root, title, year, int(season), episode, tmdb_id
@@ -273,7 +275,13 @@ class SyncService:
 
     # ---------- 转存与离线 ----------
 
-    def _receive_share(self, candidate: Candidate, target_cid: int, keep: Optional[Iterable[int]] = None) -> int:
+    def _receive_share(
+        self,
+        candidate: Candidate,
+        target_cid: int,
+        keep: Optional[Iterable[int]] = None,
+        season: Optional[int] = None,
+    ) -> int:
         """把 115 分享中需要文件转到目标目录，返回转存文件数。"""
         share_code, receive_code = self.p115.parse_share(candidate.url)
         if self._store and self._store.seen(share_code):
@@ -296,7 +304,16 @@ class SyncService:
             return 0
         if keep is not None:
             keep_set = set(keep)
-            videos = [f for f in videos if _episode_of(f["name"]) in keep_set]
+            kept = []
+            for f in videos:
+                file_season, file_episode = _season_episode_of(f["name"])
+                if file_episode not in keep_set:
+                    continue
+                # 季号必须一致，避免把 S01E01 当成 S02E01 转存
+                if season is not None and file_season is not None and file_season != int(season):
+                    continue
+                kept.append(f)
+            videos = kept
             if not videos:
                 return 0
 
@@ -369,7 +386,9 @@ class SyncService:
         target_cid = self.p115.resolve_cid(target_dir, create=True)
         transferred = 0
         for item in chosen:
-            count = self._receive_share(item.candidate, target_cid, keep=plan.missing)
+            count = self._receive_share(
+                item.candidate, target_cid, keep=plan.missing, season=int(season)
+            )
             if count:
                 transferred += count
                 self._logger.info(f"p115flow 转存 {title} 第{season}季 {count} 个文件")
@@ -570,14 +589,22 @@ class SyncService:
         return report
 
 
+_SE_RE = re.compile(r"[Ss](\d{1,2})[\s._-]*[Ee](\d{1,4})")
+_EP_RE = re.compile(r"第\s*(\d{1,4})\s*[集话話]")
+
+
+def _season_episode_of(filename: str) -> Tuple[Optional[int], Optional[int]]:
+    """解析 (季号, 集号)；只有中文集号时季号为 None。"""
+    text = str(filename)
+    match = _SE_RE.search(text)
+    if match:
+        return int(match.group(1)), int(match.group(2))
+    match = _EP_RE.search(text)
+    if match:
+        return None, int(match.group(1))
+    return None, None
+
+
 def _episode_of(filename: str) -> Optional[int]:
     """从文件名提取集号（供缺集过滤）。"""
-    match = re.search(r"[Ss]\d{1,2}[\s._-]*[Ee](\d{1,4})", str(filename))
-    if not match:
-        match = re.search(r"第\s*(\d{1,4})\s*[集话話]", str(filename))
-    if not match:
-        return None
-    try:
-        return int(match.group(1))
-    except ValueError:
-        return None
+    return _season_episode_of(filename)[1]
