@@ -21,12 +21,13 @@ from starlette.responses import JSONResponse, Response  # noqa: E402
 from app.plugins import _PluginBase  # noqa: E402
 from app.sdk.logging import logger  # noqa: E402
 from app.sdk.events import eventmanager  # noqa: E402
-from app.schemas.types import EventType  # noqa: E402
+from app.schemas.types import ChainEventType, EventType  # noqa: E402
 
 from .client115 import P115, P115AuthError, P115Error  # noqa: E402
 from .config import DEFAULT_CONFIG, build_form, merge_config, missing_required  # noqa: E402
 from .redirect import build_redirect_response  # noqa: E402
 from .service import SyncService  # noqa: E402
+from .storage115 import Storage115  # noqa: E402
 from .store import Store  # noqa: E402
 
 
@@ -52,6 +53,7 @@ class P115Flow(_PluginBase):
         self._enabled = False
         self._store: Optional[Store] = None
         self._service: Optional[SyncService] = None
+        self._storage_oper: Optional[Storage115] = None
         self._lock = threading.Lock()
 
     # ---------- 生命周期 ----------
@@ -79,6 +81,10 @@ class P115Flow(_PluginBase):
             self._store = None
 
         self._service = SyncService(self._config, logger, self._store)
+
+        if self._config.get("enable_storage") and self._config.get("p115_cookie"):
+            self._register_storage()
+
         if self._enabled:
             logger.info(
                 f"{self.plugin_name} 已启用，兜底周期：{self._config.get('cron')}；"
@@ -86,6 +92,38 @@ class P115Flow(_PluginBase):
             )
         else:
             logger.info(f"{self.plugin_name} 已配置但未启用")
+
+    def _register_storage(self) -> None:
+        """把 115 网盘注册为一个存储驱动（可关闭）。"""
+        name = str(self._config.get("storage_display_name") or "115网盘").strip()
+        try:
+            from app.sdk.services import StorageHelper
+
+            self._storage_oper = Storage115(
+                P115(str(self._config.get("p115_cookie") or "")),
+                name,
+                logger,
+                readonly=bool(self._config.get("storage_readonly")),
+            )
+            StorageHelper().add_storage(storage=name, name=name, conf={})
+            logger.info(f"{self.plugin_name} 已注册存储驱动：{name}")
+        except Exception as exc:  # noqa: BLE001
+            self._storage_oper = None
+            logger.warning(f"{self.plugin_name} 注册存储驱动失败：{exc}")
+
+    @eventmanager.register(ChainEventType.StorageOperSelection)
+    def on_storage_select(self, event: Any) -> None:
+        """宿主选中本存储时返回操作对象。"""
+        if not self._storage_oper:
+            return
+        data = getattr(event, "event_data", None)
+        storage = data.get("storage") if isinstance(data, dict) else getattr(data, "storage", None)
+        if storage != str(self._config.get("storage_display_name") or "115网盘").strip():
+            return
+        if isinstance(data, dict):
+            data["storage_oper"] = self._storage_oper
+        else:
+            data.storage_oper = self._storage_oper
 
     def get_state(self) -> bool:
         return self._enabled
