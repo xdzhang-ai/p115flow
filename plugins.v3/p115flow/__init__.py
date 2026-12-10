@@ -257,9 +257,18 @@ class P115Flow(_PluginBase):
     def on_subscribe_complete(self, event: Any) -> None:
         self._dispatch_event("SubscribeComplete", event)
 
+    @staticmethod
+    def _event_value(data: Any, key: str) -> Any:
+        """事件载荷可能是 dict，也可能是带字段的对象，这里统一取值。"""
+        if data is None:
+            return None
+        if isinstance(data, dict):
+            return data.get(key)
+        return getattr(data, key, None)
+
     def _dispatch_event(self, name: str, event: Any) -> None:
         data = getattr(event, "event_data", None)
-        subscribe_id = getattr(data, "subscribe_id", None)
+        subscribe_id = self._event_value(data, "subscribe_id")
         logger.info(f"{self.plugin_name} 收到 {name}：subscribe_id={subscribe_id}")
         if not self._enabled or subscribe_id is None:
             return
