@@ -33,13 +33,12 @@ from starlette.responses import JSONResponse, Response  # noqa: E402
 from app.plugins import _PluginBase  # noqa: E402
 from app.sdk.logging import logger  # noqa: E402
 from app.sdk.events import eventmanager  # noqa: E402
-from app.schemas.types import ChainEventType, EventType  # noqa: E402
+from app.schemas.types import EventType  # noqa: E402
 
 from .client115 import P115, P115AuthError, P115Error  # noqa: E402
 from .config import DEFAULT_CONFIG, build_form, merge_config, missing_required  # noqa: E402
 from .redirect import build_redirect_response  # noqa: E402
 from .service import SyncService  # noqa: E402
-from .storage115 import Storage115  # noqa: E402
 from .store import Store  # noqa: E402
 
 
@@ -48,8 +47,7 @@ class P115Flow(_PluginBase):
 
     plugin_name = "115 订阅直连"
     plugin_desc = (
-        "订阅缺集 → 网盘搜索 → 云端转存/离线 → 生成 STRM → 刷新媒体库；"
-        "附带 115 存储驱动（可开关）"
+        "订阅缺集 → 网盘搜索 → 云端转存/离线 → 生成 STRM → 刷新媒体库"
     )
     plugin_icon = ""
     plugin_version = _read_plugin_version()
@@ -65,7 +63,6 @@ class P115Flow(_PluginBase):
         self._enabled = False
         self._store: Optional[Store] = None
         self._service: Optional[SyncService] = None
-        self._storage_oper: Optional[Storage115] = None
         self._lock = threading.Lock()
 
     # ---------- 生命周期 ----------
@@ -94,9 +91,6 @@ class P115Flow(_PluginBase):
 
         self._service = SyncService(self._config, logger, self._store)
 
-        if self._config.get("enable_storage") and self._config.get("p115_cookie"):
-            self._register_storage()
-
         if self._enabled:
             logger.info(
                 f"{self.plugin_name} 已启用，兜底周期：{self._config.get('cron')}；"
@@ -104,51 +98,6 @@ class P115Flow(_PluginBase):
             )
         else:
             logger.info(f"{self.plugin_name} 已配置但未启用")
-
-    #: 存储类型标识。必须是稳定英文串：中文会被宿主判定为“不支持的存储类型”
-    STORAGE_TYPE = "p115flow"
-
-    def _register_storage(self) -> None:
-        """准备 115 存储操作对象（不写入宿主存储表）。
-
-        宿主每次 ``add_storage`` 都会追加一条新记录，且其浏览/整理不认插件对象，
-        因此这里只初始化操作对象，供 StorageOperSelection 事件使用。
-        """
-        name = str(self._config.get("storage_display_name") or "115网盘").strip()
-        try:
-            from app.sdk.services import StorageHelper
-
-            self._storage_oper = Storage115(
-                P115(str(self._config.get("p115_cookie") or "")),
-                name,
-                logger,
-                readonly=bool(self._config.get("storage_readonly")),
-            )
-            # 不再向宿主写入存储记录：
-            # MoviePilot 的浏览/整理走内置存储模块，不认插件提供的存储对象，
-            # 自动 add_storage 只会反复在存储页留下一张无法使用的“未配置”卡片。
-            logger.info(
-                f"{self.plugin_name} 存储操作对象已就绪（{name}），"
-                "如无内置 115 存储请直接使用内置类型并填写 Cookie"
-            )
-        except Exception as exc:  # noqa: BLE001
-            self._storage_oper = None
-            logger.warning(f"{self.plugin_name} 注册存储驱动失败：{exc}")
-
-    @eventmanager.register(ChainEventType.StorageOperSelection)
-    def on_storage_select(self, event: Any) -> None:
-        """宿主选中本存储时返回操作对象。"""
-        if not self._storage_oper:
-            return
-        data = getattr(event, "event_data", None)
-        storage = data.get("storage") if isinstance(data, dict) else getattr(data, "storage", None)
-        expected = str(self._config.get("storage_display_name") or "115网盘(订阅直连)").strip()
-        if storage != expected:
-            return
-        if isinstance(data, dict):
-            data["storage_oper"] = self._storage_oper
-        else:
-            data.storage_oper = self._storage_oper
 
     def get_state(self) -> bool:
         return self._enabled

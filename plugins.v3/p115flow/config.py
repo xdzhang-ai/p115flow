@@ -42,10 +42,6 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "path_mappings": "",
     "moviepilot_address": "",
     "mediaserver_name": "",
-    # 存储
-    "enable_storage": False,
-    "storage_display_name": "115网盘(订阅直连)",
-    "storage_readonly": False,
 }
 
 #: 必填项（为空时插件降级为「未配置」，不启动同步）
@@ -88,7 +84,6 @@ _TABS = [
     ("tab-search", "搜索"),
     ("tab-netdisk", "网盘"),
     ("tab-strm", "STRM"),
-    ("tab-storage", "存储"),
 ]
 
 
@@ -171,16 +166,6 @@ def _tab_strm(config: Dict[str, Any]) -> List[dict]:
     ]
 
 
-def _tab_storage(config: Dict[str, Any]) -> List[dict]:
-    return [
-        _row(
-            _switch("enable_storage", "启用 115 存储驱动", "启用后可在 MoviePilot 存储中选择该盘"),
-            _text("storage_display_name", "存储显示名"),
-            _switch("storage_readonly", "只读挂载"),
-        ),
-    ]
-
-
 def build_form(config: Dict[str, Any] | None = None) -> List[dict]:
     """构建配置表单：默认 Tab 分页，失败可切折叠面板（内容同源）。"""
     config = config or DEFAULT_CONFIG
@@ -189,7 +174,6 @@ def build_form(config: Dict[str, Any] | None = None) -> List[dict]:
         ("搜索", _tab_search(config)),
         ("网盘", _tab_netdisk(config)),
         ("STRM", _tab_strm(config)),
-        ("存储", _tab_storage(config)),
     ]
 
     if UI_MODE == "tabs":
