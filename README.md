@@ -66,12 +66,29 @@ pansou 搜索（115 分享优先，其次磁力/电驴）
 | POST | `/api/v1/plugin/P115Flow/sync` | 执行一轮同步，body `{"dry_run": true}` 可试运行 |
 | GET | `/api/v1/plugin/P115Flow/status` | 插件状态 |
 | GET | `/api/v1/plugin/P115Flow/history` | 同步历史 |
+| POST | `/api/v1/plugin/P115Flow/refresh` | 手动刷新媒体库，body `{"paths":["/library/美剧/某剧"]}` |
 | GET | `/api/v1/plugin/P115Flow/redirect_url` | 播放跳转（匿名） |
+
+## STRM 落盘与刮削
+
+STRM 按媒体服务器规范命名，Jellyfin/Emby 扫描后自动刮削：
+
+```
+/library/美剧/镀金时代 (2022) {tmdb-81723}/Season 04/
+        └── 镀金时代 (2022) {tmdb-81723} - S04E01.strm
+	/library/电影/萨利机长 (2016) {tmdb-363676}/
+        └── 萨利机长 (2016) {tmdb-363676}.strm
+```
+
+- 目录名里的 `{tmdb-xxx}` 让媒体服务器直接取 TMDB ID，避免认错片
+- 写入后插件调用媒体服务器刷新（Jellyfin 走全库刷新）
+- 刮削本身由 Jellyfin/Emby 用 TMDB 完成，MoviePilot 不参与
 
 ## 已知限制
 
 - **115 分享接口会限流**：同一 IP 频繁读取分享会被临时封禁（HTTP 405）。插件会识别为 `rate_limited` 并停止本轮，等下一轮重试
 - **离线下载需会员与配额**：非会员提交会返回「云下载配额不足」，插件会在提交前先判断会员状态
+- **存储驱动默认关闭**：开启后按 `p115flow` 类型注册一次（已做查重，不会重复堆条目）
 - **115 存储驱动上传未实现**：`upload` 明确返回 False。注意这与「订阅转存」无关——转存走的是网盘内的分享接收，不经过上传接口
 - **分享转存不消耗云下载配额**，离线下载才消耗；离线需会员
 - pansou 的 115 结果偏少，部分剧集可能长期无 115 源，此时插件只记录“无候选”
