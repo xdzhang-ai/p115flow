@@ -262,11 +262,18 @@ class P115Flow(_PluginBase):
         if not self._enabled:
             return None
         cron = str(self._config.get("cron") or "0 */2 * * *").strip()
+        try:
+            from apscheduler.triggers.cron import CronTrigger
+
+            trigger = CronTrigger.from_crontab(cron)
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"{self.plugin_name} Cron 表达式无效（{cron}）：{exc}，定时同步不启用")
+            return None
         return [
             {
                 "id": "p115flow_sync",
                 "name": "115 订阅直连同步",
-                "trigger": cron,
+                "trigger": trigger,
                 "func": self.run_sync_service,
                 "kwargs": {},
             }
