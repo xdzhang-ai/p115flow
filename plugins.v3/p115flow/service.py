@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .client115 import P115, P115Error, P115ShareExpired
+from .client115 import P115, P115Error, P115RateLimited, P115ShareExpired
 from .matcher import Candidate, Scored, pick
 from .pansou import Pansou, PansouError, ShareLink
 from .planner import PlanResult, build_plan
@@ -218,6 +218,9 @@ class SyncService:
             return 0
         try:
             files = self.p115.list_share(candidate.url)
+        except P115RateLimited as exc:
+            self._logger.warning(f"p115flow 读取分享被限流，本轮停止：{exc}")
+            raise
         except P115ShareExpired:
             self._logger.warning(f"p115flow 分享已失效：{candidate.url}")
             return 0
@@ -440,6 +443,13 @@ class SyncService:
             if mtype == "电影":
                 return self.sync_movie(sub, dry_run=dry_run)
             return self.sync_tv(sub, dry_run=dry_run)
+        except P115RateLimited as exc:
+            return {
+                "title": str(getattr(sub, "name", "") or ""),
+                "type": mtype or "未知",
+                "status": "rate_limited",
+                "reason": f"{str(exc)[:160]}（稍后自动重试）",
+            }
         except P115Error as exc:
             return {
                 "title": str(getattr(sub, "name", "") or ""),
@@ -477,7 +487,7 @@ class SyncService:
                 report.transferred += int(result.get("transferred") or 0)
             elif status == "offline_submitted":
                 report.offlined += 1
-            elif status in ("skip", "no_candidate", "no_match", "no_transfer", "need_vip", "offline_disabled", "offline_failed"):
+            elif status in ("skip", "no_candidate", "no_match", "no_transfer", "need_vip", "offline_disabled", "offline_failed", "rate_limited"):
                 report.skipped += 1
             report.add(**result)
 

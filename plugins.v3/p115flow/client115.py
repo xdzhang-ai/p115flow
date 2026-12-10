@@ -36,6 +36,10 @@ class P115ShareExpired(P115Error):
     """分享链接已失效。"""
 
 
+class P115RateLimited(P115Error):
+    """115 接口限流（频繁读取分享会被封 IP 一段时间）。"""
+
+
 _EXPIRED_HINTS = ("分享已取消", "分享不存在", "分享已过期", "share_not_found")
 _AUTH_HINTS = ("请重新登录", "登录失败", "token", "cookie")
 
@@ -83,6 +87,8 @@ class P115:
                 return func(*args, **kwargs)
             except Exception as exc:  # noqa: BLE001 - 统一归类后重抛
                 text = str(exc)
+                if "405" in text or "429" in text or "Too Many" in text:
+                    raise P115RateLimited(f"115 接口限流：{text[:80]}") from exc
                 if any(h in text for h in _EXPIRED_HINTS):
                     raise P115ShareExpired(text) from exc
                 if any(h in text for h in _AUTH_HINTS):
@@ -197,6 +203,8 @@ class P115:
             raise
         except Exception as exc:  # noqa: BLE001
             text = str(exc)
+            if "405" in text or "429" in text:
+                raise P115RateLimited(f"115 接口限流：{text[:80]}") from exc
             if any(h in text for h in _EXPIRED_HINTS):
                 raise P115ShareExpired(text) from exc
             raise P115Error(f"读取分享失败: {text[:120]}") from exc
