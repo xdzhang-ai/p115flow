@@ -44,7 +44,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "mediaserver_name": "",
     # 存储
     "enable_storage": False,
-    "storage_display_name": "115网盘",
+    "storage_display_name": "115网盘(订阅直连)",
     "storage_readonly": False,
 }
 

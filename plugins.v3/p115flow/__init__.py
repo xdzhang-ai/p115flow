@@ -144,7 +144,8 @@ class P115Flow(_PluginBase):
             return
         data = getattr(event, "event_data", None)
         storage = data.get("storage") if isinstance(data, dict) else getattr(data, "storage", None)
-        if storage != str(self._config.get("storage_display_name") or "115网盘").strip():
+        expected = str(self._config.get("storage_display_name") or "115网盘(订阅直连)").strip()
+        if storage != expected:
             return
         if isinstance(data, dict):
             data["storage_oper"] = self._storage_oper

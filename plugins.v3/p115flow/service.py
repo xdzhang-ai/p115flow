@@ -112,7 +112,7 @@ class SyncService:
 
     # ---------- 基础操作 ----------
 
-    def _walk_files(self, cloud_dir: str, depth: int = 2) -> List[str]:
+    def _walk_files(self, cloud_dir: str, depth: int = 4) -> List[str]:
         """递归收集目录下文件名（默认两层，够覆盖 剧名/季/集 结构）。"""
         names: List[str] = []
         queue: List[Tuple[str, int]] = [(cloud_dir, 0)]
@@ -130,7 +130,7 @@ class SyncService:
                 names.append(item["name"])
         return names
 
-    def _walk_entries(self, cloud_dir: str, depth: int = 2) -> List[Dict[str, Any]]:
+    def _walk_entries(self, cloud_dir: str, depth: int = 4) -> List[Dict[str, Any]]:
         """递归收集目录下的文件条目（含 pickcode 与大小）。"""
         entries: List[Dict[str, Any]] = []
         queue: List[Tuple[str, int]] = [(cloud_dir, 0)]

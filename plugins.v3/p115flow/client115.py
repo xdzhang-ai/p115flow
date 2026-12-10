@@ -151,11 +151,13 @@ class P115:
         cid = self.resolve_cid(path)
         out: List[Dict[str, Any]] = []
         for item in self._children(cid):
-            is_dir = _pick(item, "cid") is not None
+            # 115 的文件条目同时带 cid 和 fid，只能靠 fid 是否为空判断目录
+            fid = _pick(item, "fid", "file_id")
+            is_dir = not fid and _pick(item, "cid") is not None
             out.append(
                 {
                     "name": str(_pick(item, "n", "name") or ""),
-                    "id": str(_pick(item, "cid") if is_dir else _pick(item, "fid", "file_id") or ""),
+                    "id": str(_pick(item, "cid") if is_dir else fid or ""),
                     "is_dir": is_dir,
                     "size": int(_pick(item, "s", "size") or 0),
                     "pickcode": str(_pick(item, "pc", "pick_code") or ""),
