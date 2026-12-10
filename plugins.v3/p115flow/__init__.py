@@ -89,7 +89,9 @@ class P115Flow(_PluginBase):
             logger.error(f"{self.plugin_name} 初始化本地存储失败：{exc}")
             self._store = None
 
-        self._service = SyncService(self._config, logger, self._store)
+        self._service = SyncService(
+            self._config, logger, self._store, plugin_id=self.__class__.__name__
+        )
 
         if self._enabled:
             logger.info(

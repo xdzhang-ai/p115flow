@@ -36,15 +36,21 @@ def parse_mappings(raw: str) -> List[Tuple[str, str]]:
     return pairs
 
 
-def build_content(moviepilot_address: str, pickcode: str) -> str:
+#: 插件 API 路径前缀里的插件 ID，必须与宿主注册的大小写完全一致，
+#: 否则 Jellyfin / 播放器请求会 404（MoviePilot 路由区分大小写）。
+DEFAULT_PLUGIN_ID = "P115Flow"
+
+
+def build_content(moviepilot_address: str, pickcode: str, plugin_id: str = DEFAULT_PLUGIN_ID) -> str:
     """拼出 STRM 内容。"""
     base = (moviepilot_address or "").strip().rstrip("/")
     pickcode = (pickcode or "").strip()
+    plugin_id = (plugin_id or DEFAULT_PLUGIN_ID).strip()
     if not base:
         raise StrmError("未配置 MoviePilot 地址")
     if not pickcode:
         raise StrmError("缺少 pickcode")
-    return f"{base}/api/v1/plugin/p115flow/redirect_url?pickcode={pickcode}"
+    return f"{base}/api/v1/plugin/{plugin_id}/redirect_url?pickcode={pickcode}"
 
 
 def map_cloud_to_local(cloud_path: str, mappings: Iterable[Tuple[str, str]]) -> Optional[Path]:

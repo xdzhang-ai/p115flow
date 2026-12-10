@@ -20,6 +20,7 @@ from .matcher import Candidate, Scored, pick
 from .pansou import Pansou, PansouError, ShareLink
 from .planner import PlanResult, build_plan
 from .strm import (
+    DEFAULT_PLUGIN_ID,
     StrmError,
     build_content,
     build_movie_strm_path,
@@ -67,10 +68,18 @@ class SyncReport:
 class SyncService:
     """把各模块串成一条可重复执行的流程。"""
 
-    def __init__(self, config: Dict[str, Any], logger: Any, store: Optional[Store] = None) -> None:
+    def __init__(
+        self,
+        config: Dict[str, Any],
+        logger: Any,
+        store: Optional[Store] = None,
+        plugin_id: str = DEFAULT_PLUGIN_ID,
+    ) -> None:
         self._config = config or {}
         self._logger = logger
         self._store = store
+        # 插件 API 前缀的大小写必须与宿主注册一致，否则播放端 404
+        self._plugin_id = (plugin_id or DEFAULT_PLUGIN_ID).strip()
         self._p115: Optional[P115] = None
         self._pansou: Optional[Pansou] = None
 
@@ -210,7 +219,7 @@ class SyncService:
             if not pickcode:
                 continue
             try:
-                content = build_content(base, pickcode)
+                content = build_content(base, pickcode, self._plugin_id)
                 if kind == "movie":
                     target = build_movie_strm_path(local_root, title, year, tmdb_id)
                 else:
@@ -222,7 +231,7 @@ class SyncService:
                     target = build_series_strm_path(
                         local_root, title, year, int(season), episode, tmdb_id
                     )
-                if write_to_path(content, target):
+                if write_to_path(content, target, overwrite=True):
                     written += 1
                     touched.append(target)
             except (StrmError, OSError) as exc:
