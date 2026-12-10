@@ -105,8 +105,15 @@ class P115Flow(_PluginBase):
         else:
             logger.info(f"{self.plugin_name} 已配置但未启用")
 
+    #: 存储类型标识。必须是稳定英文串：中文会被宿主判定为“不支持的存储类型”
+    STORAGE_TYPE = "p115flow"
+
     def _register_storage(self) -> None:
-        """把 115 网盘注册为一个存储驱动（可关闭）。"""
+        """注册 115 存储驱动。
+
+        宿主 ``add_storage`` 每次都会追加一条新记录，因此这里先查重，
+        避免每次重载插件都在存储页堆出一条“未配置”的空条目。
+        """
         name = str(self._config.get("storage_display_name") or "115网盘").strip()
         try:
             from app.sdk.services import StorageHelper
@@ -117,8 +124,15 @@ class P115Flow(_PluginBase):
                 logger,
                 readonly=bool(self._config.get("storage_readonly")),
             )
-            StorageHelper().add_storage(storage=name, name=name, conf={})
-            logger.info(f"{self.plugin_name} 已注册存储驱动：{name}")
+            existing = [
+                item for item in (StorageHelper.get_storagies() or [])
+                if str(getattr(item, "type", "")) == self.STORAGE_TYPE
+            ]
+            if existing:
+                logger.info(f"{self.plugin_name} 存储驱动已存在，跳过重复注册：{name}")
+                return
+            StorageHelper().add_storage(storage=self.STORAGE_TYPE, name=name, conf={})
+            logger.info(f"{self.plugin_name} 已注册存储驱动：{name}（类型 {self.STORAGE_TYPE}）")
         except Exception as exc:  # noqa: BLE001
             self._storage_oper = None
             logger.warning(f"{self.plugin_name} 注册存储驱动失败：{exc}")

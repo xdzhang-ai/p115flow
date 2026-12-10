@@ -19,7 +19,15 @@ from .client115 import P115, P115Error, P115RateLimited, P115ShareExpired
 from .matcher import Candidate, Scored, pick
 from .pansou import Pansou, PansouError, ShareLink
 from .planner import PlanResult, build_plan
-from .strm import StrmError, build_content, map_cloud_to_local, parse_mappings, write_strm
+from .strm import (
+    StrmError,
+    build_content,
+    build_movie_strm_path,
+    build_series_strm_path,
+    map_cloud_to_local,
+    parse_mappings,
+    write_to_path,
+)
 from .store import Store
 
 #: 视为正片的扩展名
@@ -163,13 +171,38 @@ class SyncService:
                     return f"{root}/{name}"
         return f"{root}/{candidates[0]}"
 
-    def _ensure_strms(self, cloud_dir: str, only_new: bool = True) -> int:
-        """给目录内视频补写 STRM，返回新写入数量。"""
+    def _local_root(self, cloud_dir: str) -> Optional[Path]:
+        """把 115 目录映射回本地根目录（取最长前缀）。"""
+        best: Optional[Tuple[str, str]] = None
+        for local_root, cloud_root in self._mappings():
+            root = cloud_root.rstrip("/")
+            if cloud_dir == root or cloud_dir.startswith(root + "/"):
+                if best is None or len(root) > len(best[1]):
+                    best = (local_root, root)
+        return Path(best[0]) if best else None
+
+    def _ensure_strms(
+        self,
+        cloud_dir: str,
+        title: str,
+        year: Optional[str],
+        kind: str,
+        season: Optional[int] = None,
+        tmdb_id: Optional[str] = None,
+    ) -> int:
+        """按媒体服务器规范目录写入 STRM，并返回新写入数量。
+
+        剧集：``剧名 (年) {tmdb-id}/Season 01/剧名 - S01E01.strm``
+        电影：``片名 (年) {tmdb-id}/片名 (年).strm``
+        """
         base = str(self._config.get("moviepilot_address") or "")
-        local_dir = map_cloud_to_local(cloud_dir, self._mappings())
-        if local_dir is None:
+        local_root = self._local_root(cloud_dir)
+        if local_root is None:
+            self._logger.warning(f"p115flow 目录未匹配 path_mappings，跳过 STRM：{cloud_dir}")
             return 0
+
         written = 0
+        touched: List[Path] = []
         for item in self._walk_entries(cloud_dir):
             if Path(item["name"]).suffix.lower() not in VIDEO_EXT:
                 continue
@@ -178,11 +211,40 @@ class SyncService:
                 continue
             try:
                 content = build_content(base, pickcode)
-                if write_strm(content, local_dir, Path(item["name"]).stem, overwrite=not only_new):
+                if kind == "movie":
+                    target = build_movie_strm_path(local_root, title, year, tmdb_id)
+                else:
+                    episode = _episode_of(item["name"])
+                    if not episode or season is None:
+                        continue
+                    target = build_series_strm_path(
+                        local_root, title, year, int(season), episode, tmdb_id
+                    )
+                if write_to_path(content, target):
                     written += 1
+                    touched.append(target)
             except (StrmError, OSError) as exc:
                 self._logger.warning(f"p115flow 写 STRM 失败：{exc}")
+
+        if written:
+            self._logger.info(f"p115flow 写入 {written} 个 STRM（{kind}），目录：{local_root}")
+            self._refresh(touched)
         return written
+
+    def _refresh(self, targets: Iterable[Path]) -> None:
+        """通知媒体服务器刷新落盘目录。"""
+        names = self._config.get("mediaserver_name") or ""
+        if isinstance(names, str):
+            names = [n.strip() for n in names.split(",") if n.strip()]
+        if not names:
+            return
+        dirs = sorted({str(p.parent) for p in targets})
+        try:
+            from .refresh import refresh_media_servers
+
+            refresh_media_servers(dirs, list(names), self._logger)
+        except Exception as exc:  # noqa: BLE001
+            self._logger.warning(f"p115flow 刷新媒体库失败：{exc}")
 
     def _search(self, keyword: str, kinds: Tuple[str, ...]) -> List[Candidate]:
         """搜索并转成候选；kinds 决定要 115 分享还是磁力/电驴。"""
@@ -313,7 +375,10 @@ class SyncService:
                 self._logger.info(f"p115flow 转存 {title} 第{season}季 {count} 个文件")
                 break
 
-        written = self._ensure_strms(target_dir) if transferred else 0
+        written = (
+            self._ensure_strms(target_dir, title, year, "series", season=int(season), tmdb_id=media_id)
+            if transferred else 0
+        )
 
         if not transferred:
             offline_candidates: List[Candidate] = []
@@ -399,7 +464,9 @@ class SyncService:
             target_cid = self.p115.resolve_cid(target_dir, create=True)
             count = self._receive_share(chosen[0].candidate, target_cid)
             if count:
-                written = self._ensure_strms(target_dir)
+                written = self._ensure_strms(
+                    target_dir, title, year, "movie", tmdb_id=str(getattr(sub, "media_id", "") or "") or None
+                )
                 return {
                     "title": title,
                     "type": "电影",

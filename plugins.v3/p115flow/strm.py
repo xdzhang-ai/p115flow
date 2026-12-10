@@ -79,3 +79,57 @@ def write_strm(
     except OSError as exc:
         raise StrmError(f"写入 STRM 失败: {target}: {exc}") from exc
     return target
+
+
+# ---------------------------------------------------------------------------
+# Jellyfin / Emby 规范路径
+# ---------------------------------------------------------------------------
+
+#: 剧集标识后缀（与既有库保持一致，便于媒体服务器直接识别）
+TMDB_SUFFIX = " {{tmdb-{tmdb_id}}}"
+
+
+def _show_name(title: str, year: str | None, tmdb_id: str | None = None) -> str:
+    name = f"{title} ({year})" if year else title
+    if tmdb_id:
+        name += TMDB_SUFFIX.format(tmdb_id=tmdb_id)
+    return name
+
+
+def build_series_strm_path(
+    local_root: Path,
+    title: str,
+    year: str | None,
+    season: int,
+    episode: int,
+    tmdb_id: str | None = None,
+) -> Path:
+    """剧集 STRM 路径：``<root>/剧名 (年) {tmdb-id}/Season 01/剧名 - S01E01.strm``。"""
+    show = _show_name(title, year, tmdb_id)
+    season_dir = f"Season {int(season):02d}"
+    filename = f"{show} - S{int(season):02d}E{int(episode):02d}.strm"
+    return Path(local_root) / show / season_dir / filename
+
+
+def build_movie_strm_path(
+    local_root: Path,
+    title: str,
+    year: str | None,
+    tmdb_id: str | None = None,
+) -> Path:
+    """电影 STRM 路径：``<root>/片名 (年) {tmdb-id}/片名 (年).strm``。"""
+    name = _show_name(title, year, tmdb_id)
+    return Path(local_root) / name / f"{name}.strm"
+
+
+def write_to_path(content: str, target: Path, overwrite: bool = False) -> Path | None:
+    """按完整路径写 STRM；已存在且非空则跳过。"""
+    target = Path(target)
+    if target.exists() and target.stat().st_size > 0 and not overwrite:
+        return None
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content.strip() + "\n", encoding="utf-8")
+    except OSError as exc:
+        raise StrmError(f"写入 STRM 失败: {target}: {exc}") from exc
+    return target
