@@ -72,12 +72,17 @@ def refresh_media_servers(paths: Iterable[str], server_names: List[str], logger:
         if instance is None or getattr(instance, "is_inactive", lambda: False)():
             logger.warning(f"p115flow 媒体服务器 {name} 不可用")
             continue
-        if not hasattr(instance, "refresh_library_by_items"):
-            logger.warning(f"p115flow 媒体服务器 {name} 不支持条目级刷新")
-            continue
         try:
-            instance.refresh_library_by_items(items)
-            refreshed += 1
+            if hasattr(instance, "refresh_library_by_items"):
+                instance.refresh_library_by_items(items)
+                refreshed += 1
+            elif hasattr(instance, "refresh_root_library"):
+                # Jellyfin 客户端只提供全库刷新，走降级路径（较慢但有效）
+                instance.refresh_root_library()
+                refreshed += 1
+                logger.info(f"p115flow 媒体服务器 {name} 已触发全库刷新")
+            else:
+                logger.warning(f"p115flow 媒体服务器 {name} 没有可用的刷新接口")
         except Exception as exc:  # noqa: BLE001
             logger.warning(f"p115flow 刷新 {name} 失败：{exc}")
     return refreshed
