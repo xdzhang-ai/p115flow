@@ -233,6 +233,12 @@ class P115Flow(_PluginBase):
                 "summary": "查看同步历史",
             },
             {
+                "path": "/refresh",
+                "endpoint": self.api_refresh,
+                "methods": ["POST"],
+                "summary": "刷新指定目录到媒体服务器",
+            },
+            {
                 "path": "/redirect_url",
                 "endpoint": self.api_redirect,
                 "methods": ["GET", "HEAD"],
@@ -262,6 +268,24 @@ class P115Flow(_PluginBase):
                 "store": self._store.summary() if self._store else {},
             },
         }
+
+    def api_refresh(self, payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+        """手动触发媒体库刷新（给 STRM 落盘后补刮削用）。"""
+        paths = list((payload or {}).get("paths") or [])
+        if not paths:
+            return {"success": False, "message": "缺少 paths"}
+        names = self._config.get("mediaserver_name") or ""
+        if isinstance(names, str):
+            names = [n.strip() for n in names.split(",") if n.strip()]
+        if not names:
+            return {"success": False, "message": "未配置媒体服务器名称"}
+        try:
+            from .refresh import refresh_media_servers
+
+            count = refresh_media_servers(paths, list(names), logger)
+        except Exception as exc:  # noqa: BLE001
+            return {"success": False, "message": f"刷新失败: {str(exc)[:160]}"}
+        return {"success": True, "data": {"refreshed_servers": count, "paths": paths}}
 
     def api_history(self) -> Dict[str, Any]:
         return {"success": True, "data": self._store.history(50) if self._store else []}
