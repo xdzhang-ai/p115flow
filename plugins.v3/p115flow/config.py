@@ -78,8 +78,10 @@ def missing_required(config: Dict[str, Any]) -> List[str]:
 # 配置页（Vuetify 模式，无需前端构建）
 # ---------------------------------------------------------------------------
 
-#: 界面模式：tabs = VTabs 分页；panels = VExpansionPanels 折叠分组
-UI_MODE = "tabs"
+#: 界面模式：
+#: - panels = VExpansionPanels 折叠分组（宿主已有先例，默认最稳）
+#: - tabs = VTabs 分页（部分构建未注册 VTabs 时会空白，切换前请先打开配置页确认）
+UI_MODE = "panels"
 
 _TABS = [
     ("tab-basic", "基础"),
