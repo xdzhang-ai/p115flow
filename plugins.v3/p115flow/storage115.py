@@ -56,7 +56,7 @@ class Storage115:
             items.append(
                 FileItem(
                     storage=self._disk_name,
-                    path=Path(path),
+                    path=str(path),
                     type="dir" if entry.get("is_dir") else "file",
                     name=name,
                     basename=Path(name).stem,
