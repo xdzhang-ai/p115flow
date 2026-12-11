@@ -81,9 +81,15 @@ class Store:
 
     def history(self, limit: int = 50, subscribe_id: Optional[int] = None) -> List[Dict[str, Any]]:
         with self._conn() as conn:
-            rows = conn.execute(
-                "SELECT * FROM history ORDER BY ts DESC LIMIT ?", (int(limit),)
-            ).fetchall()
+            if subscribe_id is not None:
+                rows = conn.execute(
+                    "SELECT * FROM history WHERE subscribe_id = ? ORDER BY ts DESC, id DESC LIMIT ?",
+                    (int(subscribe_id), int(limit)),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM history ORDER BY ts DESC, id DESC LIMIT ?", (int(limit),)
+                ).fetchall()
         return [dict(row) for row in rows]
 
     def summary(self) -> Dict[str, int]:
