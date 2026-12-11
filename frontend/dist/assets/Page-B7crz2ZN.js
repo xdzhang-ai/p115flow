@@ -33,15 +33,23 @@ const status = __mf_13({});
 const history = __mf_13([]);
 
 const STATE_MAP = {
+  ok: { label: '成功', color: 'success' },
   success: { label: '成功', color: 'success' },
+  transferred: { label: '已转存', color: 'success' },
+  offline_submitted: { label: '已提交离线', color: 'success' },
   skip: { label: '跳过', color: 'warning' },
   no_match: { label: '未找到资源', color: 'info' },
-  transferred: { label: '已转存', color: 'success' },
+  no_candidate: { label: '无候选', color: 'info' },
+  no_transfer: { label: '无需转存', color: 'info' },
+  info: { label: '信息', color: 'info' },
+  dry_run: { label: '试运行', color: 'secondary' },
+  need_vip: { label: '需要会员', color: 'deep-orange' },
+  offline_disabled: { label: '未开离线', color: 'secondary' },
+  rate_limited: { label: '被限流', color: 'deep-orange' },
+  offline_failed: { label: '离线失败', color: 'error' },
   failed: { label: '失败', color: 'error' },
   fail: { label: '失败', color: 'error' },
   error: { label: '失败', color: 'error' },
-  rate_limited: { label: '被限流', color: 'deep-orange' },
-  dry_run: { label: '试运行', color: 'secondary' },
 };
 
 function stateOf(item) {
@@ -388,6 +396,6 @@ return (_ctx, _cache) => {
 }
 
 };
-const Page = /*#__PURE__*/_export_sfc(_sfc_main, [['__scopeId',"data-v-70c5fe27"]]);
+const Page = /*#__PURE__*/_export_sfc(_sfc_main, [['__scopeId',"data-v-5c8f35db"]]);
 
 export { Page as default };

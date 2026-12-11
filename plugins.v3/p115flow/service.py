@@ -268,6 +268,18 @@ class SyncService:
         except Exception as exc:  # noqa: BLE001
             self._logger.warning(f"p115flow 刷新媒体库失败：{exc}")
 
+    def _sync_subscribe_progress(self, sub: Any, have: int, total: int) -> None:
+        """把实际集数回写给 MoviePilot 订阅，避免它的缺集统计与实际不符。"""
+        try:
+            from app.db.oper.subscribe import SubscribeOper  # 延迟导入
+
+            mp_total = int(getattr(sub, "total_episode", 0) or 0) or int(total)
+            lack = max(0, mp_total - int(have))
+            SubscribeOper().update(int(sub.id), {"lack_episode": lack})
+            self._logger.info(f"p115flow 订阅 {sub.id} 缺集数更新为 {lack}（已有 {have}/{mp_total}）")
+        except Exception as exc:  # noqa: BLE001
+            self._logger.warning(f"p115flow 更新订阅缺集数失败：{exc}")
+
     def _existing_quality_tier(self, names: Iterable[str]) -> Optional[int]:
         """从已有文件名推断当前画质档位（0=2160p，1=1080p，2=720p）。"""
         best: Optional[int] = None
@@ -407,12 +419,27 @@ class SyncService:
                 healed = self._ensure_strms(
                     cloud_dir, title, year, "series", season=int(season), tmdb_id=media_id
                 )
+            have = len(plan.have)
+            total = len(plan.aired) or have
+            eps_text = f"{have}/{total} 集"
+            if not dry_run:
+                self._sync_subscribe_progress(sub, have, total)
+            if healed:
+                return {
+                    "title": title,
+                    "type": "电视剧",
+                    "status": "ok",
+                    "reason": f"{eps_text}已齐，补齐 {healed} 个 STRM",
+                    "strm_written": healed,
+                    "transferred": 0,
+                    "plan": plan.as_dict(),
+                }
             return {
                 "title": title,
                 "type": "电视剧",
                 "status": "skip",
-                "reason": "没有缺失集" + (f"，补齐 {healed} 个 STRM" if healed else ""),
-                "strm_written": healed,
+                "reason": f"{eps_text}已齐，无需处理",
+                "strm_written": 0,
                 "plan": plan.as_dict(),
             }
         if dry_run:
@@ -482,10 +509,15 @@ class SyncService:
                 "candidates": len(candidates),
             }
 
+        have = len(plan.have)
+        total = len(plan.aired) or have
+        if not dry_run:
+            self._sync_subscribe_progress(sub, have + transferred, total)
         return {
             "title": title,
             "type": "电视剧",
             "status": "ok",
+            "reason": f"补到 {have + transferred}/{total} 集",
             "plan": plan.as_dict(),
             "transferred": transferred,
             "strm_written": written,
@@ -511,12 +543,24 @@ class SyncService:
                     cloud_dir, title, year, "movie",
                     tmdb_id=str(getattr(sub, "media_id", "") or "") or None,
                 )
+            if not dry_run:
+                self._sync_subscribe_progress(sub, 1, 1)
+            if healed:
+                return {
+                    "title": title,
+                    "type": "电影",
+                    "status": "ok",
+                    "reason": f"正片已存在（{len(existing)} 个文件），补齐 {healed} 个 STRM",
+                    "strm_written": healed,
+                    "transferred": 0,
+                    "files": len(existing),
+                }
             return {
                 "title": title,
                 "type": "电影",
                 "status": "skip",
-                "reason": "正片已存在" + (f"，补齐 {healed} 个 STRM" if healed else ""),
-                "strm_written": healed,
+                "reason": "正片已存在",
+                "strm_written": 0,
                 "files": len(existing),
             }
 
@@ -642,11 +686,13 @@ class SyncService:
                 report.skipped += 1
             report.add(**result)
 
-            if self._store:
+            # 「没有缺集、也没有补 STRM」属于空跑，不写历史，避免刷屏
+            boring = status == "skip" and not result.get("strm_written")
+            if self._store and not boring:
                 self._store.add_history(
                     title=str(result.get("title") or ""),
                     action="sync",
-                    status="success" if status in ("ok", "dry_run", "offline_submitted") else status,
+                    status="ok" if status in ("ok", "dry_run", "offline_submitted") else status,
                     message=str(result.get("reason") or ""),
                     subscribe_id=getattr(sub, "id", None),
                     season=getattr(sub, "season", None),
