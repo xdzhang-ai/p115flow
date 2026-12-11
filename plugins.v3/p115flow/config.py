@@ -41,6 +41,14 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     # STRM
     "strm_local_root": "",
     "path_mappings": "",
+    "mapping_1_local": "",
+    "mapping_1_cloud": "",
+    "mapping_2_local": "",
+    "mapping_2_cloud": "",
+    "mapping_3_local": "",
+    "mapping_3_cloud": "",
+    "mapping_4_local": "",
+    "mapping_4_cloud": "",
     "moviepilot_address": "",
     "mediaserver_name": "",
 }
@@ -118,6 +126,29 @@ def _textarea(model: str, label: str, hint: str = "") -> dict:
     return {"component": "VTextarea", "props": props}
 
 
+def _mapping_card(index: int) -> dict:
+    """一组路径映射：本地目录 ↔ 115 目录。"""
+    return {
+        "component": "VCard",
+        "props": {"variant": "tonal", "class": "mb-2"},
+        "content": [
+            {"component": "VCardText", "props": {"class": "py-2"}, "content": [
+                {"component": "VRow", "props": {"align": "center"}, "content": [
+                    {"component": "VCol", "props": {"cols": 12, "sm": 5}, "content": [
+                        _text(f"mapping_{index}_local", "本地目录", placeholder="/library/美剧"),
+                    ]},
+                    {"component": "VCol", "props": {"cols": 12, "sm": 2, "class": "text-center"}, "content": [
+                        {"component": "span", "props": {"class": "text-h6 text-medium-emphasis"}, "text": "↔"},
+                    ]},
+                    {"component": "VCol", "props": {"cols": 12, "sm": 5}, "content": [
+                        _text(f"mapping_{index}_cloud", "115 目录", placeholder="/电影/美剧"),
+                    ]},
+                ]},
+            ]},
+        ],
+    }
+
+
 def _row(*items: dict) -> dict:
     return {"component": "VRow", "content": [{"component": "VCol", "props": {"cols": 12}, "content": [i]} for i in items]}
 
@@ -163,7 +194,19 @@ def _tab_strm(config: Dict[str, Any]) -> List[dict]:
             _text("strm_local_root", "STRM 根目录", "目录映射写相对路径时以此为根；写绝对路径则以映射为准"),
             _text("moviepilot_address", "MoviePilot 地址 *", "例：http://your-host:port", "http://your-host:port"),
         ),
-        _row(_textarea("path_mappings", "目录映射", "每行：本地目录#115目录，例：/library/国剧#/电影/国剧")),
+        {
+            "component": "VRow",
+            "props": {"class": "mb-1"},
+            "content": [
+                {"component": "VCol", "props": {"cols": 12}, "content": [
+                    {"component": "div", "props": {"class": "text-subtitle-2 mb-1"},
+                     "text": "路径映射（本地目录 ↔ 115 目录）"},
+                    {"component": "div", "props": {"class": "text-caption text-medium-emphasis"},
+                     "text": "填几组用几组，留空即忽略。例：本地 /library/美剧 ↔ 网盘 /电影/美剧"},
+                ]},
+            ],
+        },
+        *[_mapping_card(i) for i in range(1, 5)],
         _row(_text("mediaserver_name", "媒体服务器名称", "留空则跳过刷新")),
     ]
 
@@ -213,3 +256,17 @@ def build_form(config: Dict[str, Any] | None = None) -> List[dict]:
             ],
         }
     ]
+
+
+def build_mappings(config: Dict[str, Any] | None = None) -> str:
+    """把卡片式映射合成为 ``本地#115`` 多行文本；新字段全空时回退旧配置。"""
+    config = config or {}
+    lines = []
+    for index in range(1, 5):
+        local = str(config.get(f"mapping_{index}_local") or "").strip()
+        cloud = str(config.get(f"mapping_{index}_cloud") or "").strip()
+        if local and cloud:
+            lines.append(f"{local}#{cloud}")
+    if lines:
+        return "\n".join(lines)
+    return str(config.get("path_mappings") or "").strip()

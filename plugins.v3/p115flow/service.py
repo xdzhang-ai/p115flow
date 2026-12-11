@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .client115 import P115, P115Error, P115RateLimited, P115ShareExpired
+from .config import build_mappings
 from .matcher import Candidate, Scored, pick
 from .pansou import Pansou, PansouError, ShareLink
 from .planner import PlanResult, build_plan
@@ -117,7 +118,7 @@ class SyncService:
         return tuple(raw)
 
     def _mappings(self) -> List[Tuple[str, str]]:
-        return parse_mappings(str(self._config.get("path_mappings") or ""))
+        return parse_mappings(build_mappings(self._config))
 
     # ---------- 基础操作 ----------
 
@@ -400,7 +401,20 @@ class SyncService:
             total_episode=getattr(sub, "total_episode", None),
         )
         if not plan.missing:
-            return {"title": title, "type": "电视剧", "status": "skip", "reason": "没有缺失集", "plan": plan.as_dict()}
+            healed = 0
+            if not dry_run and cloud_dir:
+                # 已有集但 STRM 可能缺失（例如上次写入失败），这里补齐
+                healed = self._ensure_strms(
+                    cloud_dir, title, year, "series", season=int(season), tmdb_id=media_id
+                )
+            return {
+                "title": title,
+                "type": "电视剧",
+                "status": "skip",
+                "reason": "没有缺失集" + (f"，补齐 {healed} 个 STRM" if healed else ""),
+                "strm_written": healed,
+                "plan": plan.as_dict(),
+            }
         if dry_run:
             return {"title": title, "type": "电视剧", "status": "dry_run", "plan": plan.as_dict()}
 
@@ -491,7 +505,20 @@ class SyncService:
             if Path(name).suffix.lower() in VIDEO_EXT
         ]
         if existing:
-            return {"title": title, "type": "电影", "status": "skip", "reason": "正片已存在", "files": len(existing)}
+            healed = 0
+            if not dry_run and cloud_dir:
+                healed = self._ensure_strms(
+                    cloud_dir, title, year, "movie",
+                    tmdb_id=str(getattr(sub, "media_id", "") or "") or None,
+                )
+            return {
+                "title": title,
+                "type": "电影",
+                "status": "skip",
+                "reason": "正片已存在" + (f"，补齐 {healed} 个 STRM" if healed else ""),
+                "strm_written": healed,
+                "files": len(existing),
+            }
 
         keywords = [f"{title} {year}" if year else title, title]
         candidates: List[Candidate] = []
