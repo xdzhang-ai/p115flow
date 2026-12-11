@@ -17,72 +17,62 @@
 
     <v-alert v-if="error" type="error" variant="tonal" class="mb-3" closable @click:close="error = null">{{ error }}</v-alert>
 
-    <!-- 订阅任务流 -->
-    <div class="d-flex align-center mb-2">
-      <span class="text-subtitle-1 font-weight-medium">任务流</span>
-      <v-chip size="x-small" variant="tonal" class="ml-2">{{ pipelines.length }} 个订阅</v-chip>
-    </div>
-
-    <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-2" />
-
-    <v-card v-for="item in pipelines" :key="item.subscribe_id" variant="outlined" class="mb-3 p115-flow">
-      <v-card-item class="py-2">
-        <v-card-title class="text-body-2 d-flex align-center flex-wrap ga-2">
-          {{ item.title }}
-          <span v-if="item.season" class="text-caption text-medium-emphasis">第 {{ item.season }} 季</span>
-          <v-chip :color="chipColor(item.status)" size="x-small" variant="flat">{{ stateLabel(item.status) }}</v-chip>
-          <v-chip v-if="episodeText(item)" size="x-small" variant="tonal">{{ episodeText(item) }}</v-chip>
-        </v-card-title>
-        <v-card-subtitle class="text-caption">
-          {{ formatTime(item.time) }}<span v-if="item.message"> · {{ item.message }}</span>
-        </v-card-subtitle>
-      </v-card-item>
-      <v-card-text class="pt-0 pb-2">
-        <div class="p115-steps">
-          <div v-for="(step, i) in item.steps" :key="step.key" class="p115-step" :class="`is-${step.state}`">
-            <div v-if="i > 0" class="p115-line" :class="i <= item.node ? 'is-done' : ''" />
-            <div class="p115-node">
-              <div class="p115-dot">
-                <v-icon v-if="step.state === 'done'" size="12">mdi-check</v-icon>
-                <v-icon v-else-if="step.state === 'current'" size="12">mdi-circle</v-icon>
-              </div>
-              <div class="p115-label">{{ step.label }}</div>
-            </div>
-          </div>
-        </div>
-      </v-card-text>
-    </v-card>
-
-    <v-card v-if="!pipelines.length && !loading" variant="outlined">
-      <v-card-text class="text-caption text-medium-emphasis">当前没有运行中的订阅</v-card-text>
-    </v-card>
-
-    <!-- 最近活动 -->
-    <v-card variant="outlined" class="mt-4">
+    <!-- 订阅任务总览 -->
+    <v-card variant="outlined">
       <v-card-item>
-        <v-card-title class="text-subtitle-1">最近活动</v-card-title>
+        <v-card-title class="text-subtitle-1">订阅任务</v-card-title>
+        <v-card-subtitle class="text-caption">点开任意订阅查看它的任务流与执行记录</v-card-subtitle>
         <template #append>
-          <span class="text-caption text-medium-emphasis">共 {{ history.length }} 条</span>
+          <v-chip size="x-small" variant="tonal">{{ pipelines.length }} 个</v-chip>
         </template>
       </v-card-item>
       <v-divider />
-      <v-list v-if="history.length" density="compact" lines="two">
-        <v-list-item v-for="item in history" :key="item.id">
-          <template #prepend>
-            <v-chip :color="chipColor(item.status)" size="small" variant="flat" class="mr-3 p115-chip">
-              {{ stateLabel(item.status) }}
-            </v-chip>
-          </template>
-          <v-list-item-title class="text-body-2">
-            {{ item.title || '未命名' }}
-            <span v-if="item.season" class="text-caption text-medium-emphasis ml-1">第 {{ item.season }} 季</span>
-          </v-list-item-title>
-          <v-list-item-subtitle class="text-caption">
-            {{ formatTime(item.ts) }}<span v-if="item.message"> · {{ item.message }}</span>
-          </v-list-item-subtitle>
-        </v-list-item>
-      </v-list>
-      <v-card-text v-else class="text-caption text-medium-emphasis">还没有记录</v-card-text>
+      <v-progress-linear v-if="loading" indeterminate color="primary" />
+      <v-expansion-panels v-if="pipelines.length" variant="accordion" class="p115-panels">
+        <v-expansion-panel v-for="item in pipelines" :key="item.subscribe_id" :value="item.subscribe_id">
+          <v-expansion-panel-title>
+            <div class="d-flex align-center flex-wrap ga-2 w-100">
+              <span class="text-body-2 font-weight-medium">{{ item.title }}</span>
+              <span v-if="item.season" class="text-caption text-medium-emphasis">第 {{ item.season }} 季</span>
+              <v-chip :color="chipColor(item.status)" size="x-small" variant="flat">{{ stateLabel(item.status) }}</v-chip>
+              <v-chip v-if="episodeText(item)" size="x-small" variant="tonal">{{ episodeText(item) }}</v-chip>
+              <v-spacer />
+              <span class="text-caption text-medium-emphasis">{{ item.step }} · {{ formatTime(item.time) }}</span>
+            </div>
+          </v-expansion-panel-title>
+          <v-expansion-panel-text>
+            <!-- 节点流转 -->
+            <div class="p115-steps mb-3">
+              <div v-for="(step, i) in item.steps" :key="step.key" class="p115-step" :class="`is-${step.state}`">
+                <div v-if="i > 0" class="p115-line" :class="i <= item.node ? 'is-done' : ''" />
+                <div class="p115-node">
+                  <div class="p115-dot">
+                    <v-icon v-if="step.state === 'done'" size="12">mdi-check</v-icon>
+                    <v-icon v-else-if="step.state === 'current'" size="12">mdi-circle</v-icon>
+                  </div>
+                  <div class="p115-label">{{ step.label }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="item.message" class="text-caption text-medium-emphasis mb-2">最近结果：{{ item.message }}</div>
+
+            <!-- 该订阅的执行记录 -->
+            <div v-if="item.events && item.events.length" class="p115-events">
+              <div class="text-caption text-medium-emphasis mb-1">执行记录</div>
+              <div v-for="(ev, j) in item.events" :key="j" class="d-flex align-center ga-2 py-1">
+                <v-chip :color="chipColor(ev.status)" size="x-small" variant="flat" class="p115-mini">
+                  {{ stateLabel(ev.status) }}
+                </v-chip>
+                <span class="text-caption text-medium-emphasis">{{ formatTime(ev.ts) }}</span>
+                <span class="text-caption">{{ ev.message || '—' }}</span>
+              </div>
+            </div>
+            <div v-else class="text-caption text-medium-emphasis">还没有执行记录</div>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
+      <v-card-text v-else class="text-caption text-medium-emphasis">当前没有运行中的订阅</v-card-text>
     </v-card>
   </div>
 </template>
@@ -100,7 +90,6 @@ const loading = ref(false)
 const syncing = ref(false)
 const error = ref(null)
 const pipelines = ref([])
-const history = ref([])
 
 const STATE_MAP = {
   ok: { label: '成功', color: 'success' },
@@ -148,15 +137,8 @@ async function load() {
   loading.value = true
   error.value = null
   try {
-    const [flow, hist] = await Promise.all([
-      props.api.get('plugin/P115Flow/pipeline').catch(() => null),
-      props.api.get('plugin/P115Flow/history').catch(() => null),
-    ])
-    if (flow) pipelines.value = (flow.data || flow || []).slice(0, 20)
-    if (hist) {
-      const data = hist.data || hist
-      history.value = (Array.isArray(data) ? data : (data.items || [])).slice(0, 15)
-    }
+    const flow = await props.api.get('plugin/P115Flow/pipeline').catch(() => null)
+    if (flow) pipelines.value = flow.data || flow || []
   } catch (e) {
     error.value = String(e?.message || e)
   } finally {
@@ -183,10 +165,10 @@ onMounted(load)
 
 <style scoped>
 .p115-page { width: 100%; }
-.p115-chip { min-width: 64px; justify-content: center; }
+.p115-panels { border-top: none; }
+.p115-mini { min-width: 64px; justify-content: center; }
 
-.p115-flow { overflow: hidden; }
-.p115-steps { display: flex; align-items: flex-start; width: 100%; padding-top: 4px; }
+.p115-steps { display: flex; align-items: flex-start; width: 100%; }
 .p115-step { display: flex; align-items: center; flex: 1; min-width: 0; }
 .p115-step:last-child { flex: 0 0 auto; }
 .p115-line { flex: 1; height: 2px; background: rgba(255, 255, 255, 0.12); margin: 0 2px; align-self: center; margin-top: -18px; }
@@ -202,4 +184,5 @@ onMounted(load)
 .p115-label { font-size: 11px; line-height: 1.2; white-space: nowrap; color: rgba(255, 255, 255, 0.55); }
 .is-done .p115-label { color: rgba(255, 255, 255, 0.8); }
 .is-current .p115-label { color: rgb(var(--v-theme-primary)); font-weight: 600; }
+.p115-events { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 6px; }
 </style>

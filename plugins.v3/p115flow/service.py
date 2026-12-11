@@ -341,6 +341,14 @@ class SyncService:
                 "total_episode": getattr(sub, "total_episode", None),
                 "lack_episode": getattr(sub, "lack_episode", None),
                 "steps": steps,
+                "events": [
+                    {
+                        "ts": row.get("ts"),
+                        "status": row.get("status"),
+                        "message": row.get("message"),
+                    }
+                    for row in rows
+                ],
             })
         return result
 
