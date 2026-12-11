@@ -215,10 +215,10 @@ def build_form(config: Dict[str, Any] | None = None) -> List[dict]:
     """构建配置表单：默认 Tab 分页，失败可切折叠面板（内容同源）。"""
     config = config or DEFAULT_CONFIG
     panels = [
-        ("基础", _tab_basic(config)),
-        ("搜索", _tab_search(config)),
-        ("网盘", _tab_netdisk(config)),
-        ("STRM", _tab_strm(config)),
+        ("⚙️ 基础", _tab_basic(config)),
+        ("🔍 搜索", _tab_search(config)),
+        ("☁️ 网盘", _tab_netdisk(config)),
+        ("📄 STRM", _tab_strm(config)),
     ]
 
     if UI_MODE == "tabs":

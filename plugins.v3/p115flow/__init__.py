@@ -46,10 +46,12 @@ class P115Flow(_PluginBase):
     """115 订阅直连。"""
 
     plugin_name = "115 订阅直连"
-    plugin_desc = (
-        "订阅缺集 → 网盘搜索 → 云端转存/离线 → 生成 STRM → 刷新媒体库"
+    plugin_desc = "115 网盘订阅直连：自动找源、转存、生成 STRM 并刷新媒体库"
+    # 复用 MoviePilot 官方前端的 115 图标，与同类插件保持一致
+    plugin_icon = (
+        "https://raw.githubusercontent.com/jxxghp/MoviePilot-Frontend/"
+        "refs/heads/v2/src/assets/images/misc/u115.png"
     )
-    plugin_icon = ""
     plugin_version = _read_plugin_version()
     plugin_author = "xdzhang-ai"
     author_url = "https://github.com/xdzhang-ai"
