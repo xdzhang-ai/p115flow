@@ -180,24 +180,28 @@ class P115Flow(_PluginBase):
                 "path": "/sync",
                 "endpoint": self.api_sync,
                 "methods": ["POST"],
+                "auth": "bear",
                 "summary": "执行一轮同步",
             },
             {
                 "path": "/status",
                 "endpoint": self.api_status,
                 "methods": ["GET"],
+                "auth": "bear",
                 "summary": "查看插件状态",
             },
             {
                 "path": "/history",
                 "endpoint": self.api_history,
                 "methods": ["GET"],
+                "auth": "bear",
                 "summary": "查看同步历史",
             },
             {
                 "path": "/refresh",
                 "endpoint": self.api_refresh,
                 "methods": ["POST"],
+                "auth": "bear",
                 "summary": "刷新指定目录到媒体服务器",
             },
             {
