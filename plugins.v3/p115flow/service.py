@@ -242,7 +242,7 @@ class SyncService:
                     target = build_series_strm_path(
                         local_root, title, year, int(season), episode, tmdb_id
                     )
-                if write_to_path(content, target, overwrite=True):
+                if self._write_if_changed(content, target):
                     written += 1
                     touched.append(target)
             except (StrmError, OSError) as exc:
@@ -252,6 +252,16 @@ class SyncService:
             self._logger.info(f"p115flow 写入 {written} 个 STRM（{kind}），目录：{local_root}")
             self._refresh(touched)
         return written
+
+    @staticmethod
+    def _write_if_changed(content: str, target: Path) -> bool:
+        """内容一致就不重写，避免每轮都记成“补齐 N 个 STRM”。"""
+        try:
+            if target.exists() and target.read_text(encoding="utf-8").strip() == content.strip():
+                return False
+        except OSError:
+            pass
+        return write_to_path(content, target, overwrite=True)
 
     def _refresh(self, targets: Iterable[Path]) -> None:
         """通知媒体服务器刷新落盘目录。"""
