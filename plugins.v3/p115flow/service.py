@@ -268,6 +268,82 @@ class SyncService:
         except Exception as exc:  # noqa: BLE001
             self._logger.warning(f"p115flow 刷新媒体库失败：{exc}")
 
+    # 订阅流水线的节点（前端按此渲染任务流）
+    PIPELINE_STEPS: Tuple[Tuple[str, str], ...] = (
+        ("trigger", "订阅触发"),
+        ("search", "搜索资源"),
+        ("rank", "择优"),
+        ("transfer", "转存/离线"),
+        ("strm", "生成 STRM"),
+        ("refresh", "刷新媒体库"),
+        ("done", "本轮完成"),
+    )
+
+    @staticmethod
+    def _pipeline_node(status: str, message: str) -> int:
+        """把最近一次同步的状态映射到流水线节点下标。"""
+        text = str(message or "")
+        if status in ("ok", "success", "transferred"):
+            return 6
+        if status in ("skip", "info"):
+            return 6
+        if status in ("offline_submitted",):
+            return 3
+        if status in ("offline_failed", "offline_disabled", "need_vip"):
+            return 3
+        if status in ("rate_limited", "error", "failed"):
+            return 3
+        if status in ("no_match", "no_candidate", "no_transfer"):
+            return 2
+        if status == "dry_run":
+            return 2
+        return 0
+
+    def pipeline(self) -> List[Dict[str, Any]]:
+        """每个订阅一条任务流：当前停在哪一步、状态与补充信息。"""
+        from app.db.oper.subscribe import SubscribeOper  # 延迟导入
+
+        try:
+            subs = SubscribeOper().list("N,R") or []
+        except Exception as exc:  # noqa: BLE001
+            self._logger.error(f"p115flow 读取订阅失败：{exc}")
+            return []
+
+        steps_def = self.PIPELINE_STEPS
+        result: List[Dict[str, Any]] = []
+        for sub in subs:
+            sid = int(getattr(sub, "id", 0) or 0)
+            title = str(getattr(sub, "name", "") or "")
+            season = getattr(sub, "season", None)
+            rows = self._store.history(limit=5, subscribe_id=sid) if self._store else []
+            latest = rows[0] if rows else None
+            status = str((latest or {}).get("status") or "pending")
+            message = str((latest or {}).get("message") or "")
+            node = self._pipeline_node(status, message) if latest else 0
+            steps = []
+            for index, (key, label) in enumerate(steps_def):
+                if index < node:
+                    state = "done"
+                elif index == node:
+                    state = "current"
+                else:
+                    state = "pending"
+                steps.append({"key": key, "label": label, "state": state})
+            result.append({
+                "subscribe_id": sid,
+                "title": title,
+                "season": season,
+                "node": node,
+                "step": steps_def[node][1],
+                "status": status,
+                "time": (latest or {}).get("ts"),
+                "message": message,
+                "total_episode": getattr(sub, "total_episode", None),
+                "lack_episode": getattr(sub, "lack_episode", None),
+                "steps": steps,
+            })
+        return result
+
     def _sync_subscribe_progress(self, sub: Any, have: int, total: int) -> None:
         """把实际集数回写给 MoviePilot 订阅，避免它的缺集统计与实际不符。"""
         try:

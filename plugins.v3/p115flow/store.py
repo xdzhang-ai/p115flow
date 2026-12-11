@@ -79,7 +79,7 @@ class Store:
                 (int(time.time()), subscribe_id, title, season, episodes, action, status, message[:500]),
             )
 
-    def history(self, limit: int = 50) -> List[Dict[str, Any]]:
+    def history(self, limit: int = 50, subscribe_id: Optional[int] = None) -> List[Dict[str, Any]]:
         with self._conn() as conn:
             rows = conn.execute(
                 "SELECT * FROM history ORDER BY ts DESC LIMIT ?", (int(limit),)

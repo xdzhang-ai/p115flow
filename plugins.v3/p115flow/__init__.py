@@ -191,6 +191,13 @@ class P115Flow(_PluginBase):
                 "summary": "查看插件状态",
             },
             {
+                "path": "/pipeline",
+                "endpoint": self.api_pipeline,
+                "methods": ["GET"],
+                "auth": "bear",
+                "summary": "订阅流水线状态",
+            },
+            {
                 "path": "/history",
                 "endpoint": self.api_history,
                 "methods": ["GET"],
@@ -252,6 +259,12 @@ class P115Flow(_PluginBase):
         except Exception as exc:  # noqa: BLE001
             return {"success": False, "message": f"刷新失败: {str(exc)[:160]}"}
         return {"success": True, "data": {"refreshed_servers": count, "paths": paths}}
+
+    def api_pipeline(self) -> Dict[str, Any]:
+        """每个订阅的流水线节点与状态。"""
+        if self._service is None:
+            return {"success": False, "message": "插件未就绪", "data": []}
+        return {"success": True, "message": "", "data": self._service.pipeline()}
 
     def api_history(self) -> Dict[str, Any]:
         return {"success": True, "data": self._store.history(50) if self._store else []}

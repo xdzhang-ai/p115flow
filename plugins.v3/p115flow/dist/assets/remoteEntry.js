@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Config-NZoS1psB.css","assets/Page-CxOc0UOR.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Config-NZoS1psB.css","assets/Page-7i28E1-u.css"])))=>i.map(i=>d[i]);
 import { _ as __vitePreload } from './vite-preload-helper-BelkbqnE.js';
 import { i as init$1 } from './index-B1nV1cVU.js';
 import { s as share } from './helpers-B5OYj75P.js';
@@ -98,7 +98,7 @@ const cssAssetMap = {};
           await Promise.all([]);
           const importModule = await loadExposedModule(
             "./Page",
-            () => __vitePreload(() => import('./Page-B7crz2ZN.js'),true?__vite__mapDeps([1]):void 0)
+            () => __vitePreload(() => import('./Page-CdSKhUF1.js'),true?__vite__mapDeps([1]):void 0)
           );
           const dependencyPending = importModule && importModule.__mf_remote_dependency_pending;
           if (dependencyPending && typeof dependencyPending.then === "function") {
