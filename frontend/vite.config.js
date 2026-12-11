@@ -11,6 +11,7 @@ export default defineConfig({
       filename: 'assets/remoteEntry.js',
       exposes: {
         './Config': './src/components/Config.vue',
+        './Page': './src/components/Page.vue',
       },
       // 示例插件不发布联邦类型。
       dts: false,

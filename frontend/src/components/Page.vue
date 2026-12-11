@@ -1,169 +1,136 @@
 <template>
-  <div class="plugin-page">
-    <v-card>
+  <div class="p115-page">
+    <v-card variant="tonal" color="primary" class="mb-3">
       <v-card-item>
-        <v-card-title>{{ title }}</v-card-title>
+        <template #prepend>
+          <v-avatar size="40" rounded>
+            <v-icon size="24">mdi-cloud-sync-outline</v-icon>
+          </v-avatar>
+        </template>
+        <v-card-title class="text-body-1">115 订阅直连</v-card-title>
+        <v-card-subtitle class="text-caption">
+          订阅缺集 → 找源 → 转存 → STRM → 刷新媒体库
+        </v-card-subtitle>
         <template #append>
-          <v-btn icon color="primary" variant="text" @click="notifyClose">
-            <v-icon left>mdi-close</v-icon>
+          <v-btn size="small" variant="tonal" prepend-icon="mdi-refresh" :loading="loading" @click="load">
+            刷新
+          </v-btn>
+          <v-btn class="ml-2" size="small" color="primary" variant="flat" prepend-icon="mdi-sync"
+                 :loading="syncing" @click="runSync">
+            立即同步
           </v-btn>
         </template>
       </v-card-item>
+    </v-card>
+
+    <v-alert v-if="error" type="error" variant="tonal" class="mb-3" closable @click:close="error = null">
+      {{ error }}
+    </v-alert>
+
+    <v-row dense class="mb-2">
+      <v-col v-for="item in stats" :key="item.label" cols="6" md="3">
+        <v-card variant="outlined">
+          <v-card-text class="text-center py-3">
+            <div class="text-h6">{{ item.value }}</div>
+            <div class="text-caption text-medium-emphasis">{{ item.label }}</div>
+          </v-card-text>
+        </v-card>
+      </v-col>
+    </v-row>
+
+    <v-card variant="outlined">
+      <v-card-item>
+        <v-card-title class="text-subtitle-1">最近同步</v-card-title>
+      </v-card-item>
       <v-card-text>
-        <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
-        <v-skeleton-loader v-if="loading" type="card"></v-skeleton-loader>
-        <div v-else>
-          <!-- 数据统计展示 -->
-          <v-row v-if="stats">
-            <v-col v-for="(value, key) in stats" :key="key" cols="12" sm="6" md="4">
-              <v-card variant="outlined" class="text-center">
-                <v-card-text>
-                  <div class="text-h4 font-weight-bold">{{ value }}</div>
-                  <div class="text-subtitle-1">{{ key }}</div>
-                </v-card-text>
-              </v-card>
-            </v-col>
-          </v-row>
-
-          <!-- 最近记录展示 -->
-          <div v-if="recentItems && recentItems.length" class="mt-4">
-            <div class="text-h6 mb-2">最近记录</div>
-            <v-timeline density="compact">
-              <v-timeline-item
-                v-for="(item, index) in recentItems"
-                :key="index"
-                :dot-color="getItemColor(item.type)"
-                size="small"
-              >
-                <div class="d-flex align-center">
-                  <v-icon :color="getItemColor(item.type)" size="small" class="mr-2">
-                    {{ getItemIcon(item.type) }}
-                  </v-icon>
-                  <span class="font-weight-medium">{{ item.title }}</span>
-                </div>
-                <div class="text-caption text-secondary">{{ item.time }}</div>
-              </v-timeline-item>
-            </v-timeline>
-          </div>
-
-          <!-- 当前状态 -->
-          <div class="mt-4 text-subtitle-2">
-            <div>
-              <strong>状态:</strong>
-              <v-chip size="small" :color="status === 'running' ? 'success' : 'warning'">{{ status }}</v-chip>
-            </div>
-            <div><strong>最后更新:</strong> {{ lastUpdated }}</div>
-          </div>
+        <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-2" />
+        <div v-if="!history.length && !loading" class="text-caption text-medium-emphasis">
+          还没有记录
         </div>
+        <v-timeline v-else density="compact" side="end">
+          <v-timeline-item v-for="(item, i) in history" :key="i" :dot-color="dotColor(item)" size="small">
+            <div class="d-flex align-center flex-wrap">
+              <v-chip size="x-small" :color="dotColor(item)" variant="flat" class="mr-2">{{ item.status }}</v-chip>
+              <span class="text-body-2">{{ item.title || item.media_type || '-' }}</span>
+              <span v-if="item.detail" class="text-caption text-medium-emphasis ml-2">{{ item.detail }}</span>
+            </div>
+            <div class="text-caption text-medium-emphasis">{{ item.created_at || item.time || '' }}</div>
+          </v-timeline-item>
+        </v-timeline>
       </v-card-text>
-      <v-card-actions>
-        <v-btn color="primary" @click="refreshData" :loading="loading">
-          <v-icon left>mdi-refresh</v-icon>
-          刷新数据
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn color="primary" @click="notifySwitch">
-          <v-icon left>mdi-cog</v-icon>
-          配置
-        </v-btn>
-      </v-card-actions>
     </v-card>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
-// 接收初始配置
 const props = defineProps({
-  model: {
-    type: Object,
-    default: () => {},
-  },
-  api: {
-    type: Object,
-    default: () => {},
-  },
+  model: { type: Object, default: () => ({}) },
+  api: { type: Object, default: () => ({}) },
 })
+const emit = defineEmits(['action'])
 
-// 组件状态
-const title = ref('插件详情页面')
-const loading = ref(true)
+const loading = ref(false)
+const syncing = ref(false)
 const error = ref(null)
-const stats = ref(null)
-const recentItems = ref([])
-const status = ref('running')
-const lastUpdated = ref('')
+const status = ref({})
+const history = ref([])
 
-// 自定义事件，用于通知主应用刷新数据
-const emit = defineEmits(['action', 'switch', 'close'])
+const stats = computed(() => [
+  { label: '状态', value: status.value.enabled === false ? '已停用' : '运行中' },
+  { label: '已转存文件', value: status.value.total_files ?? '-' },
+  { label: '解析到 STRM', value: status.value.total_strm ?? '-' },
+  { label: '同步记录', value: history.value.length },
+])
 
-// 获取状态图标
-function getItemIcon(type) {
-  const icons = {
-    'movie': 'mdi-movie',
-    'tv': 'mdi-television-classic',
-    'download': 'mdi-download',
-    'error': 'mdi-alert-circle',
-    'success': 'mdi-check-circle',
-  }
-  return icons[type] || 'mdi-information'
+function dotColor(item) {
+  const s = String(item.status || '')
+  if (s.includes('ok') || s.includes('success')) return 'success'
+  if (s.includes('fail') || s.includes('error')) return 'error'
+  if (s.includes('skip')) return 'warning'
+  return 'info'
 }
 
-// 获取状态颜色
-function getItemColor(type) {
-  const colors = {
-    'movie': 'blue',
-    'tv': 'green',
-    'download': 'purple',
-    'error': 'red',
-    'success': 'success',
-  }
-  return colors[type] || 'grey'
-}
-
-// 获取和刷新数据
-async function refreshData() {
+async function load() {
   loading.value = true
   error.value = null
-
   try {
-    // 模拟数据
-    stats.value = {
-      '电影': Math.floor(Math.random() * 100) + 50,
-      '电视剧': Math.floor(Math.random() * 100) + 30,
-      '动漫': Math.floor(Math.random() * 100) + 20,
-      '纪录片': Math.floor(Math.random() * 100) + 10,
-      '综艺': Math.floor(Math.random() * 100) + 5,
+    const [st, hist] = await Promise.all([
+      props.api.get('plugin/P115Flow/status').catch(() => null),
+      props.api.get('plugin/P115Flow/history').catch(() => null),
+    ])
+    if (st) status.value = st.data || st || {}
+    if (hist) {
+      const data = hist.data || hist
+      history.value = Array.isArray(data) ? data : (data.items || [])
     }
-
-    // 演示使用api模块调用插件接口
-    recentItems.value = await props.api.get(`plugin/MyPlugin/history`)
-
-    status.value = Math.random() > 0.2 ? 'running' : 'paused'
-    lastUpdated.value = new Date().toLocaleString()
-  } catch (err) {
-    console.error('获取数据失败:', err)
-    error.value = err.message || '获取数据失败'
+  } catch (e) {
+    error.value = String(e?.message || e)
   } finally {
     loading.value = false
-    // 通知主应用组件已更新
-    emit('action')
   }
 }
 
-// 通知主应用切换到配置页面
-function notifySwitch() {
-  emit('switch')
+async function runSync() {
+  syncing.value = true
+  error.value = null
+  try {
+    await props.api.post('plugin/P115Flow/sync', {})
+    emit('action', 'sync')
+    await load()
+  } catch (e) {
+    error.value = String(e?.message || e)
+  } finally {
+    syncing.value = false
+  }
 }
 
-// 通知主应用关闭组件
-function notifyClose() {
-  emit('close')
-}
-
-// 组件挂载时加载数据
-onMounted(() => {
-  refreshData()
-})
+onMounted(load)
 </script>
+
+<style scoped>
+.p115-page {
+  width: 100%;
+}
+</style>

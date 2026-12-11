@@ -1,4 +1,5 @@
-import { _ as __mf_13, a as __mf_51, b as __mf_48, c as __mf_28, d as __mf_57, e as __mf_32, f as __mf_31, C as ConfigComponent, g as __mf_11, h as __mf_27, i as __mf_56, j as __mf_17, k as __mf_14, l as __mf_23, m as __mf_20, n as __mf_18, o as __mf_37, p as __mf_22, q as __mf_54, r as __mf_34, s as __mf_36, t as __mf_49, u as __mf_33, v as __mf_35, w as __mf_19, x as __mf_42, y as __mf_55, z as __mf_12, A as __mf_45, B as __mf_44, D as __mf_40, E as __mf_10, F as __mf_7, G as __mf_15, H as __mf_1, I as __mf_0$1, J as __mf_38, K as __mf_8, L as __mf_16, M as __mf_41, N as __mf_39, O as __mf_58, P as __mf_52, Q as __mf_5, R as __mf_47, S as __mf_25, T as __mf_53, U as __mf_9, V as __mf_24, W as __mf_26, X as __mf_46, Y as __mf_43, Z as __mf_6, $ as __mf_21, a0 as __mf_4, a1 as __mf_3, a2 as __mf_2 } from './Config-BkoKSZq2.js';
+import { _ as __mf_13, a as __mf_52, b as __mf_49, c as __mf_28, d as __mf_58, e as __mf_33, f as __mf_32, g as __mf_11, h as __mf_27, i as __mf_57, j as __mf_17, k as __mf_14, l as __mf_23, m as __mf_20, n as __mf_18, o as __mf_38, p as __mf_22, q as __mf_55, r as __mf_35, s as __mf_37, t as __mf_50, u as __mf_34, v as __mf_36, w as __mf_19, x as __mf_43, y as __mf_56, z as __mf_12, A as __mf_46, B as __mf_45, C as __mf_41, D as __mf_10, E as __mf_7, F as __mf_15, G as __mf_1, H as __mf_0$1, I as __mf_39, J as __mf_8, K as __mf_16, L as __mf_42, M as __mf_40, N as __mf_59, O as __mf_53, P as __mf_5, Q as __mf_48, R as __mf_25, S as __mf_54, T as __mf_9, U as __mf_24, V as __mf_26, W as __mf_47, X as __mf_44, Y as __mf_6, Z as __mf_21, $ as __mf_4, a0 as __mf_3, a1 as __mf_2 } from './_plugin-vue_export-helper-B20out9V.js';
+import ConfigComponent from './Config-BqTO9tfR.js';
 
 true&&(function polyfill() {
   const relList = document.createElement("link").relList;
@@ -60,46 +61,46 @@ function handleSave(payload) {
 function noop() {}
 
 return (_ctx, _cache) => {
-  const _component_v_app_bar_title = __mf_51("v-app-bar-title");
-  const _component_v_app_bar = __mf_51("v-app-bar");
-  const _component_v_snackbar = __mf_51("v-snackbar");
-  const _component_v_container = __mf_51("v-container");
-  const _component_v_main = __mf_51("v-main");
-  const _component_v_app = __mf_51("v-app");
+  const _component_v_app_bar_title = __mf_52("v-app-bar-title");
+  const _component_v_app_bar = __mf_52("v-app-bar");
+  const _component_v_snackbar = __mf_52("v-snackbar");
+  const _component_v_container = __mf_52("v-container");
+  const _component_v_main = __mf_52("v-main");
+  const _component_v_app = __mf_52("v-app");
 
-  return (__mf_48(), __mf_28(_component_v_app, null, {
-    default: __mf_57(() => [
-      __mf_32(_component_v_app_bar, {
+  return (__mf_49(), __mf_28(_component_v_app, null, {
+    default: __mf_58(() => [
+      __mf_33(_component_v_app_bar, {
         color: "primary",
         density: "comfortable"
       }, {
-        default: __mf_57(() => [
-          __mf_32(_component_v_app_bar_title, null, {
-            default: __mf_57(() => [...(_cache[1] || (_cache[1] = [
-              __mf_31("115 订阅直连 · 配置预览", -1)
+        default: __mf_58(() => [
+          __mf_33(_component_v_app_bar_title, null, {
+            default: __mf_58(() => [...(_cache[1] || (_cache[1] = [
+              __mf_32("115 订阅直连 · 配置预览", -1)
             ]))]),
             _: 1
           })
         ]),
         _: 1
       }),
-      __mf_32(_component_v_main, null, {
-        default: __mf_57(() => [
-          __mf_32(_component_v_container, null, {
-            default: __mf_57(() => [
-              __mf_32(ConfigComponent, {
+      __mf_33(_component_v_main, null, {
+        default: __mf_58(() => [
+          __mf_33(_component_v_container, null, {
+            default: __mf_58(() => [
+              __mf_33(ConfigComponent, {
                 "initial-config": initialConfig.value,
                 onSave: handleSave,
                 onClose: noop
               }, null, 8, ["initial-config"]),
-              __mf_32(_component_v_snackbar, {
+              __mf_33(_component_v_snackbar, {
                 modelValue: snackbar.value,
                 "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((snackbar).value = $event)),
                 color: "success",
                 timeout: "2000"
               }, {
-                default: __mf_57(() => [...(_cache[2] || (_cache[2] = [
-                  __mf_31("已触发保存（预览模式）", -1)
+                default: __mf_58(() => [...(_cache[2] || (_cache[2] = [
+                  __mf_32("已触发保存（预览模式）", -1)
                 ]))]),
                 _: 1
               }, 8, ["modelValue"])
@@ -117,7 +118,7 @@ return (_ctx, _cache) => {
 
 };
 
-const __mfPromiseGlobalKey$1 = "__mf_init__virtual:mf:__mfe_internal__P115Flow__mf_owner__247737586720625__mf_v__runtimeInit__mf_v__.js__";
+const __mfPromiseGlobalKey$1 = "__mf_init__virtual:mf:__mfe_internal__P115Flow__mf_owner__9228325393399__mf_v__runtimeInit__mf_v__.js__";
 let __mfPromiseState$1 = globalThis[__mfPromiseGlobalKey$1];
 if (!__mfPromiseState$1) {
   let initResolve, initReject;
@@ -649,7 +650,7 @@ function getEventCoordinates(e) {
 function destructComputed(getter) {
   const refs = __mf_11({});
   const base = __mf_27(getter);
-  __mf_56(() => {
+  __mf_57(() => {
     for (const key in base.value) {
       refs[key] = base.value[key];
     }
@@ -732,7 +733,7 @@ function matchesSelector(el, selector) {
 }
 function ensureValidVNode(vnodes) {
   return vnodes.some(child => {
-    if (!__mf_37(child)) return true;
+    if (!__mf_38(child)) return true;
     if (child.type === __mf_22) return false;
     return child.type !== __mf_23 || ensureValidVNode(child.children);
   }) ? vnodes : null;
@@ -1080,14 +1081,14 @@ function APCAcontrast(text, background) {
 /* eslint-disable no-console */
 
 function consoleWarn(message) {
-  __mf_54(`Vuetify: ${message}`);
+  __mf_55(`Vuetify: ${message}`);
 }
 function consoleError(message) {
-  __mf_54(`Vuetify error: ${message}`);
+  __mf_55(`Vuetify error: ${message}`);
 }
 function deprecate(original, replacement) {
   replacement = Array.isArray(replacement) ? replacement.slice(0, -1).map(s => `'${s}'`).join(', ') + ` or '${replacement.at(-1)}'` : `'${replacement}'`;
-  __mf_54(`[Vuetify UPGRADE] '${original}' is deprecated, use ${replacement} instead.`);
+  __mf_55(`[Vuetify UPGRADE] '${original}' is deprecated, use ${replacement} instead.`);
 }
 
 // Utilities
@@ -1401,7 +1402,7 @@ function getForeground(color) {
 
 // Utilities
 function getCurrentInstance(name, message) {
-  const vm = __mf_34();
+  const vm = __mf_35();
   if (!vm) {
     throw new Error(`[Vuetify] ${name} ${'must be called from inside a setup function'}`);
   }
@@ -1443,7 +1444,7 @@ function injectSelf(key) {
 // Utilities
 const DefaultsSymbol = Symbol.for('vuetify:defaults');
 function injectDefaults() {
-  const defaults = __mf_36(DefaultsSymbol);
+  const defaults = __mf_37(DefaultsSymbol);
   if (!defaults) throw new Error('[Vuetify] Could not find defaults instance');
   return defaults;
 }
@@ -1478,7 +1479,7 @@ function provideDefaults(defaults, options) {
     }
     return properties.prev ? mergeDeep(properties.prev, properties) : properties;
   });
-  __mf_49(DefaultsSymbol, newDefaults);
+  __mf_50(DefaultsSymbol, newDefaults);
   return newDefaults;
 }
 function propIsDefined(vnode, prop) {
@@ -1506,7 +1507,7 @@ function internalUseDefaults() {
     }
   });
   const _subcomponentDefaults = __mf_14();
-  __mf_56(() => {
+  __mf_57(() => {
     if (componentDefaults.value) {
       const subComponents = Object.entries(componentDefaults.value).filter(_ref => {
         let [key] = _ref;
@@ -1519,7 +1520,7 @@ function internalUseDefaults() {
   });
   function provideSubDefaults() {
     const injected = injectSelf(DefaultsSymbol, vm);
-    __mf_49(DefaultsSymbol, __mf_27(() => {
+    __mf_50(DefaultsSymbol, __mf_27(() => {
       return _subcomponentDefaults.value ? mergeDeep(injected?.value ?? {}, _subcomponentDefaults.value) : injected?.value;
     }));
   }
@@ -1572,7 +1573,7 @@ function defineComponent(options) {
 // Implementation
 function genericComponent() {
   let exposeDefaults = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
-  return options => (exposeDefaults ? defineComponent : __mf_33)(options);
+  return options => (exposeDefaults ? defineComponent : __mf_34)(options);
 }
 function defineFunctionalComponent(props, render) {
   render.props = props;
@@ -1603,7 +1604,7 @@ function createSimpleFunctional(klass) {
         slots
       } = _ref;
       return () => {
-        return __mf_35(props.tag, {
+        return __mf_36(props.tag, {
           class: [klass, props.class],
           style: props.style
         }, slots.default?.());
@@ -1708,10 +1709,10 @@ function useResizeObserver(callback) {
         contentRect.value = entries[0].target.getBoundingClientRect();
       }
     });
-    __mf_42(() => {
+    __mf_43(() => {
       observer.disconnect();
     });
-    __mf_55(() => resizeRef.el, (newValue, oldValue) => {
+    __mf_56(() => resizeRef.el, (newValue, oldValue) => {
       if (oldValue) {
         observer.unobserve(oldValue);
         contentRect.value = undefined;
@@ -1751,7 +1752,7 @@ const makeLayoutItemProps = propsFactory({
   absolute: Boolean
 }, 'layout-item');
 function useLayout() {
-  const layout = __mf_36(VuetifyLayoutKey);
+  const layout = __mf_37(VuetifyLayoutKey);
   if (!layout) throw new Error('[Vuetify] Could not find injected layout');
   return {
     getLayoutItem: layout.getLayoutItem,
@@ -1760,16 +1761,16 @@ function useLayout() {
   };
 }
 function useLayoutItem(options) {
-  const layout = __mf_36(VuetifyLayoutKey);
+  const layout = __mf_37(VuetifyLayoutKey);
   if (!layout) throw new Error('[Vuetify] Could not find injected layout');
   const id = options.id ?? `layout-item-${getUid()}`;
   const vm = getCurrentInstance('useLayoutItem');
-  __mf_49(VuetifyLayoutItemKey, {
+  __mf_50(VuetifyLayoutItemKey, {
     id
   });
   const isKeptAlive = __mf_14(false);
-  __mf_44(() => isKeptAlive.value = true);
-  __mf_40(() => isKeptAlive.value = false);
+  __mf_45(() => isKeptAlive.value = true);
+  __mf_41(() => isKeptAlive.value = false);
   const {
     layoutItemStyles,
     layoutItemScrimStyles
@@ -1778,7 +1779,7 @@ function useLayoutItem(options) {
     active: __mf_27(() => isKeptAlive.value ? false : options.active.value),
     id
   });
-  __mf_42(() => layout.unregister(id));
+  __mf_43(() => layout.unregister(id));
   return {
     layoutItemStyles,
     layoutRect: layout.layoutRect,
@@ -1816,7 +1817,7 @@ const generateLayers = (layout, positions, layoutSizes, activeItems) => {
   return layers;
 };
 function createLayout(props) {
-  const parentLayout = __mf_36(VuetifyLayoutKey, null);
+  const parentLayout = __mf_37(VuetifyLayoutKey, null);
   const rootZIndex = __mf_27(() => parentLayout ? parentLayout.rootZIndex.value - 100 : ROOT_ZINDEX);
   const registered = __mf_13([]);
   const positions = __mf_11(new Map());
@@ -1899,10 +1900,10 @@ function createLayout(props) {
   };
   const rootVm = getCurrentInstance('createLayout');
   const isMounted = __mf_14(false);
-  __mf_45(() => {
+  __mf_46(() => {
     isMounted.value = true;
   });
-  __mf_49(VuetifyLayoutKey, {
+  __mf_50(VuetifyLayoutKey, {
     register: (vm, _ref2) => {
       let {
         id,
@@ -2011,7 +2012,7 @@ function useToggleScope(source, fn) {
       start();
     }) : fn());
   }
-  __mf_55(source, active => {
+  __mf_56(source, active => {
     if (active && !scope) {
       start();
     } else if (!active) {
@@ -2043,7 +2044,7 @@ function useProxiedModel(props, prop, defaultValue) {
     return !!(vm.vnode.props?.hasOwnProperty(prop) && vm.vnode.props?.hasOwnProperty(`onUpdate:${prop}`));
   });
   useToggleScope(() => !isControlled.value, () => {
-    __mf_55(() => props[prop], val => {
+    __mf_56(() => props[prop], val => {
       internal.value = val;
     });
   });
@@ -2071,12 +2072,12 @@ function useProxiedModel(props, prop, defaultValue) {
 // Utilities
 const LocaleSymbol = Symbol.for('vuetify:locale');
 function useLocale() {
-  const locale = __mf_36(LocaleSymbol);
+  const locale = __mf_37(LocaleSymbol);
   if (!locale) throw new Error('[Vuetify] Could not find injected locale instance');
   return locale;
 }
 function provideLocale(props) {
-  const locale = __mf_36(LocaleSymbol);
+  const locale = __mf_37(LocaleSymbol);
   if (!locale) throw new Error('[Vuetify] Could not find injected locale instance');
   const i18n = locale.provide(props);
   const rtl = provideRtl(i18n, locale.rtl, props);
@@ -2084,7 +2085,7 @@ function provideLocale(props) {
     ...i18n,
     ...rtl
   };
-  __mf_49(LocaleSymbol, data);
+  __mf_50(LocaleSymbol, data);
   return data;
 }
 function provideRtl(locale, rtl, props) {
@@ -2096,7 +2097,7 @@ function provideRtl(locale, rtl, props) {
   };
 }
 function useRtl() {
-  const locale = __mf_36(LocaleSymbol);
+  const locale = __mf_37(LocaleSymbol);
   if (!locale) throw new Error('[Vuetify] Could not find injected rtl instance');
   return {
     isRtl: locale.isRtl,
@@ -2111,7 +2112,7 @@ const makeThemeProps = propsFactory({
 }, 'theme');
 function provideTheme(props) {
   getCurrentInstance('provideTheme');
-  const theme = __mf_36(ThemeSymbol, null);
+  const theme = __mf_37(ThemeSymbol, null);
   if (!theme) throw new Error('Could not find Vuetify theme injection');
   const name = __mf_27(() => {
     return props.theme ?? theme.name.value;
@@ -2124,12 +2125,12 @@ function provideTheme(props) {
     current,
     themeClasses
   };
-  __mf_49(ThemeSymbol, newTheme);
+  __mf_50(ThemeSymbol, newTheme);
   return newTheme;
 }
 function useTheme() {
   getCurrentInstance('useTheme');
-  const theme = __mf_36(ThemeSymbol, null);
+  const theme = __mf_37(ThemeSymbol, null);
   if (!theme) throw new Error('Could not find Vuetify theme injection');
   return theme;
 }
@@ -2158,11 +2159,11 @@ const VApp = genericComponent()({
     const {
       rtlClasses
     } = useRtl();
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "ref": layoutRef,
       "class": ['v-application', theme.themeClasses.value, layoutClasses.value, rtlClasses.value, props.class],
       "style": [props.style]
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": "v-application__wrap"
     }, [slots.default?.()])]));
     return {
@@ -2196,11 +2197,11 @@ const VToolbarTitle = genericComponent()({
     } = _ref;
     useRender(() => {
       const hasText = !!(slots.default || slots.text || props.text);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-toolbar-title', props.class],
         "style": props.style
       }, {
-        default: () => [hasText && __mf_32("div", {
+        default: () => [hasText && __mf_33("div", {
           "class": "v-toolbar-title__placeholder"
         }, [slots.text ? slots.text() : props.text, slots.default?.()])]
       });
@@ -2280,7 +2281,7 @@ function createCssTransition(name, origin, mode) {
       };
       return () => {
         const tag = props.group ? __mf_1 : __mf_0$1;
-        return __mf_35(tag, {
+        return __mf_36(tag, {
           name: props.disabled ? '' : name,
           css: !props.disabled,
           ...(props.group ? undefined : {
@@ -2310,7 +2311,7 @@ function createJavascriptTransition(name, functions) {
       } = _ref2;
       const tag = props.group ? __mf_1 : __mf_0$1;
       return () => {
-        return __mf_35(tag, {
+        return __mf_36(tag, {
           name: props.disabled ? '' : name,
           css: !props.disabled,
           // mode: props.mode, // TODO: vuejs/vue-next#3104
@@ -2470,11 +2471,11 @@ const VDialogTransition = genericComponent()({
       }
     };
     return () => {
-      return props.target ? __mf_32(__mf_0$1, __mf_38({
+      return props.target ? __mf_33(__mf_0$1, __mf_39({
         "name": "dialog-transition"
       }, functions, {
         "css": false
-      }), slots) : __mf_32(__mf_0$1, {
+      }), slots) : __mf_33(__mf_0$1, {
         "name": "dialog-transition"
       }, slots);
     };
@@ -2635,15 +2636,15 @@ const VResponsive = genericComponent()({
     const {
       dimensionStyles
     } = useDimension(props);
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-responsive', {
         'v-responsive--inline': props.inline
       }, props.class],
       "style": [dimensionStyles.value, props.style]
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": "v-responsive__sizer",
       "style": aspectStyles.value
-    }, null), slots.additional?.(), slots.default && __mf_32("div", {
+    }, null), slots.additional?.(), slots.default && __mf_33("div", {
       "class": ['v-responsive__content', props.contentClass]
     }, [slots.default()])]));
     return {};
@@ -2765,7 +2766,7 @@ const MaybeTransition = (props, _ref) => {
     component = group ? __mf_1 : __mf_0$1,
     ...customProps
   } = typeof transition === 'object' ? transition : {};
-  return __mf_35(component, __mf_38(typeof transition === 'string' ? {
+  return __mf_36(component, __mf_39(typeof transition === 'string' ? {
     name: disabled ? '' : transition
   } : customProps, typeof transition === 'string' ? {} : Object.fromEntries(Object.entries({
     disabled,
@@ -2903,10 +2904,10 @@ const VImg = genericComponent()({
     const aspectRatio = __mf_27(() => {
       return normalisedSrc.value.aspect || naturalWidth.value / naturalHeight.value || 0;
     });
-    __mf_55(() => props.src, () => {
+    __mf_56(() => props.src, () => {
       init(state.value !== 'idle');
     });
-    __mf_55(aspectRatio, (val, oldVal) => {
+    __mf_56(aspectRatio, (val, oldVal) => {
       if (!val && oldVal && image.value) {
         pollForSize(image.value);
       }
@@ -2914,7 +2915,7 @@ const VImg = genericComponent()({
 
     // TODO: getSrc when window width changes
 
-    __mf_41(() => init());
+    __mf_42(() => init());
     function init(isIntersecting) {
       if (props.eager && isIntersecting) return;
       if (SUPPORTS_INTERSECTION && !isIntersecting && !props.eager) return;
@@ -2925,7 +2926,7 @@ const VImg = genericComponent()({
         pollForSize(lazyImg, null);
       }
       if (!normalisedSrc.value.src) return;
-      __mf_39(() => {
+      __mf_40(() => {
         emit('loadstart', image.value?.currentSrc || normalisedSrc.value.src);
         setTimeout(() => {
           if (vm.isUnmounted) return;
@@ -2960,7 +2961,7 @@ const VImg = genericComponent()({
       if (img) currentSrc.value = img.currentSrc || img.src;
     }
     let timer = -1;
-    __mf_42(() => {
+    __mf_43(() => {
       clearTimeout(timer);
     });
     function pollForSize(img) {
@@ -2990,7 +2991,7 @@ const VImg = genericComponent()({
     }));
     const __image = () => {
       if (!normalisedSrc.value.src || state.value === 'idle') return null;
-      const img = __mf_32("img", {
+      const img = __mf_33("img", {
         "class": ['v-img__img', containClasses.value],
         "style": {
           objectPosition: props.position
@@ -3007,19 +3008,19 @@ const VImg = genericComponent()({
         "onError": onError
       }, null);
       const sources = slots.sources?.();
-      return __mf_32(MaybeTransition, {
+      return __mf_33(MaybeTransition, {
         "transition": props.transition,
         "appear": true
       }, {
-        default: () => [__mf_58(sources ? __mf_32("picture", {
+        default: () => [__mf_59(sources ? __mf_33("picture", {
           "class": "v-img__picture"
         }, [sources, img]) : img, [[__mf_5, state.value === 'loaded']])]
       });
     };
-    const __preloadImage = () => __mf_32(MaybeTransition, {
+    const __preloadImage = () => __mf_33(MaybeTransition, {
       "transition": props.transition
     }, {
-      default: () => [normalisedSrc.value.lazySrc && state.value !== 'loaded' && __mf_32("img", {
+      default: () => [normalisedSrc.value.lazySrc && state.value !== 'loaded' && __mf_33("img", {
         "class": ['v-img__img', 'v-img__img--preload', containClasses.value],
         "style": {
           objectPosition: props.position
@@ -3033,29 +3034,29 @@ const VImg = genericComponent()({
     });
     const __placeholder = () => {
       if (!slots.placeholder) return null;
-      return __mf_32(MaybeTransition, {
+      return __mf_33(MaybeTransition, {
         "transition": props.transition,
         "appear": true
       }, {
-        default: () => [(state.value === 'loading' || state.value === 'error' && !slots.error) && __mf_32("div", {
+        default: () => [(state.value === 'loading' || state.value === 'error' && !slots.error) && __mf_33("div", {
           "class": "v-img__placeholder"
         }, [slots.placeholder()])]
       });
     };
     const __error = () => {
       if (!slots.error) return null;
-      return __mf_32(MaybeTransition, {
+      return __mf_33(MaybeTransition, {
         "transition": props.transition,
         "appear": true
       }, {
-        default: () => [state.value === 'error' && __mf_32("div", {
+        default: () => [state.value === 'error' && __mf_33("div", {
           "class": "v-img__error"
         }, [slots.error()])]
       });
     };
     const __gradient = () => {
       if (!props.gradient) return null;
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": "v-img__gradient",
         "style": {
           backgroundImage: `linear-gradient(${props.gradient})`
@@ -3064,7 +3065,7 @@ const VImg = genericComponent()({
     };
     const isBooted = __mf_14(false);
     {
-      const stop = __mf_55(aspectRatio, val => {
+      const stop = __mf_56(aspectRatio, val => {
         if (val) {
           // Doesn't work with nextTick, idk why
           requestAnimationFrame(() => {
@@ -3078,7 +3079,7 @@ const VImg = genericComponent()({
     }
     useRender(() => {
       const responsiveProps = VResponsive.filterProps(props);
-      return __mf_58(__mf_32(VResponsive, __mf_38({
+      return __mf_59(__mf_33(VResponsive, __mf_39({
         "class": ['v-img', {
           'v-img--absolute': props.absolute,
           'v-img--booting': !isBooted.value
@@ -3091,9 +3092,9 @@ const VImg = genericComponent()({
         "aria-label": props.alt,
         "role": props.alt ? 'img' : undefined
       }), {
-        additional: () => __mf_32(__mf_23, null, [__mf_32(__image, null, null), __mf_32(__preloadImage, null, null), __mf_32(__gradient, null, null), __mf_32(__placeholder, null, null), __mf_32(__error, null, null)]),
+        additional: () => __mf_33(__mf_23, null, [__mf_33(__image, null, null), __mf_33(__preloadImage, null, null), __mf_33(__gradient, null, null), __mf_33(__placeholder, null, null), __mf_33(__error, null, null)]),
         default: slots.default
-      }), [[__mf_52("intersect"), {
+      }), [[__mf_53("intersect"), {
         handler: init,
         options: props.options
       }, null, {
@@ -3232,7 +3233,7 @@ const VToolbar = genericComponent()({
       const hasImage = !!(slots.image || props.image);
       const extension = slots.extension?.();
       isExtended.value = !!(props.extended || extension);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-toolbar', {
           'v-toolbar--absolute': props.absolute,
           'v-toolbar--collapse': props.collapse,
@@ -3242,14 +3243,14 @@ const VToolbar = genericComponent()({
         }, backgroundColorClasses.value, borderClasses.value, elevationClasses.value, roundedClasses.value, themeClasses.value, rtlClasses.value, props.class],
         "style": [backgroundColorStyles.value, props.style]
       }, {
-        default: () => [hasImage && __mf_32("div", {
+        default: () => [hasImage && __mf_33("div", {
           "key": "image",
           "class": "v-toolbar__image"
-        }, [!slots.image ? __mf_32(VImg, {
+        }, [!slots.image ? __mf_33(VImg, {
           "key": "image-img",
           "cover": true,
           "src": props.image
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "image-defaults",
           "disabled": !props.image,
           "defaults": {
@@ -3258,37 +3259,37 @@ const VToolbar = genericComponent()({
               src: props.image
             }
           }
-        }, slots.image)]), __mf_32(VDefaultsProvider, {
+        }, slots.image)]), __mf_33(VDefaultsProvider, {
           "defaults": {
             VTabs: {
               height: convertToUnit(contentHeight.value)
             }
           }
         }, {
-          default: () => [__mf_32("div", {
+          default: () => [__mf_33("div", {
             "class": "v-toolbar__content",
             "style": {
               height: convertToUnit(contentHeight.value)
             }
-          }, [slots.prepend && __mf_32("div", {
+          }, [slots.prepend && __mf_33("div", {
             "class": "v-toolbar__prepend"
-          }, [slots.prepend?.()]), hasTitle && __mf_32(VToolbarTitle, {
+          }, [slots.prepend?.()]), hasTitle && __mf_33(VToolbarTitle, {
             "key": "title",
             "text": props.title
           }, {
             text: slots.title
-          }), slots.default?.(), slots.append && __mf_32("div", {
+          }), slots.default?.(), slots.append && __mf_33("div", {
             "class": "v-toolbar__append"
           }, [slots.append?.()])])]
-        }), __mf_32(VDefaultsProvider, {
+        }), __mf_33(VDefaultsProvider, {
           "defaults": {
             VTabs: {
               height: convertToUnit(extensionHeight.value)
             }
           }
         }, {
-          default: () => [__mf_32(VExpandTransition, null, {
-            default: () => [isExtended.value && __mf_32("div", {
+          default: () => [__mf_33(VExpandTransition, null, {
+            default: () => [isExtended.value && __mf_33("div", {
               "class": "v-toolbar__extension",
               "style": {
                 height: convertToUnit(extensionHeight.value)
@@ -3353,14 +3354,14 @@ function useScroll(props) {
     isScrollingUp.value = currentScroll.value < previousScroll;
     currentThreshold.value = Math.abs(currentScroll.value - scrollThreshold.value);
   };
-  __mf_55(isScrollingUp, () => {
+  __mf_56(isScrollingUp, () => {
     savedScroll.value = savedScroll.value || currentScroll.value;
   });
-  __mf_55(isScrollActive, () => {
+  __mf_56(isScrollActive, () => {
     savedScroll.value = 0;
   });
-  __mf_45(() => {
-    __mf_55(() => props.scrollTarget, scrollTarget => {
+  __mf_46(() => {
+    __mf_56(() => props.scrollTarget, scrollTarget => {
       const newTarget = scrollTarget ? document.querySelector(scrollTarget) : window;
       if (!newTarget) {
         consoleWarn(`Unable to locate element with identifier ${scrollTarget}`);
@@ -3376,13 +3377,13 @@ function useScroll(props) {
       immediate: true
     });
   });
-  __mf_42(() => {
+  __mf_43(() => {
     target.value?.removeEventListener('scroll', onScroll);
   });
 
   // Do we need this? If yes - seems that
   // there's no need to expose onScroll
-  canScroll && __mf_55(canScroll, onScroll, {
+  canScroll && __mf_56(canScroll, onScroll, {
     immediate: true
   });
   return {
@@ -3404,7 +3405,7 @@ function useScroll(props) {
 // Composables
 function useSsrBoot() {
   const isBooted = __mf_14(false);
-  __mf_45(() => {
+  __mf_46(() => {
     window.requestAnimationFrame(() => {
       isBooted.value = true;
     });
@@ -3487,7 +3488,7 @@ const VAppBar = genericComponent()({
       return currentScroll.value < scrollThreshold.value || scrollBehavior.value.fullyHide ? height + extensionHeight : height;
     });
     useToggleScope(__mf_27(() => !!props.scrollBehavior), () => {
-      __mf_56(() => {
+      __mf_57(() => {
         if (canHide.value) {
           if (scrollBehavior.value.inverted) {
             isActive.value = currentScroll.value > scrollThreshold.value;
@@ -3515,7 +3516,7 @@ const VAppBar = genericComponent()({
     });
     useRender(() => {
       const toolbarProps = VToolbar.filterProps(props);
-      return __mf_32(VToolbar, __mf_38({
+      return __mf_33(VToolbar, __mf_39({
         "ref": vToolbarRef,
         "class": ['v-app-bar', {
           'v-app-bar--bottom': props.location === 'bottom'
@@ -3561,10 +3562,10 @@ function useDensity(props) {
 
 const allowedVariants$2 = ['elevated', 'flat', 'tonal', 'outlined', 'text', 'plain'];
 function genOverlays(isClickable, name) {
-  return __mf_32(__mf_23, null, [isClickable && __mf_32("span", {
+  return __mf_33(__mf_23, null, [isClickable && __mf_33("span", {
     "key": "overlay",
     "class": `${name}__overlay`
-  }, null), __mf_32("span", {
+  }, null), __mf_33("span", {
     "key": "underlay",
     "class": `${name}__underlay`
   }, null)]);
@@ -3649,7 +3650,7 @@ const VBtnGroup = genericComponent()({
       }
     });
     useRender(() => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-btn-group', {
           'v-btn-group--divided': props.divided
         }, themeClasses.value, borderClasses.value, densityClasses.value, elevationClasses.value, roundedClasses.value, props.class],
@@ -3686,8 +3687,8 @@ function useGroupItem(props, injectKey) {
     throw new Error('[Vuetify] useGroupItem composable must be used inside a component setup function');
   }
   const id = getUid();
-  __mf_49(Symbol.for(`${injectKey.description}:id`), id);
-  const group = __mf_36(injectKey, null);
+  __mf_50(Symbol.for(`${injectKey.description}:id`), id);
+  const group = __mf_37(injectKey, null);
   if (!group) {
     if (!required) return group;
     throw new Error(`[Vuetify] Could not find useGroup injection with symbol ${injectKey.description}`);
@@ -3699,7 +3700,7 @@ function useGroupItem(props, injectKey) {
     value,
     disabled
   }, vm);
-  __mf_42(() => {
+  __mf_43(() => {
     group.unregister(id);
   });
   const isSelected = __mf_27(() => {
@@ -3712,7 +3713,7 @@ function useGroupItem(props, injectKey) {
     return group.items.value[group.items.value.length - 1].id === id;
   });
   const selectedClass = __mf_27(() => isSelected.value && [group.selectedClass.value, props.selectedClass]);
-  __mf_55(isSelected, value => {
+  __mf_56(isSelected, value => {
     vm.emit('group:selected', {
       value
     });
@@ -3778,13 +3779,13 @@ function useGroup(props, injectKey) {
       selected.value = [item.id];
     }
   }
-  __mf_45(() => {
+  __mf_46(() => {
     forceMandatoryValue();
   });
-  __mf_42(() => {
+  __mf_43(() => {
     isUnmounted = true;
   });
-  __mf_47(() => {
+  __mf_48(() => {
     // #19655 update the items that use the index as the value.
     for (let i = 0; i < items.length; i++) {
       if (items[i].useIndexAsValue) {
@@ -3849,7 +3850,7 @@ function useGroup(props, injectKey) {
     items: __mf_27(() => items),
     getItemIndex: value => getItemIndex(items, value)
   };
-  __mf_49(injectKey, state);
+  __mf_50(injectKey, state);
   return state;
 }
 function getItemIndex(items, value) {
@@ -3906,7 +3907,7 @@ const VBtnToggle = genericComponent()({
     } = useGroup(props, VBtnToggleSymbol);
     useRender(() => {
       const btnGroupProps = VBtnGroup.filterProps(props);
-      return __mf_32(VBtnGroup, __mf_38({
+      return __mf_33(VBtnGroup, __mf_39({
         "class": ['v-btn-toggle', props.class]
       }, btnGroupProps, {
         "style": props.style
@@ -3949,8 +3950,8 @@ const VComponentIcon = genericComponent()({
     } = _ref;
     return () => {
       const Icon = props.icon;
-      return __mf_32(props.tag, null, {
-        default: () => [props.icon ? __mf_32(Icon, null, null) : slots.default?.()]
+      return __mf_33(props.tag, null, {
+        default: () => [props.icon ? __mf_33(Icon, null, null) : slots.default?.()]
       });
     };
   }
@@ -3964,21 +3965,21 @@ const VSvgIcon = defineComponent({
       attrs
     } = _ref2;
     return () => {
-      return __mf_32(props.tag, __mf_38(attrs, {
+      return __mf_33(props.tag, __mf_39(attrs, {
         "style": null
       }), {
-        default: () => [__mf_32("svg", {
+        default: () => [__mf_33("svg", {
           "class": "v-icon__svg",
           "xmlns": "http://www.w3.org/2000/svg",
           "viewBox": "0 0 24 24",
           "role": "img",
           "aria-hidden": "true"
-        }, [Array.isArray(props.icon) ? props.icon.map(path => Array.isArray(path) ? __mf_32("path", {
+        }, [Array.isArray(props.icon) ? props.icon.map(path => Array.isArray(path) ? __mf_33("path", {
           "d": path[0],
           "fill-opacity": path[1]
-        }, null) : __mf_32("path", {
+        }, null) : __mf_33("path", {
           "d": path
-        }, null)) : __mf_32("path", {
+        }, null)) : __mf_33("path", {
           "d": props.icon
         }, null)])]
       });
@@ -3990,7 +3991,7 @@ const VLigatureIcon = defineComponent({
   props: makeIconProps(),
   setup(props) {
     return () => {
-      return __mf_32(props.tag, null, {
+      return __mf_33(props.tag, null, {
         default: () => [props.icon]
       });
     };
@@ -4001,14 +4002,14 @@ const VClassIcon = defineComponent({
   props: makeIconProps(),
   setup(props) {
     return () => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": props.icon
       }, null);
     };
   }
 });
 const useIcon = props => {
-  const icons = __mf_36(IconSymbol);
+  const icons = __mf_37(IconSymbol);
   if (!icons) throw new Error('Missing Vuetify Icons provide!');
   const iconData = __mf_27(() => {
     const iconAlias = __mf_18(props);
@@ -4117,7 +4118,7 @@ const VIcon = genericComponent()({
         slotIcon.value = flattenFragments(slotValue).filter(node => node.type === __mf_25 && node.children && typeof node.children === 'string')[0]?.children;
       }
       const hasClick = !!(attrs.onClick || attrs.onClickOnce);
-      return __mf_32(iconData.value.component, {
+      return __mf_33(iconData.value.component, {
         "tag": props.tag,
         "icon": iconData.value.icon,
         "class": ['v-icon', 'notranslate', themeClasses.value, sizeClasses.value, textColorClasses.value, {
@@ -4150,10 +4151,10 @@ function useIntersectionObserver(callback, options) {
     const observer = new IntersectionObserver(entries => {
       isIntersecting.value = !!entries.find(entry => entry.isIntersecting);
     }, options);
-    __mf_42(() => {
+    __mf_43(() => {
       observer.disconnect();
     });
-    __mf_55(intersectionRef, (newValue, oldValue) => {
+    __mf_56(intersectionRef, (newValue, oldValue) => {
       if (oldValue) {
         observer.unobserve(oldValue);
         isIntersecting.value = false;
@@ -4234,11 +4235,11 @@ const VProgressCircular = genericComponent()({
     const diameter = __mf_27(() => MAGIC_RADIUS_CONSTANT / (1 - width.value / size.value) * 2);
     const strokeWidth = __mf_27(() => width.value / size.value * diameter.value);
     const strokeDashOffset = __mf_27(() => convertToUnit((100 - normalizedValue.value) / 100 * CIRCUMFERENCE));
-    __mf_56(() => {
+    __mf_57(() => {
       intersectionRef.value = root.value;
       resizeRef.value = root.value;
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "ref": root,
       "class": ['v-progress-circular', {
         'v-progress-circular--indeterminate': !!props.indeterminate,
@@ -4251,13 +4252,13 @@ const VProgressCircular = genericComponent()({
       "aria-valuemax": "100",
       "aria-valuenow": props.indeterminate ? undefined : normalizedValue.value
     }, {
-      default: () => [__mf_32("svg", {
+      default: () => [__mf_33("svg", {
         "style": {
           transform: `rotate(calc(-90deg + ${Number(props.rotate)}deg))`
         },
         "xmlns": "http://www.w3.org/2000/svg",
         "viewBox": `0 0 ${diameter.value} ${diameter.value}`
-      }, [__mf_32("circle", {
+      }, [__mf_33("circle", {
         "class": ['v-progress-circular__underlay', underlayColorClasses.value],
         "style": underlayColorStyles.value,
         "fill": "transparent",
@@ -4267,7 +4268,7 @@ const VProgressCircular = genericComponent()({
         "stroke-width": strokeWidth.value,
         "stroke-dasharray": CIRCUMFERENCE,
         "stroke-dashoffset": 0
-      }, null), __mf_32("circle", {
+      }, null), __mf_33("circle", {
         "class": "v-progress-circular__overlay",
         "fill": "transparent",
         "cx": "50%",
@@ -4276,7 +4277,7 @@ const VProgressCircular = genericComponent()({
         "stroke-width": strokeWidth.value,
         "stroke-dasharray": CIRCUMFERENCE,
         "stroke-dashoffset": strokeDashOffset.value
-      }, null)]), slots.default && __mf_32("div", {
+      }, null)]), slots.default && __mf_33("div", {
         "class": "v-progress-circular__content"
       }, [slots.default({
         value: normalizedValue.value
@@ -4445,7 +4446,7 @@ const VProgressLinear = genericComponent()({
       const value = isReversed.value ? width - e.clientX + (right - width) : e.clientX - left;
       progress.value = Math.round(value / width * max.value);
     }
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "ref": intersectionRef,
       "class": ['v-progress-linear', {
         'v-progress-linear--absolute': props.absolute,
@@ -4469,7 +4470,7 @@ const VProgressLinear = genericComponent()({
       "aria-valuenow": props.indeterminate ? undefined : normalizedValue.value,
       "onClick": props.clickable && handleClick
     }, {
-      default: () => [props.stream && __mf_32("div", {
+      default: () => [props.stream && __mf_33("div", {
         "key": "stream",
         "class": ['v-progress-linear__stream', textColorClasses.value],
         "style": {
@@ -4481,34 +4482,34 @@ const VProgressLinear = genericComponent()({
           width: convertToUnit(100 - normalizedBuffer.value, '%'),
           '--v-progress-linear-stream-to': convertToUnit(height.value * (isReversed.value ? 1 : -1))
         }
-      }, null), __mf_32("div", {
+      }, null), __mf_33("div", {
         "class": ['v-progress-linear__background', !isForcedColorsModeActive ? backgroundColorClasses.value : undefined],
         "style": [backgroundColorStyles.value, {
           opacity: parseFloat(props.bgOpacity),
           width: props.stream ? 0 : undefined
         }]
-      }, null), __mf_32("div", {
+      }, null), __mf_33("div", {
         "class": ['v-progress-linear__buffer', !isForcedColorsModeActive ? bufferColorClasses.value : undefined],
         "style": [bufferColorStyles.value, {
           opacity: parseFloat(props.bufferOpacity),
           width: convertToUnit(normalizedBuffer.value, '%')
         }]
-      }, null), __mf_32(__mf_0$1, {
+      }, null), __mf_33(__mf_0$1, {
         "name": transition.value
       }, {
-        default: () => [!props.indeterminate ? __mf_32("div", {
+        default: () => [!props.indeterminate ? __mf_33("div", {
           "class": ['v-progress-linear__determinate', !isForcedColorsModeActive ? barColorClasses.value : undefined],
           "style": [barColorStyles.value, {
             width: convertToUnit(normalizedValue.value, '%')
           }]
-        }, null) : __mf_32("div", {
+        }, null) : __mf_33("div", {
           "class": "v-progress-linear__indeterminate"
-        }, [['long', 'short'].map(bar => __mf_32("div", {
+        }, [['long', 'short'].map(bar => __mf_33("div", {
           "key": bar,
           "class": ['v-progress-linear__indeterminate', bar, !isForcedColorsModeActive ? barColorClasses.value : undefined],
           "style": barColorStyles.value
         }, null))])]
-      }), slots.default && __mf_32("div", {
+      }), slots.default && __mf_33("div", {
         "class": "v-progress-linear__content"
       }, [slots.default({
         value: normalizedValue.value,
@@ -4536,12 +4537,12 @@ function LoaderSlot(props, _ref) {
   let {
     slots
   } = _ref;
-  return __mf_32("div", {
+  return __mf_33("div", {
     "class": `${props.name}__loader`
   }, [slots.default?.({
     color: props.color,
     isActive: props.active
-  }) || __mf_32(VProgressLinear, {
+  }) || __mf_33(VProgressLinear, {
     "absolute": props.absolute,
     "active": props.active,
     "color": props.color,
@@ -4578,7 +4579,7 @@ function useRouter() {
   return getCurrentInstance('useRouter')?.proxy?.$router;
 }
 function useLink(props, attrs) {
-  const RouterLink = __mf_53('RouterLink');
+  const RouterLink = __mf_54('RouterLink');
   const isLink = __mf_27(() => !!(props.href || props.to));
   const isClickable = __mf_27(() => {
     return isLink?.value || hasEvent(attrs, 'click') || hasEvent(props, 'click');
@@ -4635,7 +4636,7 @@ function useBackButton(router, cb) {
   let removeBefore;
   let removeAfter;
   if (IN_BROWSER) {
-    __mf_39(() => {
+    __mf_40(() => {
       window.addEventListener('popstate', onPopstate);
       removeBefore = router?.beforeEach((to, from, next) => {
         if (!inTransition) {
@@ -4667,9 +4668,9 @@ function useBackButton(router, cb) {
 // Types
 
 function useSelectLink(link, select) {
-  __mf_55(() => link.isActive?.value, isActive => {
+  __mf_56(() => link.isActive?.value, isActive => {
     if (link.isLink.value && isActive && select) {
-      __mf_39(() => {
+      __mf_40(() => {
         select(true);
       });
     }
@@ -5090,7 +5091,7 @@ const VBtn = genericComponent()({
       const hasPrepend = !!(props.prependIcon || slots.prepend);
       const hasAppend = !!(props.appendIcon || slots.append);
       const hasIcon = !!(props.icon && props.icon !== true);
-      return __mf_58(__mf_32(Tag, __mf_38({
+      return __mf_59(__mf_33(Tag, __mf_39({
         "type": Tag === 'a' ? undefined : 'button',
         "class": ['v-btn', group?.selectedClass.value, {
           'v-btn--active': isActive.value,
@@ -5111,13 +5112,13 @@ const VBtn = genericComponent()({
         "onClick": onClick,
         "value": valueAttr.value
       }, link.linkProps), {
-        default: () => [genOverlays(true, 'v-btn'), !props.icon && hasPrepend && __mf_32("span", {
+        default: () => [genOverlays(true, 'v-btn'), !props.icon && hasPrepend && __mf_33("span", {
           "key": "prepend",
           "class": "v-btn__prepend"
-        }, [!slots.prepend ? __mf_32(VIcon, {
+        }, [!slots.prepend ? __mf_33(VIcon, {
           "key": "prepend-icon",
           "icon": props.prependIcon
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !props.prependIcon,
           "defaults": {
@@ -5125,13 +5126,13 @@ const VBtn = genericComponent()({
               icon: props.prependIcon
             }
           }
-        }, slots.prepend)]), __mf_32("span", {
+        }, slots.prepend)]), __mf_33("span", {
           "class": "v-btn__content",
           "data-no-activator": ""
-        }, [!slots.default && hasIcon ? __mf_32(VIcon, {
+        }, [!slots.default && hasIcon ? __mf_33(VIcon, {
           "key": "content-icon",
           "icon": props.icon
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "content-defaults",
           "disabled": !hasIcon,
           "defaults": {
@@ -5141,13 +5142,13 @@ const VBtn = genericComponent()({
           }
         }, {
           default: () => [slots.default?.() ?? props.text]
-        })]), !props.icon && hasAppend && __mf_32("span", {
+        })]), !props.icon && hasAppend && __mf_33("span", {
           "key": "append",
           "class": "v-btn__append"
-        }, [!slots.append ? __mf_32(VIcon, {
+        }, [!slots.append ? __mf_33(VIcon, {
           "key": "append-icon",
           "icon": props.appendIcon
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "append-defaults",
           "disabled": !props.appendIcon,
           "defaults": {
@@ -5155,10 +5156,10 @@ const VBtn = genericComponent()({
               icon: props.appendIcon
             }
           }
-        }, slots.append)]), !!props.loading && __mf_32("span", {
+        }, slots.append)]), !!props.loading && __mf_33("span", {
           "key": "loader",
           "class": "v-btn__loader"
-        }, [slots.loader?.() ?? __mf_32(VProgressCircular, {
+        }, [slots.loader?.() ?? __mf_33(VProgressCircular, {
           "color": typeof props.loading === 'boolean' ? undefined : props.loading,
           "indeterminate": true,
           "width": "2"
@@ -5186,7 +5187,7 @@ const VAppBarNavIcon = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(VBtn, __mf_38(props, {
+    useRender(() => __mf_33(VBtn, __mf_39(props, {
       "class": ['v-app-bar-nav-icon']
     }), slots));
     return {};
@@ -5200,7 +5201,7 @@ const VAppBarTitle = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(VToolbarTitle, __mf_38(props, {
+    useRender(() => __mf_33(VToolbarTitle, __mf_39(props, {
       "class": "v-app-bar-title"
     }), slots));
     return {};
@@ -5322,7 +5323,7 @@ const VAlert = genericComponent()({
       const hasPrepend = !!(slots.prepend || icon.value);
       const hasTitle = !!(slots.title || props.title);
       const hasClose = !!(slots.close || props.closable);
-      return isActive.value && __mf_32(props.tag, {
+      return isActive.value && __mf_33(props.tag, {
         "class": ['v-alert', props.border && {
           'v-alert--border': !!props.border,
           [`v-alert--border-${props.border === true ? 'start' : props.border}`]: true
@@ -5332,19 +5333,19 @@ const VAlert = genericComponent()({
         "style": [colorStyles.value, dimensionStyles.value, locationStyles.value, props.style],
         "role": "alert"
       }, {
-        default: () => [genOverlays(false, 'v-alert'), props.border && __mf_32("div", {
+        default: () => [genOverlays(false, 'v-alert'), props.border && __mf_33("div", {
           "key": "border",
           "class": ['v-alert__border', textColorClasses.value],
           "style": textColorStyles.value
-        }, null), hasPrepend && __mf_32("div", {
+        }, null), hasPrepend && __mf_33("div", {
           "key": "prepend",
           "class": "v-alert__prepend"
-        }, [!slots.prepend ? __mf_32(VIcon, {
+        }, [!slots.prepend ? __mf_33(VIcon, {
           "key": "prepend-icon",
           "density": props.density,
           "icon": icon.value,
           "size": props.prominent ? 44 : 28
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !icon.value,
           "defaults": {
@@ -5354,24 +5355,24 @@ const VAlert = genericComponent()({
               size: props.prominent ? 44 : 28
             }
           }
-        }, slots.prepend)]), __mf_32("div", {
+        }, slots.prepend)]), __mf_33("div", {
           "class": "v-alert__content"
-        }, [hasTitle && __mf_32(VAlertTitle, {
+        }, [hasTitle && __mf_33(VAlertTitle, {
           "key": "title"
         }, {
           default: () => [slots.title?.() ?? props.title]
-        }), slots.text?.() ?? props.text, slots.default?.()]), slots.append && __mf_32("div", {
+        }), slots.text?.() ?? props.text, slots.default?.()]), slots.append && __mf_33("div", {
           "key": "append",
           "class": "v-alert__append"
-        }, [slots.append()]), hasClose && __mf_32("div", {
+        }, [slots.append()]), hasClose && __mf_33("div", {
           "key": "close",
           "class": "v-alert__close"
-        }, [!slots.close ? __mf_32(VBtn, __mf_38({
+        }, [!slots.close ? __mf_33(VBtn, __mf_39({
           "key": "close-btn",
           "icon": props.closeIcon,
           "size": "x-small",
           "variant": "text"
-        }, closeProps.value), null) : __mf_32(VDefaultsProvider, {
+        }, closeProps.value), null) : __mf_33(VDefaultsProvider, {
           "key": "close-defaults",
           "defaults": {
             VBtn: {
@@ -5435,22 +5436,22 @@ const VAvatar = genericComponent()({
       sizeClasses,
       sizeStyles
     } = useSize(props);
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-avatar', {
         'v-avatar--start': props.start,
         'v-avatar--end': props.end
       }, themeClasses.value, borderClasses.value, colorClasses.value, densityClasses.value, roundedClasses.value, sizeClasses.value, variantClasses.value, props.class],
       "style": [colorStyles.value, sizeStyles.value, props.style]
     }, {
-      default: () => [!slots.default ? props.image ? __mf_32(VImg, {
+      default: () => [!slots.default ? props.image ? __mf_33(VImg, {
         "key": "image",
         "src": props.image,
         "alt": "",
         "cover": true
-      }, null) : props.icon ? __mf_32(VIcon, {
+      }, null) : props.icon ? __mf_33(VIcon, {
         "key": "icon",
         "icon": props.icon
-      }, null) : props.text : __mf_32(VDefaultsProvider, {
+      }, null) : props.text : __mf_33(VDefaultsProvider, {
         "key": "content-defaults",
         "defaults": {
           VImg: {
@@ -5482,7 +5483,7 @@ const VLabel = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32("label", {
+    useRender(() => __mf_33("label", {
       "class": ['v-label', {
         'v-label--clickable': !!props.onClick
       }, props.class],
@@ -5549,7 +5550,7 @@ const VSelectionControlGroup = genericComponent()({
     const id = __mf_27(() => props.id || `v-selection-control-group-${uid}`);
     const name = __mf_27(() => props.name || id.value);
     const updateHandlers = new Set();
-    __mf_49(VSelectionControlGroupSymbol, {
+    __mf_50(VSelectionControlGroupSymbol, {
       modelValue,
       forceUpdate: () => {
         updateHandlers.forEach(fn => fn());
@@ -5579,7 +5580,7 @@ const VSelectionControlGroup = genericComponent()({
         valueComparator: __mf_16(props, 'valueComparator')
       }
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-selection-control-group', {
         'v-selection-control-group--inline': props.inline
       }, props.class],
@@ -5600,7 +5601,7 @@ const makeVSelectionControlProps = propsFactory({
   ...makeSelectionControlGroupProps()
 }, 'VSelectionControl');
 function useSelectionControl(props) {
-  const group = __mf_36(VSelectionControlGroupSymbol, undefined);
+  const group = __mf_37(VSelectionControlGroupSymbol, undefined);
   const {
     densityClasses
   } = useDensity(props);
@@ -5716,7 +5717,7 @@ const VSelectionControl = genericComponent()({
         return;
       }
       if (props.readonly && group) {
-        __mf_39(() => group.forceUpdate());
+        __mf_40(() => group.forceUpdate());
       }
       model.value = e.target.checked;
     }
@@ -5728,7 +5729,7 @@ const VSelectionControl = genericComponent()({
         }
       }) : props.label;
       const [rootAttrs, inputAttrs] = filterInputAttrs(attrs);
-      const inputNode = __mf_32("input", __mf_38({
+      const inputNode = __mf_33("input", __mf_39({
         "ref": input,
         "checked": model.value,
         "disabled": !!props.disabled,
@@ -5743,7 +5744,7 @@ const VSelectionControl = genericComponent()({
         "name": props.name,
         "aria-checked": props.type === 'checkbox' ? model.value : undefined
       }, inputAttrs), null);
-      return __mf_32("div", __mf_38({
+      return __mf_33("div", __mf_39({
         "class": ['v-selection-control', {
           'v-selection-control--dirty': model.value,
           'v-selection-control--disabled': props.disabled,
@@ -5754,13 +5755,13 @@ const VSelectionControl = genericComponent()({
         }, densityClasses.value, props.class]
       }, rootAttrs, {
         "style": props.style
-      }), [__mf_32("div", {
+      }), [__mf_33("div", {
         "class": ['v-selection-control__wrapper', textColorClasses.value],
         "style": textColorStyles.value
       }, [slots.default?.({
         backgroundColorClasses,
         backgroundColorStyles
-      }), __mf_58(__mf_32("div", {
+      }), __mf_59(__mf_33("div", {
         "class": ['v-selection-control__input']
       }, [slots.input?.({
         model,
@@ -5775,10 +5776,10 @@ const VSelectionControl = genericComponent()({
           onBlur,
           id: id.value
         }
-      }) ?? __mf_32(__mf_23, null, [icon.value && __mf_32(VIcon, {
+      }) ?? __mf_33(__mf_23, null, [icon.value && __mf_33(VIcon, {
         "key": "icon",
         "icon": icon.value
-      }, null), inputNode])]), [[__mf_52("ripple"), props.ripple && [!props.disabled && !props.readonly, null, ['center', 'circle']]]])]), label && __mf_32(VLabel, {
+      }, null), inputNode])]), [[__mf_53("ripple"), props.ripple && [!props.disabled && !props.readonly, null, ['center', 'circle']]]])]), label && __mf_33(VLabel, {
         "for": id.value,
         "onClick": onClickLabel
       }, {
@@ -5829,7 +5830,7 @@ const VCheckboxBtn = genericComponent()({
     });
     useRender(() => {
       const controlProps = omit(VSelectionControl.filterProps(props), ['modelValue']);
-      return __mf_32(VSelectionControl, __mf_38(controlProps, {
+      return __mf_33(VSelectionControl, __mf_39(controlProps, {
         "modelValue": model.value,
         "onUpdate:modelValue": [$event => model.value = $event, onChange],
         "class": ['v-checkbox-btn', props.class],
@@ -5861,7 +5862,7 @@ function useInputIcon(props) {
     }[name];
     const listener = props[`onClick:${name}`];
     const label = listener && localeKey ? t(`$vuetify.input.${localeKey}`, props.label ?? '') : undefined;
-    return __mf_32(VIcon, {
+    return __mf_33(VIcon, {
       "icon": props[`${name}Icon`],
       "aria-label": label,
       "onClick": listener
@@ -5900,7 +5901,7 @@ const VMessages = genericComponent()({
       textColorClasses,
       textColorStyles
     } = useTextColor(__mf_27(() => props.color));
-    useRender(() => __mf_32(MaybeTransition, {
+    useRender(() => __mf_33(MaybeTransition, {
       "transition": props.transition,
       "tag": "div",
       "class": ['v-messages', textColorClasses.value, props.class],
@@ -5908,7 +5909,7 @@ const VMessages = genericComponent()({
       "role": "alert",
       "aria-live": "polite"
     }, {
-      default: () => [props.active && messages.value.map((message, i) => __mf_32("div", {
+      default: () => [props.active && messages.value.map((message, i) => __mf_33("div", {
         "class": "v-messages__message",
         "key": `${i}-${messages.value}`
       }, [slots.message ? slots.message({
@@ -5998,7 +5999,7 @@ function createForm(props) {
   function resetValidation() {
     items.value.forEach(item => item.resetValidation());
   }
-  __mf_55(items, () => {
+  __mf_56(items, () => {
     let valid = 0;
     let invalid = 0;
     const results = [];
@@ -6017,7 +6018,7 @@ function createForm(props) {
     deep: true,
     flush: 'post'
   });
-  __mf_49(FormKey, {
+  __mf_50(FormKey, {
     register: _ref => {
       let {
         id,
@@ -6070,7 +6071,7 @@ function createForm(props) {
   };
 }
 function useForm() {
-  return __mf_36(FormKey, null);
+  return __mf_37(FormKey, null);
 }
 
 // Composables
@@ -6150,7 +6151,7 @@ function useValidation(props) {
   });
   const vm = getCurrentInstance('validation');
   const uid = __mf_27(() => props.name ?? __mf_18(id));
-  __mf_41(() => {
+  __mf_42(() => {
     form?.register({
       id: uid.value,
       vm,
@@ -6159,21 +6160,21 @@ function useValidation(props) {
       resetValidation
     });
   });
-  __mf_42(() => {
+  __mf_43(() => {
     form?.unregister(uid.value);
   });
-  __mf_45(async () => {
+  __mf_46(async () => {
     if (!validateOn.value.lazy) {
       await validate(!validateOn.value.eager);
     }
     form?.update(uid.value, isValid.value, errorMessages.value);
   });
   useToggleScope(() => validateOn.value.input || validateOn.value.invalidInput && isValid.value === false, () => {
-    __mf_55(validationModel, () => {
+    __mf_56(validationModel, () => {
       if (validationModel.value != null) {
         validate();
       } else if (props.focused) {
-        const unwatch = __mf_55(() => props.focused, val => {
+        const unwatch = __mf_56(() => props.focused, val => {
           if (!val) validate();
           unwatch();
         });
@@ -6181,16 +6182,16 @@ function useValidation(props) {
     });
   });
   useToggleScope(() => validateOn.value.blur, () => {
-    __mf_55(() => props.focused, val => {
+    __mf_56(() => props.focused, val => {
       if (!val) validate();
     });
   });
-  __mf_55([isValid, errorMessages], () => {
+  __mf_56([isValid, errorMessages], () => {
     form?.update(uid.value, isValid.value, errorMessages.value);
   });
   async function reset() {
     model.value = null;
-    await __mf_39();
+    await __mf_40();
     await resetValidation();
   }
   async function resetValidation() {
@@ -6340,29 +6341,29 @@ const VInput = genericComponent()({
       const hasAppend = !!(slots.append || props.appendIcon);
       const hasMessages = messages.value.length > 0;
       const hasDetails = !props.hideDetails || props.hideDetails === 'auto' && (hasMessages || !!slots.details);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-input', `v-input--${props.direction}`, {
           'v-input--center-affix': props.centerAffix,
           'v-input--hide-spin-buttons': props.hideSpinButtons
         }, densityClasses.value, themeClasses.value, rtlClasses.value, validationClasses.value, props.class],
         "style": [dimensionStyles.value, props.style]
-      }, [hasPrepend && __mf_32("div", {
+      }, [hasPrepend && __mf_33("div", {
         "key": "prepend",
         "class": "v-input__prepend"
-      }, [slots.prepend?.(slotProps.value), props.prependIcon && __mf_32(InputIcon, {
+      }, [slots.prepend?.(slotProps.value), props.prependIcon && __mf_33(InputIcon, {
         "key": "prepend-icon",
         "name": "prepend"
-      }, null)]), slots.default && __mf_32("div", {
+      }, null)]), slots.default && __mf_33("div", {
         "class": "v-input__control"
-      }, [slots.default?.(slotProps.value)]), hasAppend && __mf_32("div", {
+      }, [slots.default?.(slotProps.value)]), hasAppend && __mf_33("div", {
         "key": "append",
         "class": "v-input__append"
-      }, [props.appendIcon && __mf_32(InputIcon, {
+      }, [props.appendIcon && __mf_33(InputIcon, {
         "key": "append-icon",
         "name": "append"
-      }, null), slots.append?.(slotProps.value)]), hasDetails && __mf_32("div", {
+      }, null), slots.append?.(slotProps.value)]), hasDetails && __mf_33("div", {
         "class": "v-input__details"
-      }, [__mf_32(VMessages, {
+      }, [__mf_33(VMessages, {
         "id": messagesId.value,
         "active": hasMessages,
         "messages": messages.value
@@ -6409,7 +6410,7 @@ const VCheckbox = genericComponent()({
       const [rootAttrs, controlAttrs] = filterInputAttrs(attrs);
       const inputProps = VInput.filterProps(props);
       const checkboxProps = VCheckboxBtn.filterProps(props);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "class": ['v-checkbox', props.class]
       }, rootAttrs, inputProps, {
         "modelValue": model.value,
@@ -6427,7 +6428,7 @@ const VCheckbox = genericComponent()({
             isReadonly,
             isValid
           } = _ref2;
-          return __mf_32(VCheckboxBtn, __mf_38(checkboxProps, {
+          return __mf_33(VCheckboxBtn, __mf_39(checkboxProps, {
             "id": id.value,
             "aria-describedby": messagesId.value,
             "disabled": isDisabled.value,
@@ -6460,7 +6461,7 @@ const makeDisplayProps = propsFactory({
 function useDisplay() {
   let props = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
   let name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : getCurrentInstanceName();
-  const display = __mf_36(DisplaySymbol);
+  const display = __mf_37(DisplaySymbol);
   if (!display) throw new Error('Could not find Vuetify display injection');
   const mobile = __mf_27(() => {
     if (props.mobile != null) return props.mobile;
@@ -6566,7 +6567,7 @@ async function scrollTo(_target, _options, horizontal, goTo) {
 }
 function useGoTo() {
   let _options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-  const goToInstance = __mf_36(GoToSymbol);
+  const goToInstance = __mf_37(GoToSymbol);
   const {
     isRtl
   } = useRtl();
@@ -6754,7 +6755,7 @@ const VSlideGroup = genericComponent()({
     });
     if (IN_BROWSER) {
       let frame = -1;
-      __mf_55(() => [group.selected.value, containerRect.value, contentRect.value, isHorizontal.value], () => {
+      __mf_56(() => [group.selected.value, containerRect.value, contentRect.value, isHorizontal.value], () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
           if (containerRect.value && contentRect.value) {
@@ -6954,7 +6955,7 @@ const VSlideGroup = genericComponent()({
       // 1 pixel in reserve, may be lost after rounding
       return scrollSizeMax - Math.abs(scrollOffset.value) > 1;
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-slide-group', {
         'v-slide-group--vertical': !isHorizontal.value,
         'v-slide-group--has-affixes': hasAffixes.value,
@@ -6964,37 +6965,37 @@ const VSlideGroup = genericComponent()({
       "tabindex": isFocused.value || group.selected.value.length ? -1 : 0,
       "onFocus": onFocus
     }, {
-      default: () => [hasAffixes.value && __mf_32("div", {
+      default: () => [hasAffixes.value && __mf_33("div", {
         "key": "prev",
         "class": ['v-slide-group__prev', {
           'v-slide-group__prev--disabled': !hasPrev.value
         }],
         "onMousedown": onFocusAffixes,
         "onClick": () => hasPrev.value && scrollTo('prev')
-      }, [slots.prev?.(slotProps.value) ?? __mf_32(VFadeTransition, null, {
-        default: () => [__mf_32(VIcon, {
+      }, [slots.prev?.(slotProps.value) ?? __mf_33(VFadeTransition, null, {
+        default: () => [__mf_33(VIcon, {
           "icon": isRtl.value ? props.nextIcon : props.prevIcon
         }, null)]
-      })]), __mf_32("div", {
+      })]), __mf_33("div", {
         "key": "container",
         "ref": containerRef,
         "class": "v-slide-group__container",
         "onScroll": onScroll
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "ref": contentRef,
         "class": "v-slide-group__content",
         "onFocusin": onFocusin,
         "onFocusout": onFocusout,
         "onKeydown": onKeydown
-      }, [slots.default?.(slotProps.value)])]), hasAffixes.value && __mf_32("div", {
+      }, [slots.default?.(slotProps.value)])]), hasAffixes.value && __mf_33("div", {
         "key": "next",
         "class": ['v-slide-group__next', {
           'v-slide-group__next--disabled': !hasNext.value
         }],
         "onMousedown": onFocusAffixes,
         "onClick": () => hasNext.value && scrollTo('next')
-      }, [slots.next?.(slotProps.value) ?? __mf_32(VFadeTransition, null, {
-        default: () => [__mf_32(VIcon, {
+      }, [slots.next?.(slotProps.value) ?? __mf_33(VFadeTransition, null, {
+        default: () => [__mf_33(VIcon, {
           "icon": isRtl.value ? props.prevIcon : props.nextIcon
         }, null)]
       })])]
@@ -7059,7 +7060,7 @@ const VChipGroup = genericComponent()({
     });
     useRender(() => {
       const slideGroupProps = VSlideGroup.filterProps(props);
-      return __mf_32(VSlideGroup, __mf_38(slideGroupProps, {
+      return __mf_33(VSlideGroup, __mf_39(slideGroupProps, {
         "class": ['v-chip-group', {
           'v-chip-group--column': props.column
         }, themeClasses.value, props.class],
@@ -7211,7 +7212,7 @@ const VChip = genericComponent()({
       const hasPrependMedia = !!(props.prependIcon || props.prependAvatar);
       const hasPrepend = !!(hasPrependMedia || slots.prepend);
       const hasColor = !group || group.isSelected.value;
-      return isActive.value && __mf_58(__mf_32(Tag, __mf_38({
+      return isActive.value && __mf_59(__mf_33(Tag, __mf_39({
         "class": ['v-chip', {
           'v-chip--disabled': props.disabled,
           'v-chip--label': props.label,
@@ -7226,15 +7227,15 @@ const VChip = genericComponent()({
         "onClick": onClick,
         "onKeydown": isClickable.value && !isLink.value && onKeyDown
       }, link.linkProps), {
-        default: () => [genOverlays(isClickable.value, 'v-chip'), hasFilter && __mf_32(VExpandXTransition, {
+        default: () => [genOverlays(isClickable.value, 'v-chip'), hasFilter && __mf_33(VExpandXTransition, {
           "key": "filter"
         }, {
-          default: () => [__mf_58(__mf_32("div", {
+          default: () => [__mf_59(__mf_33("div", {
             "class": "v-chip__filter"
-          }, [!slots.filter ? __mf_32(VIcon, {
+          }, [!slots.filter ? __mf_33(VIcon, {
             "key": "filter-icon",
             "icon": props.filterIcon
-          }, null) : __mf_32(VDefaultsProvider, {
+          }, null) : __mf_33(VDefaultsProvider, {
             "key": "filter-defaults",
             "disabled": !props.filterIcon,
             "defaults": {
@@ -7243,18 +7244,18 @@ const VChip = genericComponent()({
               }
             }
           }, slots.filter)]), [[__mf_5, group.isSelected.value]])]
-        }), hasPrepend && __mf_32("div", {
+        }), hasPrepend && __mf_33("div", {
           "key": "prepend",
           "class": "v-chip__prepend"
-        }, [!slots.prepend ? __mf_32(__mf_23, null, [props.prependIcon && __mf_32(VIcon, {
+        }, [!slots.prepend ? __mf_33(__mf_23, null, [props.prependIcon && __mf_33(VIcon, {
           "key": "prepend-icon",
           "icon": props.prependIcon,
           "start": true
-        }, null), props.prependAvatar && __mf_32(VAvatar, {
+        }, null), props.prependAvatar && __mf_33(VAvatar, {
           "key": "prepend-avatar",
           "image": props.prependAvatar,
           "start": true
-        }, null)]) : __mf_32(VDefaultsProvider, {
+        }, null)]) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !hasPrependMedia,
           "defaults": {
@@ -7267,7 +7268,7 @@ const VChip = genericComponent()({
               start: true
             }
           }
-        }, slots.prepend)]), __mf_32("div", {
+        }, slots.prepend)]), __mf_33("div", {
           "class": "v-chip__content",
           "data-no-activator": ""
         }, [slots.default?.({
@@ -7277,18 +7278,18 @@ const VChip = genericComponent()({
           toggle: group?.toggle,
           value: group?.value.value,
           disabled: props.disabled
-        }) ?? props.text]), hasAppend && __mf_32("div", {
+        }) ?? props.text]), hasAppend && __mf_33("div", {
           "key": "append",
           "class": "v-chip__append"
-        }, [!slots.append ? __mf_32(__mf_23, null, [props.appendIcon && __mf_32(VIcon, {
+        }, [!slots.append ? __mf_33(__mf_23, null, [props.appendIcon && __mf_33(VIcon, {
           "key": "append-icon",
           "end": true,
           "icon": props.appendIcon
-        }, null), props.appendAvatar && __mf_32(VAvatar, {
+        }, null), props.appendAvatar && __mf_33(VAvatar, {
           "key": "append-avatar",
           "end": true,
           "image": props.appendAvatar
-        }, null)]) : __mf_32(VDefaultsProvider, {
+        }, null)]) : __mf_33(VDefaultsProvider, {
           "key": "append-defaults",
           "disabled": !hasAppendMedia,
           "defaults": {
@@ -7301,16 +7302,16 @@ const VChip = genericComponent()({
               icon: props.appendIcon
             }
           }
-        }, slots.append)]), hasClose && __mf_32("button", __mf_38({
+        }, slots.append)]), hasClose && __mf_33("button", __mf_39({
           "key": "close",
           "class": "v-chip__close",
           "type": "button",
           "data-testid": "close-chip"
-        }, closeProps.value), [!slots.close ? __mf_32(VIcon, {
+        }, closeProps.value), [!slots.close ? __mf_33(VIcon, {
           "key": "close-icon",
           "icon": props.closeIcon,
           "size": "x-small"
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "close-defaults",
           "defaults": {
             VIcon: {
@@ -7319,7 +7320,7 @@ const VChip = genericComponent()({
             }
           }
         }, slots.close)])]
-      }), [[__mf_52("ripple"), isClickable.value && props.ripple, null]]);
+      }), [[__mf_53("ripple"), isClickable.value && props.ripple, null]]);
     };
   }
 });
@@ -7329,7 +7330,7 @@ const VChip = genericComponent()({
 // List
 const ListKey = Symbol.for('vuetify:list');
 function createList() {
-  const parent = __mf_36(ListKey, {
+  const parent = __mf_37(ListKey, {
     hasPrepend: __mf_14(false),
     updateHasPrepend: () => null
   });
@@ -7339,11 +7340,11 @@ function createList() {
       if (value) data.hasPrepend.value = value;
     }
   };
-  __mf_49(ListKey, data);
+  __mf_50(ListKey, data);
   return parent;
 }
 function useList() {
-  return __mf_36(ListKey, null);
+  return __mf_37(ListKey, null);
 }
 
 /* eslint-disable sonarjs/no-identical-functions */
@@ -7813,7 +7814,7 @@ const useNested = props => {
   });
   const activated = useProxiedModel(props, 'activated', props.activated, v => activeStrategy.value.in(v, children.value, parents.value), v => activeStrategy.value.out(v, children.value, parents.value));
   const selected = useProxiedModel(props, 'selected', props.selected, v => selectStrategy.value.in(v, children.value, parents.value), v => selectStrategy.value.out(v, children.value, parents.value));
-  __mf_42(() => {
+  __mf_43(() => {
     isUnmounted = true;
   });
   function getPath(id) {
@@ -7940,11 +7941,11 @@ const useNested = props => {
       getPath
     }
   };
-  __mf_49(VNestedSymbol, nested);
+  __mf_50(VNestedSymbol, nested);
   return nested.root;
 };
 const useNestedItem = (id, isGroup) => {
-  const parent = __mf_36(VNestedSymbol, emptyNested);
+  const parent = __mf_37(VNestedSymbol, emptyNested);
   const uidSymbol = Symbol(getUid());
   const computedId = __mf_27(() => id.value !== undefined ? id.value : uidSymbol);
   const item = {
@@ -7963,15 +7964,15 @@ const useNestedItem = (id, isGroup) => {
     isGroupActivator: parent.isGroupActivator
   };
   !parent.isGroupActivator && parent.root.register(computedId.value, parent.id.value, isGroup);
-  __mf_42(() => {
+  __mf_43(() => {
     !parent.isGroupActivator && parent.root.unregister(computedId.value);
   });
-  isGroup && __mf_49(VNestedSymbol, item);
+  isGroup && __mf_50(VNestedSymbol, item);
   return item;
 };
 const useNestedGroupActivator = () => {
-  const parent = __mf_36(VNestedSymbol, emptyNested);
-  __mf_49(VNestedSymbol, {
+  const parent = __mf_37(VNestedSymbol, emptyNested);
+  __mf_50(VNestedSymbol, {
     ...parent,
     isGroupActivator: true
   });
@@ -8048,7 +8049,7 @@ const VListGroup = genericComponent()({
         value: props.value
       }
     }));
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-list-group', {
         'v-list-group--prepend': list?.hasPrepend.value,
         'v-list-group--fluid': props.fluid,
@@ -8057,22 +8058,22 @@ const VListGroup = genericComponent()({
       }, props.class],
       "style": props.style
     }, {
-      default: () => [slots.activator && __mf_32(VDefaultsProvider, {
+      default: () => [slots.activator && __mf_33(VDefaultsProvider, {
         "defaults": activatorDefaults.value
       }, {
-        default: () => [__mf_32(VListGroupActivator, null, {
+        default: () => [__mf_33(VListGroupActivator, null, {
           default: () => [slots.activator({
             props: activatorProps.value,
             isOpen: isOpen.value
           })]
         })]
-      }), __mf_32(MaybeTransition, {
+      }), __mf_33(MaybeTransition, {
         "transition": {
           component: VExpandTransition
         },
         "disabled": !isBooted.value
       }, {
-        default: () => [__mf_58(__mf_32("div", {
+        default: () => [__mf_59(__mf_33("div", {
           "class": "v-list-group__items",
           "role": "group",
           "aria-labelledby": id.value
@@ -8097,7 +8098,7 @@ const VListItemSubtitle = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-list-item-subtitle', props.class],
       "style": [{
         '--v-list-item-subtitle-opacity': props.opacity
@@ -8193,7 +8194,7 @@ const VListItem = genericComponent()({
       color: isActive.value ? color.value ?? props.baseColor : props.baseColor,
       variant: props.variant
     }));
-    __mf_55(() => link.isActive?.value, val => {
+    __mf_56(() => link.isActive?.value, val => {
       if (val && parent.value != null) {
         root.open(parent.value, true);
       }
@@ -8265,7 +8266,7 @@ const VListItem = genericComponent()({
       if (props.activeColor) {
         deprecate('active-color', ['color', 'base-color']);
       }
-      return __mf_58(__mf_32(Tag, __mf_38({
+      return __mf_59(__mf_33(Tag, __mf_39({
         "class": ['v-list-item', {
           'v-list-item--active': isActive.value,
           'v-list-item--disabled': props.disabled,
@@ -8281,18 +8282,18 @@ const VListItem = genericComponent()({
         "onClick": onClick,
         "onKeydown": isClickable.value && !isLink.value && onKeyDown
       }, link.linkProps), {
-        default: () => [genOverlays(isClickable.value || isActive.value, 'v-list-item'), hasPrepend && __mf_32("div", {
+        default: () => [genOverlays(isClickable.value || isActive.value, 'v-list-item'), hasPrepend && __mf_33("div", {
           "key": "prepend",
           "class": "v-list-item__prepend"
-        }, [!slots.prepend ? __mf_32(__mf_23, null, [props.prependAvatar && __mf_32(VAvatar, {
+        }, [!slots.prepend ? __mf_33(__mf_23, null, [props.prependAvatar && __mf_33(VAvatar, {
           "key": "prepend-avatar",
           "density": props.density,
           "image": props.prependAvatar
-        }, null), props.prependIcon && __mf_32(VIcon, {
+        }, null), props.prependIcon && __mf_33(VIcon, {
           "key": "prepend-icon",
           "density": props.density,
           "icon": props.prependIcon
-        }, null)]) : __mf_32(VDefaultsProvider, {
+        }, null)]) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !hasPrependMedia,
           "defaults": {
@@ -8310,35 +8311,35 @@ const VListItem = genericComponent()({
           }
         }, {
           default: () => [slots.prepend?.(slotProps.value)]
-        }), __mf_32("div", {
+        }), __mf_33("div", {
           "class": "v-list-item__spacer"
-        }, null)]), __mf_32("div", {
+        }, null)]), __mf_33("div", {
           "class": "v-list-item__content",
           "data-no-activator": ""
-        }, [hasTitle && __mf_32(VListItemTitle, {
+        }, [hasTitle && __mf_33(VListItemTitle, {
           "key": "title"
         }, {
           default: () => [slots.title?.({
             title: props.title
           }) ?? props.title]
-        }), hasSubtitle && __mf_32(VListItemSubtitle, {
+        }), hasSubtitle && __mf_33(VListItemSubtitle, {
           "key": "subtitle"
         }, {
           default: () => [slots.subtitle?.({
             subtitle: props.subtitle
           }) ?? props.subtitle]
-        }), slots.default?.(slotProps.value)]), hasAppend && __mf_32("div", {
+        }), slots.default?.(slotProps.value)]), hasAppend && __mf_33("div", {
           "key": "append",
           "class": "v-list-item__append"
-        }, [!slots.append ? __mf_32(__mf_23, null, [props.appendIcon && __mf_32(VIcon, {
+        }, [!slots.append ? __mf_33(__mf_23, null, [props.appendIcon && __mf_33(VIcon, {
           "key": "append-icon",
           "density": props.density,
           "icon": props.appendIcon
-        }, null), props.appendAvatar && __mf_32(VAvatar, {
+        }, null), props.appendAvatar && __mf_33(VAvatar, {
           "key": "append-avatar",
           "density": props.density,
           "image": props.appendAvatar
-        }, null)]) : __mf_32(VDefaultsProvider, {
+        }, null)]) : __mf_33(VDefaultsProvider, {
           "key": "append-defaults",
           "disabled": !hasAppendMedia,
           "defaults": {
@@ -8356,10 +8357,10 @@ const VListItem = genericComponent()({
           }
         }, {
           default: () => [slots.append?.(slotProps.value)]
-        }), __mf_32("div", {
+        }), __mf_33("div", {
           "class": "v-list-item__spacer"
         }, null)])]
-      }), [[__mf_52("ripple"), isClickable.value && props.ripple]]);
+      }), [[__mf_53("ripple"), isClickable.value && props.ripple]]);
     });
     return {
       activate,
@@ -8395,7 +8396,7 @@ const VListSubheader = genericComponent()({
     } = useTextColor(__mf_16(props, 'color'));
     useRender(() => {
       const hasText = !!(slots.default || props.title);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-list-subheader', {
           'v-list-subheader--inset': props.inset,
           'v-list-subheader--sticky': props.sticky
@@ -8404,7 +8405,7 @@ const VListSubheader = genericComponent()({
           textColorStyles
         }, props.style]
       }, {
-        default: () => [hasText && __mf_32("div", {
+        default: () => [hasText && __mf_33("div", {
           "class": "v-list-subheader__text"
         }, [slots.default?.() ?? props.title])]
       });
@@ -8449,7 +8450,7 @@ const VDivider = genericComponent()({
       return styles;
     });
     useRender(() => {
-      const divider = __mf_32("hr", {
+      const divider = __mf_33("hr", {
         "class": [{
           'v-divider': true,
           'v-divider--inset': props.inset,
@@ -8462,12 +8463,12 @@ const VDivider = genericComponent()({
         "role": `${attrs.role || 'separator'}`
       }, null);
       if (!slots.default) return divider;
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-divider__wrapper', {
           'v-divider__wrapper--vertical': props.vertical,
           'v-divider__wrapper--inset': props.inset
         }]
-      }, [divider, __mf_32("div", {
+      }, [divider, __mf_33("div", {
         "class": "v-divider__content"
       }, [slots.default()]), divider]);
     });
@@ -8497,12 +8498,12 @@ const VListChildren = genericComponent()({
       if (type === 'divider') {
         return slots.divider?.({
           props: itemProps
-        }) ?? __mf_32(VDivider, itemProps, null);
+        }) ?? __mf_33(VDivider, itemProps, null);
       }
       if (type === 'subheader') {
         return slots.subheader?.({
           props: itemProps
-        }) ?? __mf_32(VListSubheader, itemProps, null);
+        }) ?? __mf_33(VListSubheader, itemProps, null);
       }
       const slotsWithItem = {
         subtitle: slots.subtitle ? slotProps => slots.subtitle?.({
@@ -8523,7 +8524,7 @@ const VListChildren = genericComponent()({
         }) : undefined
       };
       const listGroupProps = VListGroup.filterProps(itemProps);
-      return children ? __mf_32(VListGroup, __mf_38({
+      return children ? __mf_33(VListGroup, __mf_39({
         "value": itemProps?.value
       }, listGroupProps), {
         activator: _ref3 => {
@@ -8537,15 +8538,15 @@ const VListChildren = genericComponent()({
           };
           return slots.header ? slots.header({
             props: listItemProps
-          }) : __mf_32(VListItem, listItemProps, slotsWithItem);
+          }) : __mf_33(VListItem, listItemProps, slotsWithItem);
         },
-        default: () => __mf_32(VListChildren, {
+        default: () => __mf_33(VListChildren, {
           "items": children,
           "returnObject": props.returnObject
         }, slots)
       }) : slots.item ? slots.item({
         props: itemProps
-      }) : __mf_32(VListItem, __mf_38(itemProps, {
+      }) : __mf_33(VListItem, __mf_39(itemProps, {
         "value": props.returnObject ? item : itemProps.value
       }), slotsWithItem);
     });
@@ -8828,7 +8829,7 @@ const VList = genericComponent()({
       }
     }
     useRender(() => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "ref": contentRef,
         "class": ['v-list', {
           'v-list--disabled': props.disabled,
@@ -8845,7 +8846,7 @@ const VList = genericComponent()({
         "onKeydown": onKeydown,
         "onMousedown": onMousedown
       }, {
-        default: () => [__mf_32(VListChildren, {
+        default: () => [__mf_33(VListChildren, {
           "items": items.value,
           "returnObject": props.returnObject
         }, slots)]
@@ -8878,7 +8879,7 @@ const VListItemAction = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-list-item-action', {
         'v-list-item-action--start': props.start,
         'v-list-item-action--end': props.end
@@ -8903,7 +8904,7 @@ const VListItemMedia = genericComponent()({
       slots
     } = _ref;
     useRender(() => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-list-item-media', {
           'v-list-item-media--start': props.start,
           'v-list-item-media--end': props.end
@@ -8991,7 +8992,7 @@ function useLocationStrategies(props, data) {
   const updateLocation = __mf_13();
   if (IN_BROWSER) {
     useToggleScope(() => !!(data.isActive.value && props.locationStrategy), reset => {
-      __mf_55(() => props.locationStrategy, reset);
+      __mf_56(() => props.locationStrategy, reset);
       __mf_10(() => {
         window.removeEventListener('resize', onResize);
         updateLocation.value = undefined;
@@ -9101,7 +9102,7 @@ function connectedLocationStrategy(data, props, contentStyles) {
   const observer = new ResizeObserver(() => {
     if (observe) updateLocation();
   });
-  __mf_55([data.target, data.contentEl], (_ref, _ref2) => {
+  __mf_56([data.target, data.contentEl], (_ref, _ref2) => {
     let [newTarget, newContentEl] = _ref;
     let [oldTarget, oldContentEl] = _ref2;
     if (oldTarget && !Array.isArray(oldTarget)) observer.unobserve(oldTarget);
@@ -9308,8 +9309,8 @@ function connectedLocationStrategy(data, props, contentStyles) {
       contentBox
     };
   }
-  __mf_55(() => [preferredAnchor.value, preferredOrigin.value, props.offset, props.minWidth, props.minHeight, props.maxWidth, props.maxHeight], () => updateLocation());
-  __mf_39(() => {
+  __mf_56(() => [preferredAnchor.value, preferredOrigin.value, props.offset, props.minWidth, props.minHeight, props.maxWidth, props.maxHeight], () => updateLocation());
+  __mf_40(() => {
     const result = updateLocation();
 
     // TODO: overflowing content should only require a single updateLocation call
@@ -9383,7 +9384,7 @@ const makeScrollStrategyProps = propsFactory({
 function useScrollStrategies(props, data) {
   if (!IN_BROWSER) return;
   let scope;
-  __mf_56(async () => {
+  __mf_57(async () => {
     scope?.stop();
     if (!(data.isActive.value && props.scrollStrategy)) return;
     scope = __mf_7();
@@ -9644,7 +9645,7 @@ function useActivator(props, _ref) {
       };
     }
     if (props.closeOnContentClick) {
-      const menu = __mf_36(VMenuSymbol, null);
+      const menu = __mf_37(VMenuSymbol, null);
       events.onClick = () => {
         isActive.value = false;
         menu?.closeParents();
@@ -9669,12 +9670,12 @@ function useActivator(props, _ref) {
     }
     return events;
   });
-  __mf_55(isTop, val => {
+  __mf_56(isTop, val => {
     if (val && (props.openOnHover && !isHovered && (!openOnFocus.value || !isFocused) || openOnFocus.value && !isFocused && (!props.openOnHover || !isHovered)) && !contentEl.value?.contains(document.activeElement)) {
       isActive.value = false;
     }
   });
-  __mf_55(isActive, val => {
+  __mf_56(isActive, val => {
     if (!val) {
       setTimeout(() => {
         cursorTarget.value = undefined;
@@ -9684,9 +9685,9 @@ function useActivator(props, _ref) {
     flush: 'post'
   });
   const activatorRef = templateRef();
-  __mf_56(() => {
+  __mf_57(() => {
     if (!activatorRef.value) return;
-    __mf_39(() => {
+    __mf_40(() => {
       activatorEl.value = activatorRef.el;
     });
   });
@@ -9700,7 +9701,7 @@ function useActivator(props, _ref) {
     return Array.isArray(target.value) ? undefined : target.value;
   });
   let scope;
-  __mf_55(() => !!props.activator, val => {
+  __mf_56(() => !!props.activator, val => {
     if (val && IN_BROWSER) {
       scope = __mf_7();
       scope.run(() => {
@@ -9735,18 +9736,18 @@ function _useActivator(props, vm, _ref2) {
     activatorEl,
     activatorEvents
   } = _ref2;
-  __mf_55(() => props.activator, (val, oldVal) => {
+  __mf_56(() => props.activator, (val, oldVal) => {
     if (oldVal && val !== oldVal) {
       const activator = getActivator(oldVal);
       activator && unbindActivatorProps(activator);
     }
     if (val) {
-      __mf_39(() => bindActivatorProps());
+      __mf_40(() => bindActivatorProps());
     }
   }, {
     immediate: true
   });
-  __mf_55(() => props.activatorProps, () => {
+  __mf_56(() => props.activatorProps, () => {
     bindActivatorProps();
   });
   __mf_10(() => {
@@ -9756,13 +9757,13 @@ function _useActivator(props, vm, _ref2) {
     let el = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : getActivator();
     let _props = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : props.activatorProps;
     if (!el) return;
-    bindProps(el, __mf_38(activatorEvents.value, _props));
+    bindProps(el, __mf_39(activatorEvents.value, _props));
   }
   function unbindActivatorProps() {
     let el = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : getActivator();
     let _props = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : props.activatorProps;
     if (!el) return;
-    unbindProps(el, __mf_38(activatorEvents.value, _props));
+    unbindProps(el, __mf_39(activatorEvents.value, _props));
   }
   function getActivator() {
     let selector = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : props.activator;
@@ -9803,7 +9804,7 @@ function useHydration() {
   } = useDisplay();
   if (ssr) {
     const isMounted = __mf_14(false);
-    __mf_45(() => {
+    __mf_46(() => {
       isMounted.value = true;
     });
     return isMounted;
@@ -9819,7 +9820,7 @@ const makeLazyProps = propsFactory({
 function useLazy(props, active) {
   const isBooted = __mf_14(false);
   const hasContent = __mf_27(() => isBooted.value || props.eager || active.value);
-  __mf_55(active, () => isBooted.value = true);
+  __mf_56(active, () => isBooted.value = true);
   function onAfterLeave() {
     if (!props.eager) isBooted.value = false;
   }
@@ -9847,11 +9848,11 @@ const globalStack = __mf_11([]);
 function useStack(isActive, zIndex, disableGlobalStack) {
   const vm = getCurrentInstance('useStack');
   const createStackEntry = !disableGlobalStack;
-  const parent = __mf_36(StackSymbol, undefined);
+  const parent = __mf_37(StackSymbol, undefined);
   const stack = __mf_11({
     activeChildren: new Set()
   });
-  __mf_49(StackSymbol, stack);
+  __mf_50(StackSymbol, stack);
   const _zIndex = __mf_14(+zIndex.value);
   useToggleScope(isActive, () => {
     const lastZIndex = globalStack.at(-1)?.[1];
@@ -9870,7 +9871,7 @@ function useStack(isActive, zIndex, disableGlobalStack) {
   });
   const globalTop = __mf_14(true);
   if (createStackEntry) {
-    __mf_56(() => {
+    __mf_57(() => {
       const _isTop = globalStack.at(-1)?.[0] === vm.uid;
       setTimeout(() => globalTop.value = _isTop);
     });
@@ -9892,7 +9893,7 @@ function useTeleport(target) {
     if (_target === true || !IN_BROWSER) return undefined;
     const targetElement = _target === false ? document.body : typeof _target === 'string' ? document.querySelector(_target) : _target;
     if (targetElement == null) {
-      __mf_54(`Unable to locate target ${_target}`);
+      __mf_55(`Unable to locate target ${_target}`);
       return undefined;
     }
     let container = [...targetElement.children].find(el => el.matches('.v-overlay-container'));
@@ -10004,11 +10005,11 @@ function Scrim(props) {
     color,
     ...rest
   } = props;
-  return __mf_32(__mf_0$1, {
+  return __mf_33(__mf_0$1, {
     "name": "fade-transition",
     "appear": true
   }, {
-    default: () => [props.modelValue && __mf_32("div", __mf_38({
+    default: () => [props.modelValue && __mf_33("div", __mf_39({
       "class": ['v-overlay__scrim', props.color.backgroundColorClasses.value],
       "style": props.color.backgroundColorStyles.value
     }, rest), null)]
@@ -10128,7 +10129,7 @@ const VOverlay = genericComponent()({
     const {
       scopeId
     } = useScopeId();
-    __mf_55(() => props.disabled, v => {
+    __mf_56(() => props.disabled, v => {
       if (v) isActive.value = false;
     });
     const {
@@ -10156,7 +10157,7 @@ const VOverlay = genericComponent()({
       // If using scrim, only close if clicking on it rather than anything opened on top
       !props.scrim || e.target === scrimEl.value || e instanceof MouseEvent && e.shadowTarget === scrimEl.value);
     }
-    IN_BROWSER && __mf_55(isActive, val => {
+    IN_BROWSER && __mf_56(isActive, val => {
       if (val) {
         window.addEventListener('keydown', onKeydown);
       } else {
@@ -10165,7 +10166,7 @@ const VOverlay = genericComponent()({
     }, {
       immediate: true
     });
-    __mf_42(() => {
+    __mf_43(() => {
       if (!IN_BROWSER) return;
       window.removeEventListener('keydown', onKeydown);
     });
@@ -10191,7 +10192,7 @@ const VOverlay = genericComponent()({
       });
     });
     const top = __mf_13();
-    __mf_55(() => isActive.value && (props.absolute || props.contained) && teleportTarget.value == null, val => {
+    __mf_56(() => isActive.value && (props.absolute || props.contained) && teleportTarget.value == null, val => {
       if (val) {
         const scrollParent = getScrollParent(root.value);
         if (scrollParent && scrollParent !== document.scrollingElement) {
@@ -10221,17 +10222,17 @@ const VOverlay = genericComponent()({
       _onAfterLeave();
       emit('afterLeave');
     }
-    useRender(() => __mf_32(__mf_23, null, [slots.activator?.({
+    useRender(() => __mf_33(__mf_23, null, [slots.activator?.({
       isActive: isActive.value,
       targetRef,
-      props: __mf_38({
+      props: __mf_39({
         ref: activatorRef
       }, activatorEvents.value, props.activatorProps)
-    }), isMounted.value && hasContent.value && __mf_32(__mf_24, {
+    }), isMounted.value && hasContent.value && __mf_33(__mf_24, {
       "disabled": !teleportTarget.value,
       "to": teleportTarget.value
     }, {
-      default: () => [__mf_32("div", __mf_38({
+      default: () => [__mf_33("div", __mf_39({
         "class": ['v-overlay', {
           'v-overlay--absolute': props.absolute || props.contained,
           'v-overlay--active': isActive.value,
@@ -10242,11 +10243,11 @@ const VOverlay = genericComponent()({
           top: convertToUnit(top.value)
         }, props.style],
         "ref": root
-      }, scopeId, attrs), [__mf_32(Scrim, __mf_38({
+      }, scopeId, attrs), [__mf_33(Scrim, __mf_39({
         "color": scrimColor,
         "modelValue": isActive.value && !!props.scrim,
         "ref": scrimEl
-      }, scrimEvents.value), null), __mf_32(MaybeTransition, {
+      }, scrimEvents.value), null), __mf_33(MaybeTransition, {
         "appear": true,
         "persisted": true,
         "transition": props.transition,
@@ -10254,13 +10255,13 @@ const VOverlay = genericComponent()({
         "onAfterEnter": onAfterEnter,
         "onAfterLeave": onAfterLeave
       }, {
-        default: () => [__mf_58(__mf_32("div", __mf_38({
+        default: () => [__mf_59(__mf_33("div", __mf_39({
           "ref": contentEl,
           "class": ['v-overlay__content', props.contentClass],
           "style": [dimensionStyles.value, contentStyles.value]
         }, contentEvents.value, props.contentProps), [slots.default?.({
           isActive
-        })]), [[__mf_5, isActive.value], [__mf_52("click-outside"), {
+        })]), [[__mf_5, isActive.value], [__mf_53("click-outside"), {
           handler: onClickOutside,
           closeConditional,
           include: () => [activatorEl.value]
@@ -10415,9 +10416,9 @@ const VMenu = genericComponent()({
     const uid = getUid();
     const id = __mf_27(() => props.id || `v-menu-${uid}`);
     const overlay = __mf_13();
-    const parent = __mf_36(VMenuSymbol, null);
+    const parent = __mf_37(VMenuSymbol, null);
     const openChildren = __mf_14(new Set());
-    __mf_49(VMenuSymbol, {
+    __mf_50(VMenuSymbol, {
       register() {
         openChildren.value.add(uid);
       },
@@ -10433,12 +10434,12 @@ const VMenu = genericComponent()({
         }, 40);
       }
     });
-    __mf_42(() => parent?.unregister());
-    __mf_44(() => isActive.value = false);
+    __mf_43(() => parent?.unregister());
+    __mf_45(() => isActive.value = false);
     async function onFocusIn(e) {
       const before = e.relatedTarget;
       const after = e.target;
-      await __mf_39();
+      await __mf_40();
       if (isActive.value && before !== after && overlay.value?.contentEl &&
       // We're the topmost menu
       overlay.value?.globalTop &&
@@ -10450,7 +10451,7 @@ const VMenu = genericComponent()({
         focusable[0]?.focus();
       }
     }
-    __mf_55(isActive, val => {
+    __mf_56(isActive, val => {
       if (val) {
         parent?.register();
         document.addEventListener('focusin', onFocusIn, {
@@ -10505,7 +10506,7 @@ const VMenu = genericComponent()({
         setTimeout(() => setTimeout(() => onActivatorKeydown(e)));
       }
     }
-    const activatorProps = __mf_27(() => __mf_38({
+    const activatorProps = __mf_27(() => __mf_39({
       'aria-haspopup': 'menu',
       'aria-expanded': String(isActive.value),
       'aria-owns': id.value,
@@ -10513,7 +10514,7 @@ const VMenu = genericComponent()({
     }, props.activatorProps));
     useRender(() => {
       const overlayProps = VOverlay.filterProps(props);
-      return __mf_32(VOverlay, __mf_38({
+      return __mf_33(VOverlay, __mf_39({
         "ref": overlay,
         "id": id.value,
         "class": ['v-menu', props.class],
@@ -10532,7 +10533,7 @@ const VMenu = genericComponent()({
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          return __mf_32(VDefaultsProvider, {
+          return __mf_33(VDefaultsProvider, {
             "root": "VMenu"
           }, {
             default: () => [slots.default?.(...args)]
@@ -10573,10 +10574,10 @@ const VCounter = genericComponent()({
     const counter = __mf_27(() => {
       return props.max ? `${props.value} / ${props.max}` : String(props.value);
     });
-    useRender(() => __mf_32(MaybeTransition, {
+    useRender(() => __mf_33(MaybeTransition, {
       "transition": props.transition
     }, {
-      default: () => [__mf_58(__mf_32("div", {
+      default: () => [__mf_59(__mf_33("div", {
         "class": ['v-counter', {
           'text-error': props.max && !props.disabled && parseFloat(props.value) > parseFloat(props.max)
         }, props.class],
@@ -10602,7 +10603,7 @@ const VFieldLabel = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(VLabel, {
+    useRender(() => __mf_33(VLabel, {
       "class": ['v-field-label', {
         'v-field-label--floating': props.floating
       }, props.class],
@@ -10712,7 +10713,7 @@ const VField = genericComponent()({
     } = useTextColor(__mf_27(() => {
       return props.error || props.disabled ? undefined : isActive.value && isFocused.value ? props.color : props.baseColor;
     }));
-    __mf_55(isActive, val => {
+    __mf_56(isActive, val => {
       if (hasLabel.value) {
         const el = labelRef.value.$el;
         const targetEl = floatingLabelRef.value.$el;
@@ -10779,7 +10780,7 @@ const VField = genericComponent()({
           for: id.value
         }
       }) : props.label;
-      return __mf_32("div", __mf_38({
+      return __mf_33("div", __mf_39({
         "class": ['v-field', {
           'v-field--active': isActive.value,
           'v-field--appended': hasAppend,
@@ -10798,24 +10799,24 @@ const VField = genericComponent()({
         }, themeClasses.value, backgroundColorClasses.value, focusClasses.value, loaderClasses.value, roundedClasses.value, rtlClasses.value, props.class],
         "style": [backgroundColorStyles.value, props.style],
         "onClick": onClick
-      }, attrs), [__mf_32("div", {
+      }, attrs), [__mf_33("div", {
         "class": "v-field__overlay"
-      }, null), __mf_32(LoaderSlot, {
+      }, null), __mf_33(LoaderSlot, {
         "name": "v-field",
         "active": !!props.loading,
         "color": props.error ? 'error' : typeof props.loading === 'string' ? props.loading : props.color
       }, {
         default: slots.loader
-      }), hasPrepend && __mf_32("div", {
+      }), hasPrepend && __mf_33("div", {
         "key": "prepend",
         "class": "v-field__prepend-inner"
-      }, [props.prependInnerIcon && __mf_32(InputIcon, {
+      }, [props.prependInnerIcon && __mf_33(InputIcon, {
         "key": "prepend-icon",
         "name": "prependInner"
-      }, null), slots['prepend-inner']?.(slotProps.value)]), __mf_32("div", {
+      }, null), slots['prepend-inner']?.(slotProps.value)]), __mf_33("div", {
         "class": "v-field__field",
         "data-no-activator": ""
-      }, [['filled', 'solo', 'solo-inverted', 'solo-filled'].includes(props.variant) && hasLabel.value && __mf_32(VFieldLabel, {
+      }, [['filled', 'solo', 'solo-inverted', 'solo-filled'].includes(props.variant) && hasLabel.value && __mf_33(VFieldLabel, {
         "key": "floating-label",
         "ref": floatingLabelRef,
         "class": [textColorClasses.value],
@@ -10824,7 +10825,7 @@ const VField = genericComponent()({
         "style": textColorStyles.value
       }, {
         default: () => [label()]
-      }), __mf_32(VFieldLabel, {
+      }), __mf_33(VFieldLabel, {
         "ref": labelRef,
         "for": id.value
       }, {
@@ -10838,16 +10839,16 @@ const VField = genericComponent()({
         },
         focus,
         blur
-      })]), hasClear && __mf_32(VExpandXTransition, {
+      })]), hasClear && __mf_33(VExpandXTransition, {
         "key": "clear"
       }, {
-        default: () => [__mf_58(__mf_32("div", {
+        default: () => [__mf_59(__mf_33("div", {
           "class": "v-field__clearable",
           "onMousedown": e => {
             e.preventDefault();
             e.stopPropagation();
           }
-        }, [__mf_32(VDefaultsProvider, {
+        }, [__mf_33(VDefaultsProvider, {
           "defaults": {
             VIcon: {
               icon: props.clearIcon
@@ -10862,35 +10863,35 @@ const VField = genericComponent()({
               onBlur: blur,
               onClick: props['onClick:clear']
             }
-          }) : __mf_32(InputIcon, {
+          }) : __mf_33(InputIcon, {
             "name": "clear",
             "onKeydown": onKeydownClear,
             "onFocus": focus,
             "onBlur": blur
           }, null)]
         })]), [[__mf_5, props.dirty]])]
-      }), hasAppend && __mf_32("div", {
+      }), hasAppend && __mf_33("div", {
         "key": "append",
         "class": "v-field__append-inner"
-      }, [slots['append-inner']?.(slotProps.value), props.appendInnerIcon && __mf_32(InputIcon, {
+      }, [slots['append-inner']?.(slotProps.value), props.appendInnerIcon && __mf_33(InputIcon, {
         "key": "append-icon",
         "name": "appendInner"
-      }, null)]), __mf_32("div", {
+      }, null)]), __mf_33("div", {
         "class": ['v-field__outline', textColorClasses.value],
         "style": textColorStyles.value
-      }, [isOutlined && __mf_32(__mf_23, null, [__mf_32("div", {
+      }, [isOutlined && __mf_33(__mf_23, null, [__mf_33("div", {
         "class": "v-field__outline__start"
-      }, null), hasLabel.value && __mf_32("div", {
+      }, null), hasLabel.value && __mf_33("div", {
         "class": "v-field__outline__notch"
-      }, [__mf_32(VFieldLabel, {
+      }, [__mf_33(VFieldLabel, {
         "ref": floatingLabelRef,
         "floating": true,
         "for": id.value
       }, {
         default: () => [label()]
-      })]), __mf_32("div", {
+      })]), __mf_33("div", {
         "class": "v-field__outline__end"
-      }, null)]), isPlainOrUnderlined.value && hasLabel.value && __mf_32(VFieldLabel, {
+      }, null)]), isPlainOrUnderlined.value && hasLabel.value && __mf_33(VFieldLabel, {
         "ref": floatingLabelRef,
         "floating": true,
         "for": id.value
@@ -10989,7 +10990,7 @@ const VTextField = genericComponent()({
     function onClear(e) {
       e.stopPropagation();
       onFocus();
-      __mf_39(() => {
+      __mf_40(() => {
         model.value = null;
         callEvent(props['onClick:clear'], e);
       });
@@ -10999,7 +11000,7 @@ const VTextField = genericComponent()({
       model.value = el.value;
       if (props.modelModifiers?.trim && ['text', 'search', 'password', 'tel', 'url'].includes(props.type)) {
         const caretPosition = [el.selectionStart, el.selectionEnd];
-        __mf_39(() => {
+        __mf_40(() => {
           el.selectionStart = caretPosition[0];
           el.selectionEnd = caretPosition[1];
         });
@@ -11014,7 +11015,7 @@ const VTextField = genericComponent()({
         ...inputProps
       } = VInput.filterProps(props);
       const fieldProps = filterFieldProps(props);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "ref": vInputRef,
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
@@ -11037,7 +11038,7 @@ const VTextField = genericComponent()({
             isReadonly,
             isValid
           } = _ref2;
-          return __mf_32(VField, __mf_38({
+          return __mf_33(VField, __mf_39({
             "ref": vFieldRef,
             "onMousedown": onControlMousedown,
             "onClick": onControlClick,
@@ -11061,7 +11062,7 @@ const VTextField = genericComponent()({
                   ...slotProps
                 }
               } = _ref3;
-              const inputNode = __mf_58(__mf_32("input", __mf_38({
+              const inputNode = __mf_59(__mf_33("input", __mf_39({
                 "ref": inputRef,
                 "value": model.value,
                 "onInput": onInput,
@@ -11074,29 +11075,29 @@ const VTextField = genericComponent()({
                 "type": props.type,
                 "onFocus": onFocus,
                 "onBlur": blur
-              }, slotProps, inputAttrs), null), [[__mf_52("intersect"), {
+              }, slotProps, inputAttrs), null), [[__mf_53("intersect"), {
                 handler: onIntersect
               }, null, {
                 once: true
               }]]);
-              return __mf_32(__mf_23, null, [props.prefix && __mf_32("span", {
+              return __mf_33(__mf_23, null, [props.prefix && __mf_33("span", {
                 "class": "v-text-field__prefix"
-              }, [__mf_32("span", {
+              }, [__mf_33("span", {
                 "class": "v-text-field__prefix__text"
-              }, [props.prefix])]), slots.default ? __mf_32("div", {
+              }, [props.prefix])]), slots.default ? __mf_33("div", {
                 "class": fieldClass,
                 "data-no-activator": ""
               }, [slots.default(), inputNode]) : __mf_26(inputNode, {
                 class: fieldClass
-              }), props.suffix && __mf_32("span", {
+              }), props.suffix && __mf_33("span", {
                 "class": "v-text-field__suffix"
-              }, [__mf_32("span", {
+              }, [__mf_33("span", {
                 "class": "v-text-field__suffix__text"
               }, [props.suffix])])]);
             }
           });
         },
-        details: hasDetails ? slotProps => __mf_32(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_32(__mf_23, null, [__mf_32("span", null, null), __mf_32(VCounter, {
+        details: hasDetails ? slotProps => __mf_33(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_33(__mf_23, null, [__mf_33("span", null, null), __mf_33(VCounter, {
           "active": props.persistentCounter || isFocused.value,
           "value": counterValue.value,
           "max": max.value,
@@ -11129,12 +11130,12 @@ const VVirtualScrollItem = genericComponent()({
       resizeRef,
       contentRect
     } = useResizeObserver(undefined, 'border');
-    __mf_55(() => contentRect.value?.height, height => {
+    __mf_56(() => contentRect.value?.height, height => {
       if (height != null) emit('update:height', height);
     });
-    useRender(() => props.renderless ? __mf_32(__mf_23, null, [slots.default?.({
+    useRender(() => props.renderless ? __mf_33(__mf_23, null, [slots.default?.({
       itemRef: resizeRef
-    })]) : __mf_32("div", __mf_38({
+    })]) : __mf_33("div", __mf_39({
       "ref": resizeRef,
       "class": ['v-virtual-scroll__item', props.class],
       "style": props.style
@@ -11158,7 +11159,7 @@ const makeVirtualProps = propsFactory({
 function useVirtual(props, items) {
   const display = useDisplay();
   const itemHeight = __mf_14(0);
-  __mf_56(() => {
+  __mf_57(() => {
     itemHeight.value = parseFloat(props.itemHeight || 0);
   });
   const first = __mf_14(0);
@@ -11182,7 +11183,7 @@ function useVirtual(props, items) {
     resizeRef,
     contentRect
   } = useResizeObserver();
-  __mf_56(() => {
+  __mf_57(() => {
     resizeRef.value = containerRef.value;
   });
   const viewportHeight = __mf_27(() => {
@@ -11212,7 +11213,7 @@ function useVirtual(props, items) {
     }
     updateTime.value = Math.max(updateTime.value, performance.now() - start);
   }, updateTime);
-  const unwatch = __mf_55(hasInitialRender, v => {
+  const unwatch = __mf_56(hasInitialRender, v => {
     if (!v) return;
     // First render is complete, update offsets and visible
     // items in case our assumed item height was incorrect
@@ -11222,7 +11223,7 @@ function useVirtual(props, items) {
     updateOffsets.immediate();
     calculateVisibleItems();
     if (!~targetScrollIndex) return;
-    __mf_39(() => {
+    __mf_40(() => {
       IN_BROWSER && window.requestAnimationFrame(() => {
         scrollToIndex(targetScrollIndex);
         targetScrollIndex = -1;
@@ -11251,7 +11252,7 @@ function useVirtual(props, items) {
   let lastScrollTop = 0;
   let scrollVelocity = 0;
   let lastScrollTime = 0;
-  __mf_55(viewportHeight, (val, oldVal) => {
+  __mf_56(viewportHeight, (val, oldVal) => {
     if (oldVal) {
       calculateVisibleItems();
       if (val < oldVal) {
@@ -11332,7 +11333,7 @@ function useVirtual(props, items) {
       index: index + first.value
     }));
   });
-  __mf_55(items, () => {
+  __mf_56(items, () => {
     sizes = Array.from({
       length: items.value.length
     });
@@ -11434,14 +11435,14 @@ const VVirtualScroll = genericComponent()({
           containerRef.value?.[method]('scrollend', handleScrollend);
         }
       }
-      __mf_45(() => {
+      __mf_46(() => {
         containerRef.value = getScrollParent(vm.vnode.el, true);
         handleListeners(true);
       });
       __mf_10(handleListeners);
     });
     useRender(() => {
-      const children = computedItems.value.map(item => __mf_32(VVirtualScrollItem, {
+      const children = computedItems.value.map(item => __mf_33(VVirtualScrollItem, {
         "key": item.index,
         "renderless": props.renderless,
         "onUpdate:height": height => handleItemResize(item.index, height)
@@ -11452,24 +11453,24 @@ const VVirtualScroll = genericComponent()({
           ...slotProps
         })
       }));
-      return props.renderless ? __mf_32(__mf_23, null, [__mf_32("div", {
+      return props.renderless ? __mf_33(__mf_23, null, [__mf_33("div", {
         "ref": markerRef,
         "class": "v-virtual-scroll__spacer",
         "style": {
           paddingTop: convertToUnit(paddingTop.value)
         }
-      }, null), children, __mf_32("div", {
+      }, null), children, __mf_33("div", {
         "class": "v-virtual-scroll__spacer",
         "style": {
           paddingBottom: convertToUnit(paddingBottom.value)
         }
-      }, null)]) : __mf_32("div", {
+      }, null)]) : __mf_33("div", {
         "ref": containerRef,
         "class": ['v-virtual-scroll', props.class],
         "onScrollPassive": handleScroll,
         "onScrollend": handleScrollend,
         "style": [dimensionStyles.value, props.style]
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "ref": markerRef,
         "class": "v-virtual-scroll__container",
         "style": {
@@ -11507,7 +11508,7 @@ function useScrolling(listRef, textFieldRef) {
     await new Promise(resolve => requestAnimationFrame(resolve));
     await new Promise(resolve => {
       if (isScrolling.value) {
-        const stop = __mf_55(isScrolling, () => {
+        const stop = __mf_56(isScrolling, () => {
           stop();
           resolve();
         });
@@ -11731,7 +11732,7 @@ const VSelect = genericComponent()({
       } else {
         const add = set !== false;
         model.value = add ? [item] : [];
-        __mf_39(() => {
+        __mf_40(() => {
           menu.value = false;
         });
       }
@@ -11764,7 +11765,7 @@ const VSelect = genericComponent()({
         vTextFieldRef.value.value = '';
       }
     }
-    __mf_55(menu, () => {
+    __mf_56(menu, () => {
       if (!props.hideSelected && menu.value && model.value.length) {
         const index = displayItems.value.findIndex(item => model.value.some(s => props.valueComparator(s.value, item.value)));
         IN_BROWSER && window.requestAnimationFrame(() => {
@@ -11772,7 +11773,7 @@ const VSelect = genericComponent()({
         });
       }
     });
-    __mf_55(() => props.items, (newVal, oldVal) => {
+    __mf_56(() => props.items, (newVal, oldVal) => {
       if (menu.value) return;
       if (isFocused.value && !oldVal.length && newVal.length) {
         menu.value = true;
@@ -11784,7 +11785,7 @@ const VSelect = genericComponent()({
       const isDirty = model.value.length > 0;
       const textFieldProps = VTextField.filterProps(props);
       const placeholder = isDirty || !isFocused.value && props.label && !props.persistentPlaceholder ? undefined : props.placeholder;
-      return __mf_32(VTextField, __mf_38({
+      return __mf_33(VTextField, __mf_39({
         "ref": vTextFieldRef
       }, textFieldProps, {
         "modelValue": model.value.map(v => v.props.value).join(', '),
@@ -11812,7 +11813,7 @@ const VSelect = genericComponent()({
         "title": t(label.value)
       }), {
         ...slots,
-        default: () => __mf_32(__mf_23, null, [__mf_32(VMenu, __mf_38({
+        default: () => __mf_33(__mf_23, null, [__mf_33(VMenu, __mf_39({
           "ref": vMenuRef,
           "modelValue": menu.value,
           "onUpdate:modelValue": $event => menu.value = $event,
@@ -11827,7 +11828,7 @@ const VSelect = genericComponent()({
           "onAfterEnter": onAfterEnter,
           "onAfterLeave": onAfterLeave
         }, computedMenuProps.value), {
-          default: () => [hasList && __mf_32(VList, __mf_38({
+          default: () => [hasList && __mf_33(VList, __mf_39({
             "ref": listRef,
             "selected": selectedValues.value,
             "selectStrategy": props.multiple ? 'independent' : 'single-independent',
@@ -11838,9 +11839,9 @@ const VSelect = genericComponent()({
             "aria-live": "polite",
             "color": props.itemColor ?? props.color
           }, listEvents, props.listProps), {
-            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_32(VListItem, {
+            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_33(VListItem, {
               "title": t(props.noDataText)
-            }, null)), __mf_32(VVirtualScroll, {
+            }, null)), __mf_33(VVirtualScroll, {
               "ref": vVirtualScrollRef,
               "renderless": true,
               "items": displayItems.value
@@ -11851,7 +11852,7 @@ const VSelect = genericComponent()({
                   index,
                   itemRef
                 } = _ref2;
-                const itemProps = __mf_38(item.props, {
+                const itemProps = __mf_39(item.props, {
                   ref: itemRef,
                   key: index,
                   onClick: () => select(item, null)
@@ -11860,21 +11861,21 @@ const VSelect = genericComponent()({
                   item,
                   index,
                   props: itemProps
-                }) ?? __mf_32(VListItem, __mf_38(itemProps, {
+                }) ?? __mf_33(VListItem, __mf_39(itemProps, {
                   "role": "option"
                 }), {
                   prepend: _ref3 => {
                     let {
                       isSelected
                     } = _ref3;
-                    return __mf_32(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_32(VCheckboxBtn, {
+                    return __mf_33(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_33(VCheckboxBtn, {
                       "key": item.value,
                       "modelValue": isSelected,
                       "ripple": false,
                       "tabindex": "-1"
-                    }, null) : undefined, item.props.prependAvatar && __mf_32(VAvatar, {
+                    }, null) : undefined, item.props.prependAvatar && __mf_33(VAvatar, {
                       "image": item.props.prependAvatar
-                    }, null), item.props.prependIcon && __mf_32(VIcon, {
+                    }, null), item.props.prependIcon && __mf_33(VIcon, {
                       "icon": item.props.prependIcon
                     }, null)]);
                   }
@@ -11913,16 +11914,16 @@ const VSelect = genericComponent()({
             index
           })) : undefined;
           if (hasSlot && !slotContent) return undefined;
-          return __mf_32("div", {
+          return __mf_33("div", {
             "key": item.value,
             "class": "v-select__selection"
-          }, [hasChips ? !slots.chip ? __mf_32(VChip, __mf_38({
+          }, [hasChips ? !slots.chip ? __mf_33(VChip, __mf_39({
             "key": "chip",
             "closable": props.closableChips,
             "size": "small",
             "text": item.title,
             "disabled": item.props.disabled
-          }, slotProps), null) : __mf_32(VDefaultsProvider, {
+          }, slotProps), null) : __mf_33(VDefaultsProvider, {
             "key": "chip-defaults",
             "defaults": {
               VChip: {
@@ -11933,17 +11934,17 @@ const VSelect = genericComponent()({
             }
           }, {
             default: () => [slotContent]
-          }) : slotContent ?? __mf_32("span", {
+          }) : slotContent ?? __mf_33("span", {
             "class": "v-select__selection-text"
-          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_32("span", {
+          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_33("span", {
             "class": "v-select__selection-comma"
-          }, [__mf_31(",")])])]);
+          }, [__mf_32(",")])])]);
         })]),
         'append-inner': function () {
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          return __mf_32(__mf_23, null, [slots['append-inner']?.(...args), props.menuIcon ? __mf_32(VIcon, {
+          return __mf_33(__mf_23, null, [slots['append-inner']?.(...args), props.menuIcon ? __mf_33(VIcon, {
             "class": "v-select__menu-icon",
             "icon": props.menuIcon
           }, null) : undefined]);
@@ -12033,7 +12034,7 @@ function useFilter(props, items, query, options) {
   const filteredItems = __mf_13([]);
   const filteredMatches = __mf_13(new Map());
   const transformedItems = __mf_27(() => options?.transform ? __mf_18(items).map(item => [item, options.transform(item)]) : __mf_18(items));
-  __mf_56(() => {
+  __mf_57(() => {
     const _query = typeof query === 'function' ? query() : __mf_18(query);
     const strQuery = typeof _query !== 'string' && typeof _query !== 'number' ? '' : String(_query);
     const results = filterItems(transformedItems.value, strQuery, {
@@ -12074,11 +12075,11 @@ function useFilter(props, items, query, options) {
 function highlightResult$1(text, matches, length) {
   if (matches == null) return text;
   if (Array.isArray(matches)) throw new Error('Multiple matches is not implemented');
-  return typeof matches === 'number' && ~matches ? __mf_32(__mf_23, null, [__mf_32("span", {
+  return typeof matches === 'number' && ~matches ? __mf_33(__mf_23, null, [__mf_33("span", {
     "class": "v-autocomplete__unmask"
-  }, [text.substr(0, matches)]), __mf_32("span", {
+  }, [text.substr(0, matches)]), __mf_33("span", {
     "class": "v-autocomplete__mask"
-  }, [text.substr(matches, length)]), __mf_32("span", {
+  }, [text.substr(matches, length)]), __mf_33("span", {
     "class": "v-autocomplete__unmask"
   }, [text.substr(matches + length)])]) : text;
 }
@@ -12306,19 +12307,19 @@ const VAutocomplete = genericComponent()({
         search.value = add && !hasSelectionSlot.value ? item.title : '';
 
         // watch for search watcher to trigger
-        __mf_39(() => {
+        __mf_40(() => {
           menu.value = false;
           isPristine.value = true;
         });
       }
     }
-    __mf_55(isFocused, (val, oldVal) => {
+    __mf_56(isFocused, (val, oldVal) => {
       if (val === oldVal) return;
       if (val) {
         isSelecting.value = true;
         search.value = props.multiple || hasSelectionSlot.value ? '' : String(model.value.at(-1)?.props.title ?? '');
         isPristine.value = true;
-        __mf_39(() => isSelecting.value = false);
+        __mf_40(() => isSelecting.value = false);
       } else {
         if (!props.multiple && search.value == null) model.value = [];
         menu.value = false;
@@ -12331,12 +12332,12 @@ const VAutocomplete = genericComponent()({
         selectionIndex.value = -1;
       }
     });
-    __mf_55(search, val => {
+    __mf_56(search, val => {
       if (!isFocused.value || isSelecting.value) return;
       if (val) menu.value = true;
       isPristine.value = !val;
     });
-    __mf_55(menu, () => {
+    __mf_56(menu, () => {
       if (!props.hideSelected && menu.value && model.value.length) {
         const index = displayItems.value.findIndex(item => model.value.some(s => item.value === s.value));
         IN_BROWSER && window.requestAnimationFrame(() => {
@@ -12344,7 +12345,7 @@ const VAutocomplete = genericComponent()({
         });
       }
     });
-    __mf_55(() => props.items, (newVal, oldVal) => {
+    __mf_56(() => props.items, (newVal, oldVal) => {
       if (menu.value) return;
       if (isFocused.value && !oldVal.length && newVal.length) {
         menu.value = true;
@@ -12354,7 +12355,7 @@ const VAutocomplete = genericComponent()({
       const hasList = !!(!props.hideNoData || displayItems.value.length || slots['prepend-item'] || slots['append-item'] || slots['no-data']);
       const isDirty = model.value.length > 0;
       const textFieldProps = VTextField.filterProps(props);
-      return __mf_32(VTextField, __mf_38({
+      return __mf_33(VTextField, __mf_39({
         "ref": vTextFieldRef
       }, textFieldProps, {
         "modelValue": search.value,
@@ -12379,7 +12380,7 @@ const VAutocomplete = genericComponent()({
         "onKeydown": onKeydown
       }), {
         ...slots,
-        default: () => __mf_32(__mf_23, null, [__mf_32(VMenu, __mf_38({
+        default: () => __mf_33(__mf_23, null, [__mf_33(VMenu, __mf_39({
           "ref": vMenuRef,
           "modelValue": menu.value,
           "onUpdate:modelValue": $event => menu.value = $event,
@@ -12394,7 +12395,7 @@ const VAutocomplete = genericComponent()({
           "onAfterEnter": onAfterEnter,
           "onAfterLeave": onAfterLeave
         }, props.menuProps), {
-          default: () => [hasList && __mf_32(VList, __mf_38({
+          default: () => [hasList && __mf_33(VList, __mf_39({
             "ref": listRef,
             "selected": selectedValues.value,
             "selectStrategy": props.multiple ? 'independent' : 'single-independent',
@@ -12406,9 +12407,9 @@ const VAutocomplete = genericComponent()({
             "aria-live": "polite",
             "color": props.itemColor ?? props.color
           }, listEvents, props.listProps), {
-            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_32(VListItem, {
+            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_33(VListItem, {
               "title": t(props.noDataText)
-            }, null)), __mf_32(VVirtualScroll, {
+            }, null)), __mf_33(VVirtualScroll, {
               "ref": vVirtualScrollRef,
               "renderless": true,
               "items": displayItems.value
@@ -12419,7 +12420,7 @@ const VAutocomplete = genericComponent()({
                   index,
                   itemRef
                 } = _ref4;
-                const itemProps = __mf_38(item.props, {
+                const itemProps = __mf_39(item.props, {
                   ref: itemRef,
                   key: index,
                   active: highlightFirst.value && index === 0 ? true : undefined,
@@ -12429,21 +12430,21 @@ const VAutocomplete = genericComponent()({
                   item,
                   index,
                   props: itemProps
-                }) ?? __mf_32(VListItem, __mf_38(itemProps, {
+                }) ?? __mf_33(VListItem, __mf_39(itemProps, {
                   "role": "option"
                 }), {
                   prepend: _ref5 => {
                     let {
                       isSelected
                     } = _ref5;
-                    return __mf_32(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_32(VCheckboxBtn, {
+                    return __mf_33(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_33(VCheckboxBtn, {
                       "key": item.value,
                       "modelValue": isSelected,
                       "ripple": false,
                       "tabindex": "-1"
-                    }, null) : undefined, item.props.prependAvatar && __mf_32(VAvatar, {
+                    }, null) : undefined, item.props.prependAvatar && __mf_33(VAvatar, {
                       "image": item.props.prependAvatar
-                    }, null), item.props.prependIcon && __mf_32(VIcon, {
+                    }, null), item.props.prependIcon && __mf_33(VIcon, {
                       "icon": item.props.prependIcon
                     }, null)]);
                   },
@@ -12485,17 +12486,17 @@ const VAutocomplete = genericComponent()({
             index
           })) : undefined;
           if (hasSlot && !slotContent) return undefined;
-          return __mf_32("div", {
+          return __mf_33("div", {
             "key": item.value,
             "class": ['v-autocomplete__selection', index === selectionIndex.value && ['v-autocomplete__selection--selected', textColorClasses.value]],
             "style": index === selectionIndex.value ? textColorStyles.value : {}
-          }, [hasChips.value ? !slots.chip ? __mf_32(VChip, __mf_38({
+          }, [hasChips.value ? !slots.chip ? __mf_33(VChip, __mf_39({
             "key": "chip",
             "closable": props.closableChips,
             "size": "small",
             "text": item.title,
             "disabled": item.props.disabled
-          }, slotProps), null) : __mf_32(VDefaultsProvider, {
+          }, slotProps), null) : __mf_33(VDefaultsProvider, {
             "key": "chip-defaults",
             "defaults": {
               VChip: {
@@ -12506,17 +12507,17 @@ const VAutocomplete = genericComponent()({
             }
           }, {
             default: () => [slotContent]
-          }) : slotContent ?? __mf_32("span", {
+          }) : slotContent ?? __mf_33("span", {
             "class": "v-autocomplete__selection-text"
-          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_32("span", {
+          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_33("span", {
             "class": "v-autocomplete__selection-comma"
-          }, [__mf_31(",")])])]);
+          }, [__mf_32(",")])])]);
         })]),
         'append-inner': function () {
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          return __mf_32(__mf_23, null, [slots['append-inner']?.(...args), props.menuIcon ? __mf_32(VIcon, {
+          return __mf_33(__mf_23, null, [slots['append-inner']?.(...args), props.menuIcon ? __mf_33(VIcon, {
             "class": "v-autocomplete__menu-icon",
             "icon": props.menuIcon,
             "onMousedown": onMousedownMenuIcon,
@@ -12602,7 +12603,7 @@ const VBadge = genericComponent()({
       const value = Number(props.content);
       const content = !props.max || isNaN(value) ? props.content : value <= +props.max ? value : `${props.max}+`;
       const [badgeAttrs, attrs] = pickWithRest(ctx.attrs, ['aria-atomic', 'aria-label', 'aria-live', 'role', 'title']);
-      return __mf_32(props.tag, __mf_38({
+      return __mf_33(props.tag, __mf_39({
         "class": ['v-badge', {
           'v-badge--bordered': props.bordered,
           'v-badge--dot': props.dot,
@@ -12612,19 +12613,19 @@ const VBadge = genericComponent()({
       }, attrs, {
         "style": props.style
       }), {
-        default: () => [__mf_32("div", {
+        default: () => [__mf_33("div", {
           "class": "v-badge__wrapper"
-        }, [ctx.slots.default?.(), __mf_32(MaybeTransition, {
+        }, [ctx.slots.default?.(), __mf_33(MaybeTransition, {
           "transition": props.transition
         }, {
-          default: () => [__mf_58(__mf_32("span", __mf_38({
+          default: () => [__mf_59(__mf_33("span", __mf_39({
             "class": ['v-badge__badge', themeClasses.value, backgroundColorClasses.value, roundedClasses.value, textColorClasses.value],
             "style": [backgroundColorStyles.value, textColorStyles.value, props.inline ? {} : locationStyles.value],
             "aria-atomic": "true",
             "aria-label": t(props.label, value),
             "aria-live": "polite",
             "role": "status"
-          }, badgeAttrs), [props.dot ? undefined : ctx.slots.badge ? ctx.slots.badge?.() : props.icon ? __mf_32(VIcon, {
+          }, badgeAttrs), [props.dot ? undefined : ctx.slots.badge ? ctx.slots.badge?.() : props.icon ? __mf_33(VIcon, {
             "icon": props.icon
           }, null) : content]), [[__mf_5, props.modelValue]])]
         })])]
@@ -12654,7 +12655,7 @@ const VBannerActions = genericComponent()({
         variant: 'text'
       }
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-banner-actions', props.class],
       "style": props.style
     }, [slots.default?.()]));
@@ -12739,7 +12740,7 @@ const VBanner = genericComponent()({
       const hasText = !!(props.text || slots.text);
       const hasPrependMedia = !!(props.avatar || props.icon);
       const hasPrepend = !!(hasPrependMedia || slots.prepend);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-banner', {
           'v-banner--stacked': props.stacked || mobile.value,
           'v-banner--sticky': props.sticky,
@@ -12748,16 +12749,16 @@ const VBanner = genericComponent()({
         "style": [backgroundColorStyles.value, dimensionStyles.value, locationStyles.value, props.style],
         "role": "banner"
       }, {
-        default: () => [hasPrepend && __mf_32("div", {
+        default: () => [hasPrepend && __mf_33("div", {
           "key": "prepend",
           "class": "v-banner__prepend"
-        }, [!slots.prepend ? __mf_32(VAvatar, {
+        }, [!slots.prepend ? __mf_33(VAvatar, {
           "key": "prepend-avatar",
           "color": color.value,
           "density": density.value,
           "icon": props.icon,
           "image": props.avatar
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !hasPrependMedia,
           "defaults": {
@@ -12768,13 +12769,13 @@ const VBanner = genericComponent()({
               image: props.avatar
             }
           }
-        }, slots.prepend)]), __mf_32("div", {
+        }, slots.prepend)]), __mf_33("div", {
           "class": "v-banner__content"
-        }, [hasText && __mf_32(VBannerText, {
+        }, [hasText && __mf_33(VBannerText, {
           "key": "text"
         }, {
           default: () => [slots.text?.() ?? props.text]
-        }), slots.default?.()]), slots.actions && __mf_32(VBannerActions, {
+        }), slots.default?.()]), slots.actions && __mf_33(VBannerActions, {
           "key": "actions"
         }, slots.actions)]
       });
@@ -12874,7 +12875,7 @@ const VBottomNavigation = genericComponent()({
       scoped: true
     });
     useRender(() => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-bottom-navigation', {
           'v-bottom-navigation--active': isActive.value,
           'v-bottom-navigation--grow': props.grow,
@@ -12884,7 +12885,7 @@ const VBottomNavigation = genericComponent()({
           height: convertToUnit(height.value)
         }, ssrBootStyles.value, props.style]
       }, {
-        default: () => [slots.default && __mf_32("div", {
+        default: () => [slots.default && __mf_33("div", {
           "class": "v-bottom-navigation__content"
         }, [slots.default()])]
       });
@@ -12949,7 +12950,7 @@ const VDialog = genericComponent()({
       }
     }
     if (IN_BROWSER) {
-      __mf_55(() => isActive.value && props.retainFocus, val => {
+      __mf_56(() => isActive.value && props.retainFocus, val => {
         val ? document.addEventListener('focusin', onFocusin) : document.removeEventListener('focusin', onFocusin);
       }, {
         immediate: true
@@ -12966,9 +12967,9 @@ const VDialog = genericComponent()({
     function onAfterLeave() {
       emit('afterLeave');
     }
-    __mf_55(isActive, async val => {
+    __mf_56(isActive, async val => {
       if (!val) {
-        await __mf_39();
+        await __mf_40();
         overlay.value.activatorEl?.focus({
           preventScroll: true
         });
@@ -12976,13 +12977,13 @@ const VDialog = genericComponent()({
     });
     useRender(() => {
       const overlayProps = VOverlay.filterProps(props);
-      const activatorProps = __mf_38({
+      const activatorProps = __mf_39({
         'aria-haspopup': 'dialog'
       }, props.activatorProps);
-      const contentProps = __mf_38({
+      const contentProps = __mf_39({
         tabindex: -1
       }, props.contentProps);
-      return __mf_32(VOverlay, __mf_38({
+      return __mf_33(VOverlay, __mf_39({
         "ref": overlay,
         "class": ['v-dialog', {
           'v-dialog--fullscreen': props.fullscreen,
@@ -13004,7 +13005,7 @@ const VDialog = genericComponent()({
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          return __mf_32(VDefaultsProvider, {
+          return __mf_33(VDefaultsProvider, {
             "root": "VDialog"
           }, {
             default: () => [slots.default?.(...args)]
@@ -13035,7 +13036,7 @@ const VBottomSheet = genericComponent()({
     const isActive = useProxiedModel(props, 'modelValue');
     useRender(() => {
       const dialogProps = VDialog.filterProps(props);
-      return __mf_32(VDialog, __mf_38(dialogProps, {
+      return __mf_33(VDialog, __mf_39(dialogProps, {
         "contentClass": ['v-bottom-sheet__content', props.contentClass],
         "modelValue": isActive.value,
         "onUpdate:modelValue": $event => isActive.value = $event,
@@ -13060,7 +13061,7 @@ const VBreadcrumbsDivider = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32("li", {
+    useRender(() => __mf_33("li", {
       "class": ['v-breadcrumbs-divider', props.class],
       "style": props.style
     }, [slots?.default?.() ?? props.divider]));
@@ -13097,7 +13098,7 @@ const VBreadcrumbsItem = genericComponent()({
       textColorStyles
     } = useTextColor(color);
     useRender(() => {
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-breadcrumbs-item', {
           'v-breadcrumbs-item--active': isActive.value,
           'v-breadcrumbs-item--disabled': props.disabled,
@@ -13106,7 +13107,7 @@ const VBreadcrumbsItem = genericComponent()({
         "style": [textColorStyles.value, props.style],
         "aria-current": isActive.value ? 'page' : undefined
       }, {
-        default: () => [!link.isLink.value ? slots.default?.() ?? props.title : __mf_32("a", __mf_38({
+        default: () => [!link.isLink.value ? slots.default?.() ?? props.title : __mf_33("a", __mf_39({
           "class": "v-breadcrumbs-item--link",
           "onClick": link.navigate
         }, link.linkProps), [slots.default?.() ?? props.title])]
@@ -13179,18 +13180,18 @@ const VBreadcrumbs = genericComponent()({
     }));
     useRender(() => {
       const hasPrepend = !!(slots.prepend || props.icon);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-breadcrumbs', backgroundColorClasses.value, densityClasses.value, roundedClasses.value, props.class],
         "style": [backgroundColorStyles.value, props.style]
       }, {
-        default: () => [hasPrepend && __mf_32("li", {
+        default: () => [hasPrepend && __mf_33("li", {
           "key": "prepend",
           "class": "v-breadcrumbs__prepend"
-        }, [!slots.prepend ? __mf_32(VIcon, {
+        }, [!slots.prepend ? __mf_33(VIcon, {
           "key": "prepend-icon",
           "start": true,
           "icon": props.icon
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "prepend-defaults",
           "disabled": !props.icon,
           "defaults": {
@@ -13204,10 +13205,10 @@ const VBreadcrumbs = genericComponent()({
             item,
             raw
           } = _ref2;
-          return __mf_32(__mf_23, null, [slots.item?.({
+          return __mf_33(__mf_23, null, [slots.item?.({
             item,
             index
-          }) ?? __mf_32(VBreadcrumbsItem, __mf_38({
+          }) ?? __mf_33(VBreadcrumbsItem, __mf_39({
             "key": index,
             "disabled": index >= array.length - 1
           }, typeof item === 'string' ? {
@@ -13217,7 +13218,7 @@ const VBreadcrumbs = genericComponent()({
               item,
               index
             }) : undefined
-          }), index < array.length - 1 && __mf_32(VBreadcrumbsDivider, null, {
+          }), index < array.length - 1 && __mf_33(VBreadcrumbsDivider, null, {
             default: slots.divider ? () => slots.divider?.({
               item: raw,
               index
@@ -13243,7 +13244,7 @@ const VCardActions = genericComponent()({
         variant: 'text'
       }
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-card-actions', props.class],
       "style": props.style
     }, [slots.default?.()]));
@@ -13263,7 +13264,7 @@ const VCardSubtitle = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-card-subtitle', props.class],
       "style": [{
         '--v-card-subtitle-opacity': props.opacity
@@ -13300,21 +13301,21 @@ const VCardItem = genericComponent()({
       const hasAppend = !!(hasAppendMedia || slots.append);
       const hasTitle = !!(props.title != null || slots.title);
       const hasSubtitle = !!(props.subtitle != null || slots.subtitle);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-card-item', props.class],
         "style": props.style
-      }, [hasPrepend && __mf_32("div", {
+      }, [hasPrepend && __mf_33("div", {
         "key": "prepend",
         "class": "v-card-item__prepend"
-      }, [!slots.prepend ? __mf_32(__mf_23, null, [props.prependAvatar && __mf_32(VAvatar, {
+      }, [!slots.prepend ? __mf_33(__mf_23, null, [props.prependAvatar && __mf_33(VAvatar, {
         "key": "prepend-avatar",
         "density": props.density,
         "image": props.prependAvatar
-      }, null), props.prependIcon && __mf_32(VIcon, {
+      }, null), props.prependIcon && __mf_33(VIcon, {
         "key": "prepend-icon",
         "density": props.density,
         "icon": props.prependIcon
-      }, null)]) : __mf_32(VDefaultsProvider, {
+      }, null)]) : __mf_33(VDefaultsProvider, {
         "key": "prepend-defaults",
         "disabled": !hasPrependMedia,
         "defaults": {
@@ -13327,28 +13328,28 @@ const VCardItem = genericComponent()({
             icon: props.prependIcon
           }
         }
-      }, slots.prepend)]), __mf_32("div", {
+      }, slots.prepend)]), __mf_33("div", {
         "class": "v-card-item__content"
-      }, [hasTitle && __mf_32(VCardTitle, {
+      }, [hasTitle && __mf_33(VCardTitle, {
         "key": "title"
       }, {
         default: () => [slots.title?.() ?? props.title]
-      }), hasSubtitle && __mf_32(VCardSubtitle, {
+      }), hasSubtitle && __mf_33(VCardSubtitle, {
         "key": "subtitle"
       }, {
         default: () => [slots.subtitle?.() ?? props.subtitle]
-      }), slots.default?.()]), hasAppend && __mf_32("div", {
+      }), slots.default?.()]), hasAppend && __mf_33("div", {
         "key": "append",
         "class": "v-card-item__append"
-      }, [!slots.append ? __mf_32(__mf_23, null, [props.appendIcon && __mf_32(VIcon, {
+      }, [!slots.append ? __mf_33(__mf_23, null, [props.appendIcon && __mf_33(VIcon, {
         "key": "append-icon",
         "density": props.density,
         "icon": props.appendIcon
-      }, null), props.appendAvatar && __mf_32(VAvatar, {
+      }, null), props.appendAvatar && __mf_33(VAvatar, {
         "key": "append-avatar",
         "density": props.density,
         "image": props.appendAvatar
-      }, null)]) : __mf_32(VDefaultsProvider, {
+      }, null)]) : __mf_33(VDefaultsProvider, {
         "key": "append-defaults",
         "disabled": !hasAppendMedia,
         "defaults": {
@@ -13379,7 +13380,7 @@ const VCardText = genericComponent()({
     let {
       slots
     } = _ref;
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-card-text', props.class],
       "style": [{
         '--v-card-text-opacity': props.opacity
@@ -13481,7 +13482,7 @@ const VCard = genericComponent()({
       const hasImage = !!(slots.image || props.image);
       const hasCardItem = hasHeader || hasPrepend || hasAppend;
       const hasText = !!(slots.text || props.text != null);
-      return __mf_58(__mf_32(Tag, __mf_38({
+      return __mf_59(__mf_33(Tag, __mf_39({
         "class": ['v-card', {
           'v-card--disabled': props.disabled,
           'v-card--flat': props.flat,
@@ -13492,14 +13493,14 @@ const VCard = genericComponent()({
         "onClick": isClickable.value && link.navigate,
         "tabindex": props.disabled ? -1 : undefined
       }, link.linkProps), {
-        default: () => [hasImage && __mf_32("div", {
+        default: () => [hasImage && __mf_33("div", {
           "key": "image",
           "class": "v-card__image"
-        }, [!slots.image ? __mf_32(VImg, {
+        }, [!slots.image ? __mf_33(VImg, {
           "key": "image-img",
           "cover": true,
           "src": props.image
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "image-defaults",
           "disabled": !props.image,
           "defaults": {
@@ -13508,13 +13509,13 @@ const VCard = genericComponent()({
               src: props.image
             }
           }
-        }, slots.image)]), __mf_32(LoaderSlot, {
+        }, slots.image)]), __mf_33(LoaderSlot, {
           "name": "v-card",
           "active": !!props.loading,
           "color": typeof props.loading === 'boolean' ? undefined : props.loading
         }, {
           default: slots.loader
-        }), hasCardItem && __mf_32(VCardItem, {
+        }), hasCardItem && __mf_33(VCardItem, {
           "key": "item",
           "prependAvatar": props.prependAvatar,
           "prependIcon": props.prependIcon,
@@ -13528,14 +13529,14 @@ const VCard = genericComponent()({
           title: slots.title,
           subtitle: slots.subtitle,
           append: slots.append
-        }), hasText && __mf_32(VCardText, {
+        }), hasText && __mf_33(VCardText, {
           "key": "text"
         }, {
           default: () => [slots.text?.() ?? props.text]
-        }), slots.default?.(), slots.actions && __mf_32(VCardActions, null, {
+        }), slots.default?.(), slots.actions && __mf_33(VCardActions, null, {
           default: slots.actions
         }), genOverlays(isClickable.value, 'v-card')]
-      }), [[__mf_52("ripple"), isClickable.value && props.ripple]]);
+      }), [[__mf_53("ripple"), isClickable.value && props.ripple]]);
     });
     return {};
   }
@@ -13723,7 +13724,7 @@ const VWindow = genericComponent()({
     const activeIndex = __mf_27(() => {
       return group.items.value.findIndex(item => group.selected.value.includes(item.id));
     });
-    __mf_55(activeIndex, (newVal, oldVal) => {
+    __mf_56(activeIndex, (newVal, oldVal) => {
       const itemsLength = group.items.value.length;
       const lastIndex = itemsLength - 1;
       if (itemsLength <= 2) {
@@ -13736,7 +13737,7 @@ const VWindow = genericComponent()({
         isReversed.value = newVal < oldVal;
       }
     });
-    __mf_49(VWindowSymbol, {
+    __mf_50(VWindowSymbol, {
       transition,
       isReversed,
       transitionCount,
@@ -13761,7 +13762,7 @@ const VWindow = genericComponent()({
       };
       arrows.push(canMoveBack.value ? slots.prev ? slots.prev({
         props: prevProps
-      }) : __mf_32(VBtn, prevProps, null) : __mf_32("div", null, null));
+      }) : __mf_33(VBtn, prevProps, null) : __mf_33("div", null, null));
       const nextProps = {
         icon: isRtl.value ? props.prevIcon : props.nextIcon,
         class: `v-window__${isRtlReverse.value ? 'left' : 'right'}`,
@@ -13770,7 +13771,7 @@ const VWindow = genericComponent()({
       };
       arrows.push(canMoveForward.value ? slots.next ? slots.next({
         props: nextProps
-      }) : __mf_32(VBtn, nextProps, null) : __mf_32("div", null, null));
+      }) : __mf_33(VBtn, nextProps, null) : __mf_33("div", null, null));
       return arrows;
     });
     const touchOptions = __mf_27(() => {
@@ -13794,26 +13795,26 @@ const VWindow = genericComponent()({
         ...(props.touch === true ? {} : props.touch)
       };
     });
-    useRender(() => __mf_58(__mf_32(props.tag, {
+    useRender(() => __mf_59(__mf_33(props.tag, {
       "ref": rootRef,
       "class": ['v-window', {
         'v-window--show-arrows-on-hover': props.showArrows === 'hover'
       }, themeClasses.value, props.class],
       "style": props.style
     }, {
-      default: () => [__mf_32("div", {
+      default: () => [__mf_33("div", {
         "class": "v-window__container",
         "style": {
           height: transitionHeight.value
         }
       }, [slots.default?.({
         group
-      }), props.showArrows !== false && __mf_32("div", {
+      }), props.showArrows !== false && __mf_33("div", {
         "class": "v-window__controls"
       }, [arrows.value])]), slots.additional?.({
         group
       })]
-    }), [[__mf_52("touch"), touchOptions.value]]));
+    }), [[__mf_53("touch"), touchOptions.value]]));
     return {
       group
     };
@@ -13862,12 +13863,12 @@ const VCarousel = genericComponent()({
     } = useLocale();
     const windowRef = __mf_13();
     let slideTimeout = -1;
-    __mf_55(model, restartTimeout);
-    __mf_55(() => props.interval, restartTimeout);
-    __mf_55(() => props.cycle, val => {
+    __mf_56(model, restartTimeout);
+    __mf_56(() => props.interval, restartTimeout);
+    __mf_56(() => props.cycle, val => {
       if (val) restartTimeout();else window.clearTimeout(slideTimeout);
     });
-    __mf_45(startTimeout);
+    __mf_46(startTimeout);
     function startTimeout() {
       if (!props.cycle || !windowRef.value) return;
       slideTimeout = window.setTimeout(windowRef.value.group.next, +props.interval > 0 ? +props.interval : 6000);
@@ -13878,7 +13879,7 @@ const VCarousel = genericComponent()({
     }
     useRender(() => {
       const windowProps = VWindow.filterProps(props);
-      return __mf_32(VWindow, __mf_38({
+      return __mf_33(VWindow, __mf_39({
         "ref": windowRef
       }, windowProps, {
         "modelValue": model.value,
@@ -13896,13 +13897,13 @@ const VCarousel = genericComponent()({
           let {
             group
           } = _ref2;
-          return __mf_32(__mf_23, null, [!props.hideDelimiters && __mf_32("div", {
+          return __mf_33(__mf_23, null, [!props.hideDelimiters && __mf_33("div", {
             "class": "v-carousel__controls",
             "style": {
               left: props.verticalDelimiters === 'left' && props.verticalDelimiters ? 0 : 'auto',
               right: props.verticalDelimiters === 'right' ? 0 : 'auto'
             }
-          }, [group.items.value.length > 0 && __mf_32(VDefaultsProvider, {
+          }, [group.items.value.length > 0 && __mf_33(VDefaultsProvider, {
             "defaults": {
               VBtn: {
                 color: props.color,
@@ -13923,9 +13924,9 @@ const VCarousel = genericComponent()({
               return slots.item ? slots.item({
                 props,
                 item
-              }) : __mf_32(VBtn, __mf_38(item, props), null);
+              }) : __mf_33(VBtn, __mf_39(item, props), null);
             })]
-          })]), props.progress && __mf_32(VProgressLinear, {
+          })]), props.progress && __mf_33(VProgressLinear, {
             "class": "v-carousel__progress",
             "color": typeof props.progress === 'string' ? props.progress : undefined,
             "modelValue": (group.getItemIndex(model.value) + 1) / group.items.value.length * 100
@@ -13965,7 +13966,7 @@ const VWindowItem = genericComponent()({
     let {
       slots
     } = _ref;
-    const window = __mf_36(VWindowSymbol);
+    const window = __mf_37(VWindowSymbol);
     const groupItem = useGroupItem(props, VWindowGroupSymbol);
     const {
       isBooted
@@ -14009,7 +14010,7 @@ const VWindowItem = genericComponent()({
       if (!isTransitioning.value) {
         return;
       }
-      __mf_39(() => {
+      __mf_40(() => {
         // Do not set height if no transition or cancelled.
         if (!hasTransition.value || !isTransitioning.value || !window) {
           return;
@@ -14035,11 +14036,11 @@ const VWindowItem = genericComponent()({
     const {
       hasContent
     } = useLazy(props, groupItem.isSelected);
-    useRender(() => __mf_32(MaybeTransition, {
+    useRender(() => __mf_33(MaybeTransition, {
       "transition": transition.value,
       "disabled": !isBooted.value
     }, {
-      default: () => [__mf_58(__mf_32("div", {
+      default: () => [__mf_59(__mf_33("div", {
         "class": ['v-window-item', groupItem.selectedClass.value, props.class],
         "style": props.style
       }, [hasContent.value && slots.default?.()]), [[__mf_5, groupItem.isSelected.value]])]
@@ -14066,10 +14067,10 @@ const VCarouselItem = genericComponent()({
     useRender(() => {
       const imgProps = VImg.filterProps(props);
       const windowItemProps = VWindowItem.filterProps(props);
-      return __mf_32(VWindowItem, __mf_38({
+      return __mf_33(VWindowItem, __mf_39({
         "class": ['v-carousel-item', props.class]
       }, windowItemProps), {
-        default: () => [__mf_32(VImg, __mf_38(attrs, imgProps), slots)]
+        default: () => [__mf_33(VImg, __mf_39(attrs, imgProps), slots)]
       });
     });
   }
@@ -14208,10 +14209,10 @@ const VColorPickerCanvas = defineComponent({
       ctx.fillStyle = valueGradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-    __mf_55(() => props.color?.h, updateCanvas, {
+    __mf_56(() => props.color?.h, updateCanvas, {
       immediate: true
     });
-    __mf_55(() => [canvasWidth.value, canvasHeight.value], (newVal, oldVal) => {
+    __mf_56(() => [canvasWidth.value, canvasHeight.value], (newVal, oldVal) => {
       updateCanvas();
       _dotPosition.value = {
         x: dotPosition.value.x * newVal[0] / oldVal[0],
@@ -14220,7 +14221,7 @@ const VColorPickerCanvas = defineComponent({
     }, {
       flush: 'post'
     });
-    __mf_55(() => props.color, () => {
+    __mf_56(() => props.color, () => {
       if (isInteracting.value) {
         isInteracting.value = false;
         return;
@@ -14236,18 +14237,18 @@ const VColorPickerCanvas = defineComponent({
       deep: true,
       immediate: true
     });
-    __mf_45(() => updateCanvas());
-    useRender(() => __mf_32("div", {
+    __mf_46(() => updateCanvas());
+    useRender(() => __mf_33("div", {
       "ref": resizeRef,
       "class": ['v-color-picker-canvas', props.class],
       "style": props.style,
       "onMousedown": handleMouseDown,
       "onTouchstartPassive": handleMouseDown
-    }, [__mf_32("canvas", {
+    }, [__mf_33("canvas", {
       "ref": canvasRef,
       "width": canvasWidth.value,
       "height": canvasHeight.value
-    }, null), props.color && __mf_32("div", {
+    }, null), props.color && __mf_33("div", {
       "class": ['v-color-picker-canvas__dot', {
         'v-color-picker-canvas__dot--disabled': props.disabled
       }],
@@ -14428,9 +14429,9 @@ const VColorPickerInput = _ref => {
     label,
     ...rest
   } = _ref;
-  return __mf_32("div", {
+  return __mf_33("div", {
     "class": "v-color-picker-edit__input"
-  }, [__mf_32("input", rest, null), __mf_32("span", null, [label])]);
+  }, [__mf_33("input", rest, null), __mf_33("span", null, [label])]);
 };
 const makeVColorPickerEditProps = propsFactory({
   color: Object,
@@ -14487,10 +14488,10 @@ const VColorPickerEdit = defineComponent({
         };
       });
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-color-picker-edit', props.class],
       "style": props.style
-    }, [inputs.value?.map(props => __mf_32(VColorPickerInput, props, null)), enabledModes.value.length > 1 && __mf_32(VBtn, {
+    }, [inputs.value?.map(props => __mf_33(VColorPickerInput, props, null)), enabledModes.value.length > 1 && __mf_33(VBtn, {
       "icon": "$unfold",
       "size": "x-small",
       "variant": "plain",
@@ -14781,7 +14782,7 @@ const useSlider = _ref => {
     trackSize,
     vertical
   };
-  __mf_49(VSliderSymbol, data);
+  __mf_50(VSliderSymbol, data);
   return data;
 };
 
@@ -14824,7 +14825,7 @@ const VSliderThumb = genericComponent()({
       slots,
       emit
     } = _ref;
-    const slider = __mf_36(VSliderSymbol);
+    const slider = __mf_37(VSliderSymbol);
     const {
       isRtl,
       rtlClasses
@@ -14893,7 +14894,7 @@ const VSliderThumb = genericComponent()({
     }
     useRender(() => {
       const positionPercentage = convertToUnit(indexFromEnd.value ? 100 - props.position : props.position, '%');
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-slider-thumb', {
           'v-slider-thumb--focused': props.focused,
           'v-slider-thumb--pressed': props.focused && mousePressed.value
@@ -14911,25 +14912,25 @@ const VSliderThumb = genericComponent()({
         "aria-readonly": !!readonly.value,
         "aria-orientation": direction.value,
         "onKeydown": !readonly.value ? onKeydown : undefined
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "class": ['v-slider-thumb__surface', textColorClasses.value, elevationClasses.value],
         "style": {
           ...textColorStyles.value
         }
-      }, null), __mf_58(__mf_32("div", {
+      }, null), __mf_59(__mf_33("div", {
         "class": ['v-slider-thumb__ripple', textColorClasses.value],
         "style": textColorStyles.value
-      }, null), [[__mf_52("ripple"), props.ripple, null, {
+      }, null), [[__mf_53("ripple"), props.ripple, null, {
         circle: true,
         center: true
-      }]]), __mf_32(VScaleTransition, {
+      }]]), __mf_33(VScaleTransition, {
         "origin": "bottom center"
       }, {
-        default: () => [__mf_58(__mf_32("div", {
+        default: () => [__mf_59(__mf_33("div", {
           "class": "v-slider-thumb__label-container"
-        }, [__mf_32("div", {
+        }, [__mf_33("div", {
           "class": ['v-slider-thumb__label']
-        }, [__mf_32("div", null, [slots['thumb-label']?.({
+        }, [__mf_33("div", null, [slots['thumb-label']?.({
           modelValue: props.modelValue
         }) ?? props.modelValue.toFixed(step.value ? decimals.value : 1)])])]), [[__mf_5, thumbLabel.value && props.focused || thumbLabel.value === 'always']])]
       })]);
@@ -14957,7 +14958,7 @@ const VSliderTrack = genericComponent()({
     let {
       slots
     } = _ref;
-    const slider = __mf_36(VSliderSymbol);
+    const slider = __mf_37(VSliderSymbol);
     if (!slider) throw new Error('[Vuetify] v-slider-track must be inside v-slider or v-range-slider');
     const {
       color,
@@ -15004,7 +15005,7 @@ const VSliderTrack = genericComponent()({
       const ticks = vertical.value ? parsedTicks.value.slice().reverse() : parsedTicks.value;
       return ticks.map((tick, index) => {
         const directionValue = tick.value !== min.value && tick.value !== max.value ? convertToUnit(tick.position, '%') : undefined;
-        return __mf_32("div", {
+        return __mf_33("div", {
           "key": tick.value,
           "class": ['v-slider-track__tick', {
             'v-slider-track__tick--filled': tick.position >= props.start && tick.position <= props.stop,
@@ -15014,7 +15015,7 @@ const VSliderTrack = genericComponent()({
           "style": {
             [startDir.value]: directionValue
           }
-        }, [(tick.label || slots['tick-label']) && __mf_32("div", {
+        }, [(tick.label || slots['tick-label']) && __mf_33("div", {
           "class": "v-slider-track__tick-label"
         }, [slots['tick-label']?.({
           tick,
@@ -15023,13 +15024,13 @@ const VSliderTrack = genericComponent()({
       });
     });
     useRender(() => {
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-slider-track', roundedClasses.value, props.class],
         "style": [{
           '--v-slider-track-size': convertToUnit(trackSize.value),
           '--v-slider-tick-size': convertToUnit(tickSize.value)
         }, props.style]
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "class": ['v-slider-track__background', trackColorClasses.value, {
           'v-slider-track__background--opacity': !!color.value || !trackFillColor.value
         }],
@@ -15037,13 +15038,13 @@ const VSliderTrack = genericComponent()({
           ...backgroundStyles.value,
           ...trackColorStyles.value
         }
-      }, null), __mf_32("div", {
+      }, null), __mf_33("div", {
         "class": ['v-slider-track__fill', trackFillColorClasses.value],
         "style": {
           ...trackFillStyles.value,
           ...trackFillColorStyles.value
         }
-      }, null), showTicks.value && __mf_32("div", {
+      }, null), showTicks.value && __mf_33("div", {
         "class": ['v-slider-track__ticks', {
           'v-slider-track__ticks--always-show': showTicks.value === 'always'
         }]
@@ -15126,7 +15127,7 @@ const VSlider = genericComponent()({
     useRender(() => {
       const inputProps = VInput.filterProps(props);
       const hasPrepend = !!(props.label || slots.label || slots.prepend);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "class": ['v-slider', {
           'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
           'v-slider--focused': isFocused.value,
@@ -15138,7 +15139,7 @@ const VSlider = genericComponent()({
         "focused": isFocused.value
       }), {
         ...slots,
-        prepend: hasPrepend ? slotProps => __mf_32(__mf_23, null, [slots.label?.(slotProps) ?? (props.label ? __mf_32(VLabel, {
+        prepend: hasPrepend ? slotProps => __mf_33(__mf_23, null, [slots.label?.(slotProps) ?? (props.label ? __mf_33(VLabel, {
           "id": slotProps.id.value,
           "class": "v-slider__label",
           "text": props.label
@@ -15148,24 +15149,24 @@ const VSlider = genericComponent()({
             id,
             messagesId
           } = _ref4;
-          return __mf_32("div", {
+          return __mf_33("div", {
             "class": "v-slider__container",
             "onMousedown": !readonly.value ? onSliderMousedown : undefined,
             "onTouchstartPassive": !readonly.value ? onSliderTouchstart : undefined
-          }, [__mf_32("input", {
+          }, [__mf_33("input", {
             "id": id.value,
             "name": props.name || id.value,
             "disabled": !!props.disabled,
             "readonly": !!props.readonly,
             "tabindex": "-1",
             "value": model.value
-          }, null), __mf_32(VSliderTrack, {
+          }, null), __mf_33(VSliderTrack, {
             "ref": trackContainerRef,
             "start": 0,
             "stop": trackStop.value
           }, {
             'tick-label': slots['tick-label']
-          }), __mf_32(VSliderThumb, {
+          }), __mf_33(VSliderThumb, {
             "ref": thumbContainerRef,
             "aria-describedby": messagesId.value,
             "focused": isFocused.value,
@@ -15208,7 +15209,7 @@ const VColorPickerPreview = defineComponent({
       emit
     } = _ref;
     const abortController = new AbortController();
-    __mf_46(() => abortController.abort());
+    __mf_47(() => abortController.abort());
     async function openEyeDropper() {
       if (!SUPPORTS_EYE_DROPPER) return;
       const eyeDropper = new window.EyeDropper();
@@ -15223,28 +15224,28 @@ const VColorPickerPreview = defineComponent({
         });
       } catch (e) {}
     }
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-color-picker-preview', {
         'v-color-picker-preview--hide-alpha': props.hideAlpha
       }, props.class],
       "style": props.style
-    }, [SUPPORTS_EYE_DROPPER && __mf_32("div", {
+    }, [SUPPORTS_EYE_DROPPER && __mf_33("div", {
       "class": "v-color-picker-preview__eye-dropper",
       "key": "eyeDropper"
-    }, [__mf_32(VBtn, {
+    }, [__mf_33(VBtn, {
       "onClick": openEyeDropper,
       "icon": "$eyeDropper",
       "variant": "plain",
       "density": "comfortable"
-    }, null)]), __mf_32("div", {
+    }, null)]), __mf_33("div", {
       "class": "v-color-picker-preview__dot"
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "style": {
         background: HSVtoCSS(props.color ?? nullColor)
       }
-    }, null)]), __mf_32("div", {
+    }, null)]), __mf_33("div", {
       "class": "v-color-picker-preview__sliders"
-    }, [__mf_32(VSlider, {
+    }, [__mf_33(VSlider, {
       "class": "v-color-picker-preview__track v-color-picker-preview__hue",
       "modelValue": props.color?.h,
       "onUpdate:modelValue": h => emit('update:color', {
@@ -15259,7 +15260,7 @@ const VColorPickerPreview = defineComponent({
       "trackSize": 8,
       "trackFillColor": "white",
       "hideDetails": true
-    }, null), !props.hideAlpha && __mf_32(VSlider, {
+    }, null), !props.hideAlpha && __mf_33(VSlider, {
       "class": "v-color-picker-preview__track v-color-picker-preview__alpha",
       "modelValue": props.color?.a ?? 1,
       "onUpdate:modelValue": a => emit('update:color', {
@@ -15625,25 +15626,25 @@ const VColorPickerSwatches = defineComponent({
     let {
       emit
     } = _ref;
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-color-picker-swatches', props.class],
       "style": [{
         maxHeight: convertToUnit(props.maxHeight)
       }, props.style]
-    }, [__mf_32("div", null, [props.swatches.map(swatch => __mf_32("div", {
+    }, [__mf_33("div", null, [props.swatches.map(swatch => __mf_33("div", {
       "class": "v-color-picker-swatches__swatch"
     }, [swatch.map(color => {
       const rgba = parseColor(color);
       const hsva = RGBtoHSV(rgba);
       const background = RGBtoCSS(rgba);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": "v-color-picker-swatches__color",
         "onClick": () => hsva && emit('update:color', hsva)
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "style": {
           background
         }
-      }, [props.color && deepEqual(props.color, hsva) ? __mf_32(VIcon, {
+      }, [props.color && deepEqual(props.color, hsva) ? __mf_33(VIcon, {
         "size": "x-small",
         "icon": "$success",
         "color": getContrast(color, '#FFFFFF') > 2 ? 'white' : 'black'
@@ -15697,7 +15698,7 @@ const VSheet = genericComponent()({
     const {
       roundedClasses
     } = useRounded(props);
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-sheet', themeClasses.value, backgroundColorClasses.value, borderClasses.value, elevationClasses.value, positionClasses.value, roundedClasses.value, props.class],
       "style": [backgroundColorStyles.value, dimensionStyles.value, locationStyles.value, props.style]
     }, slots));
@@ -15775,7 +15776,7 @@ const VColorPicker = defineComponent({
       rtlClasses
     } = useRtl();
     let externalChange = true;
-    __mf_55(model, v => {
+    __mf_56(model, v => {
       if (!externalChange) {
         // prevent hue shift from rgb conversion inaccuracy
         externalChange = true;
@@ -15791,7 +15792,7 @@ const VColorPicker = defineComponent({
       hue.value = hsva.h;
       model.value = hsva;
     };
-    __mf_41(() => {
+    __mf_42(() => {
       if (!props.modes.includes(mode.value)) mode.value = props.modes[0];
     });
     provideDefaults({
@@ -15803,7 +15804,7 @@ const VColorPicker = defineComponent({
     });
     useRender(() => {
       const sheetProps = VSheet.filterProps(props);
-      return __mf_32(VSheet, __mf_38({
+      return __mf_33(VSheet, __mf_39({
         "rounded": props.rounded,
         "elevation": props.elevation,
         "theme": props.theme,
@@ -15817,7 +15818,7 @@ const VColorPicker = defineComponent({
       }, sheetProps, {
         "maxWidth": props.width
       }), {
-        default: () => [!props.hideCanvas && __mf_32(VColorPickerCanvas, {
+        default: () => [!props.hideCanvas && __mf_33(VColorPickerCanvas, {
           "key": "canvas",
           "color": currentColor.value,
           "onUpdate:color": updateColor,
@@ -15825,16 +15826,16 @@ const VColorPicker = defineComponent({
           "dotSize": props.dotSize,
           "width": props.width,
           "height": props.canvasHeight
-        }, null), (!props.hideSliders || !props.hideInputs) && __mf_32("div", {
+        }, null), (!props.hideSliders || !props.hideInputs) && __mf_33("div", {
           "key": "controls",
           "class": "v-color-picker__controls"
-        }, [!props.hideSliders && __mf_32(VColorPickerPreview, {
+        }, [!props.hideSliders && __mf_33(VColorPickerPreview, {
           "key": "preview",
           "color": currentColor.value,
           "onUpdate:color": updateColor,
           "hideAlpha": !mode.value.endsWith('a'),
           "disabled": props.disabled
-        }, null), !props.hideInputs && __mf_32(VColorPickerEdit, {
+        }, null), !props.hideInputs && __mf_33(VColorPickerEdit, {
           "key": "edit",
           "modes": props.modes,
           "mode": mode.value,
@@ -15842,7 +15843,7 @@ const VColorPicker = defineComponent({
           "color": currentColor.value,
           "onUpdate:color": updateColor,
           "disabled": props.disabled
-        }, null)]), props.showSwatches && __mf_32(VColorPickerSwatches, {
+        }, null)]), props.showSwatches && __mf_33(VColorPickerSwatches, {
           "key": "swatches",
           "color": currentColor.value,
           "onUpdate:color": updateColor,
@@ -15859,11 +15860,11 @@ const VColorPicker = defineComponent({
 function highlightResult(text, matches, length) {
   if (matches == null) return text;
   if (Array.isArray(matches)) throw new Error('Multiple matches is not implemented');
-  return typeof matches === 'number' && ~matches ? __mf_32(__mf_23, null, [__mf_32("span", {
+  return typeof matches === 'number' && ~matches ? __mf_33(__mf_23, null, [__mf_33("span", {
     "class": "v-combobox__unmask"
-  }, [text.substr(0, matches)]), __mf_32("span", {
+  }, [text.substr(0, matches)]), __mf_33("span", {
     "class": "v-combobox__mask"
-  }, [text.substr(matches, length)]), __mf_32("span", {
+  }, [text.substr(matches, length)]), __mf_33("span", {
     "class": "v-combobox__unmask"
   }, [text.substr(matches + length)])]) : text;
 }
@@ -15969,17 +15970,17 @@ const VCombobox = genericComponent()({
     const counterValue = __mf_27(() => {
       return typeof props.counterValue === 'function' ? props.counterValue(model.value) : typeof props.counterValue === 'number' ? props.counterValue : props.multiple ? model.value.length : search.value.length;
     });
-    __mf_55(_search, value => {
+    __mf_56(_search, value => {
       if (cleared) {
         // wait for clear to finish, VTextField sets _search to null
         // then search computed triggers and updates _search to ''
-        __mf_39(() => cleared = false);
+        __mf_40(() => cleared = false);
       } else if (isFocused.value && !menu.value) {
         menu.value = true;
       }
       emit('update:search', value);
     });
-    __mf_55(model, value => {
+    __mf_56(model, value => {
       if (!props.multiple && !hasSelectionSlot.value) {
         _search.value = value[0]?.title ?? '';
       }
@@ -16123,7 +16124,7 @@ const VCombobox = genericComponent()({
         _search.value = add && !hasSelectionSlot.value ? item.title : '';
 
         // watch for search watcher to trigger
-        __mf_39(() => {
+        __mf_40(() => {
           menu.value = false;
           isPristine.value = true;
         });
@@ -16141,7 +16142,7 @@ const VCombobox = genericComponent()({
     function onUpdateModelValue(v) {
       if (v == null || v === '' && !props.multiple && !hasSelectionSlot.value) model.value = [];
     }
-    __mf_55(isFocused, (val, oldVal) => {
+    __mf_56(isFocused, (val, oldVal) => {
       if (val || val === oldVal) return;
       selectionIndex.value = -1;
       menu.value = false;
@@ -16163,7 +16164,7 @@ const VCombobox = genericComponent()({
         }
       }
     });
-    __mf_55(menu, () => {
+    __mf_56(menu, () => {
       if (!props.hideSelected && menu.value && model.value.length) {
         const index = displayItems.value.findIndex(item => model.value.some(s => props.valueComparator(s.value, item.value)));
         IN_BROWSER && window.requestAnimationFrame(() => {
@@ -16171,7 +16172,7 @@ const VCombobox = genericComponent()({
         });
       }
     });
-    __mf_55(() => props.items, (newVal, oldVal) => {
+    __mf_56(() => props.items, (newVal, oldVal) => {
       if (menu.value) return;
       if (isFocused.value && !oldVal.length && newVal.length) {
         menu.value = true;
@@ -16181,7 +16182,7 @@ const VCombobox = genericComponent()({
       const hasList = !!(!props.hideNoData || displayItems.value.length || slots['prepend-item'] || slots['append-item'] || slots['no-data']);
       const isDirty = model.value.length > 0;
       const textFieldProps = VTextField.filterProps(props);
-      return __mf_32(VTextField, __mf_38({
+      return __mf_33(VTextField, __mf_39({
         "ref": vTextFieldRef
       }, textFieldProps, {
         "modelValue": search.value,
@@ -16206,7 +16207,7 @@ const VCombobox = genericComponent()({
         "onKeydown": onKeydown
       }), {
         ...slots,
-        default: () => __mf_32(__mf_23, null, [__mf_32(VMenu, __mf_38({
+        default: () => __mf_33(__mf_23, null, [__mf_33(VMenu, __mf_39({
           "ref": vMenuRef,
           "modelValue": menu.value,
           "onUpdate:modelValue": $event => menu.value = $event,
@@ -16221,7 +16222,7 @@ const VCombobox = genericComponent()({
           "onAfterEnter": onAfterEnter,
           "onAfterLeave": onAfterLeave
         }, props.menuProps), {
-          default: () => [hasList && __mf_32(VList, __mf_38({
+          default: () => [hasList && __mf_33(VList, __mf_39({
             "ref": listRef,
             "selected": selectedValues.value,
             "selectStrategy": props.multiple ? 'independent' : 'single-independent',
@@ -16233,9 +16234,9 @@ const VCombobox = genericComponent()({
             "aria-live": "polite",
             "color": props.itemColor ?? props.color
           }, listEvents, props.listProps), {
-            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_32(VListItem, {
+            default: () => [slots['prepend-item']?.(), !displayItems.value.length && !props.hideNoData && (slots['no-data']?.() ?? __mf_33(VListItem, {
               "title": t(props.noDataText)
-            }, null)), __mf_32(VVirtualScroll, {
+            }, null)), __mf_33(VVirtualScroll, {
               "ref": vVirtualScrollRef,
               "renderless": true,
               "items": displayItems.value
@@ -16246,7 +16247,7 @@ const VCombobox = genericComponent()({
                   index,
                   itemRef
                 } = _ref4;
-                const itemProps = __mf_38(item.props, {
+                const itemProps = __mf_39(item.props, {
                   ref: itemRef,
                   key: index,
                   active: highlightFirst.value && index === 0 ? true : undefined,
@@ -16256,21 +16257,21 @@ const VCombobox = genericComponent()({
                   item,
                   index,
                   props: itemProps
-                }) ?? __mf_32(VListItem, __mf_38(itemProps, {
+                }) ?? __mf_33(VListItem, __mf_39(itemProps, {
                   "role": "option"
                 }), {
                   prepend: _ref5 => {
                     let {
                       isSelected
                     } = _ref5;
-                    return __mf_32(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_32(VCheckboxBtn, {
+                    return __mf_33(__mf_23, null, [props.multiple && !props.hideSelected ? __mf_33(VCheckboxBtn, {
                       "key": item.value,
                       "modelValue": isSelected,
                       "ripple": false,
                       "tabindex": "-1"
-                    }, null) : undefined, item.props.prependAvatar && __mf_32(VAvatar, {
+                    }, null) : undefined, item.props.prependAvatar && __mf_33(VAvatar, {
                       "image": item.props.prependAvatar
-                    }, null), item.props.prependIcon && __mf_32(VIcon, {
+                    }, null), item.props.prependIcon && __mf_33(VIcon, {
                       "icon": item.props.prependIcon
                     }, null)]);
                   },
@@ -16312,17 +16313,17 @@ const VCombobox = genericComponent()({
             index
           })) : undefined;
           if (hasSlot && !slotContent) return undefined;
-          return __mf_32("div", {
+          return __mf_33("div", {
             "key": item.value,
             "class": ['v-combobox__selection', index === selectionIndex.value && ['v-combobox__selection--selected', textColorClasses.value]],
             "style": index === selectionIndex.value ? textColorStyles.value : {}
-          }, [hasChips.value ? !slots.chip ? __mf_32(VChip, __mf_38({
+          }, [hasChips.value ? !slots.chip ? __mf_33(VChip, __mf_39({
             "key": "chip",
             "closable": props.closableChips,
             "size": "small",
             "text": item.title,
             "disabled": item.props.disabled
-          }, slotProps), null) : __mf_32(VDefaultsProvider, {
+          }, slotProps), null) : __mf_33(VDefaultsProvider, {
             "key": "chip-defaults",
             "defaults": {
               VChip: {
@@ -16333,17 +16334,17 @@ const VCombobox = genericComponent()({
             }
           }, {
             default: () => [slotContent]
-          }) : slotContent ?? __mf_32("span", {
+          }) : slotContent ?? __mf_33("span", {
             "class": "v-combobox__selection-text"
-          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_32("span", {
+          }, [item.title, props.multiple && index < model.value.length - 1 && __mf_33("span", {
             "class": "v-combobox__selection-comma"
-          }, [__mf_31(",")])])]);
+          }, [__mf_32(",")])])]);
         })]),
         'append-inner': function () {
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          return __mf_32(__mf_23, null, [slots['append-inner']?.(...args), (!props.hideNoData || props.items.length) && props.menuIcon ? __mf_32(VIcon, {
+          return __mf_33(__mf_23, null, [slots['append-inner']?.(...args), (!props.hideNoData || props.items.length) && props.menuIcon ? __mf_33(VIcon, {
             "class": "v-combobox__menu-icon",
             "icon": props.menuIcon,
             "onMousedown": onMousedownMenuIcon,
@@ -16376,13 +16377,13 @@ function createInstance(options, locale) {
     locale: options.locale[locale.current.value] ?? locale.current.value,
     formats: options.formats
   }) : options.adapter);
-  __mf_55(locale.current, value => {
+  __mf_56(locale.current, value => {
     instance.locale = options.locale[value] ?? value ?? instance.locale;
   });
   return instance;
 }
 function useDate() {
-  const options = __mf_36(DateOptionsSymbol);
+  const options = __mf_37(DateOptionsSymbol);
   if (!options) throw new Error('[Vuetify] Could not find injected date options');
   const locale = useLocale();
   return createInstance(options, locale);
@@ -16435,7 +16436,7 @@ const VConfirmEdit = genericComponent()({
     } = _ref;
     const model = useProxiedModel(props, 'modelValue');
     const internalModel = __mf_13();
-    __mf_56(() => {
+    __mf_57(() => {
       internalModel.value = structuredClone(__mf_15(model.value));
     });
     const {
@@ -16454,20 +16455,20 @@ const VConfirmEdit = genericComponent()({
     }
     let actionsUsed = false;
     useRender(() => {
-      const actions = __mf_32(__mf_23, null, [__mf_32(VBtn, {
+      const actions = __mf_33(__mf_23, null, [__mf_33(VBtn, {
         "disabled": isPristine.value,
         "variant": "text",
         "color": props.color,
         "onClick": cancel,
         "text": t(props.cancelText)
-      }, null), __mf_32(VBtn, {
+      }, null), __mf_33(VBtn, {
         "disabled": isPristine.value,
         "variant": "text",
         "color": props.color,
         "onClick": save,
         "text": t(props.okText)
       }, null)]);
-      return __mf_32(__mf_23, null, [slots.default?.({
+      return __mf_33(__mf_23, null, [slots.default?.({
         model: internalModel,
         save,
         cancel,
@@ -16525,11 +16526,11 @@ function provideExpanded(props) {
     isExpanded,
     toggleExpand
   };
-  __mf_49(VDataTableExpandedKey, data);
+  __mf_50(VDataTableExpandedKey, data);
   return data;
 }
 function useExpanded() {
-  const data = __mf_36(VDataTableExpandedKey);
+  const data = __mf_37(VDataTableExpandedKey);
   if (!data) throw new Error('foo');
   return data;
 }
@@ -16599,11 +16600,11 @@ function provideGroupBy(options) {
     extractRows,
     isGroupOpen
   };
-  __mf_49(VDataTableGroupSymbol, data);
+  __mf_50(VDataTableGroupSymbol, data);
   return data;
 }
 function useGroupBy() {
-  const data = __mf_36(VDataTableGroupSymbol);
+  const data = __mf_37(VDataTableGroupSymbol);
   if (!data) throw new Error('Missing group!');
   return data;
 }
@@ -16686,7 +16687,7 @@ function useOptions(_ref) {
     search: search.value
   }));
   let oldOptions = null;
-  __mf_55(options, () => {
+  __mf_56(options, () => {
     if (deepEqual(oldOptions, options.value)) return;
 
     // Reset page when searching
@@ -16741,7 +16742,7 @@ function providePagination(options) {
   });
 
   // Don't run immediately, items may not have been loaded yet: #17966
-  __mf_55([page, pageCount], () => {
+  __mf_56([page, pageCount], () => {
     if (page.value > pageCount.value) {
       page.value = pageCount.value;
     }
@@ -16771,11 +16772,11 @@ function providePagination(options) {
     setPage,
     setItemsPerPage
   };
-  __mf_49(VDataTablePaginationSymbol, data);
+  __mf_50(VDataTablePaginationSymbol, data);
   return data;
 }
 function usePagination() {
-  const data = __mf_36(VDataTablePaginationSymbol);
+  const data = __mf_37(VDataTablePaginationSymbol);
   if (!data) throw new Error('Missing pagination!');
   return data;
 }
@@ -16791,7 +16792,7 @@ function usePaginatedItems(options) {
     if (itemsPerPage.value <= 0) return items.value;
     return items.value.slice(startIndex.value, stopIndex.value);
   });
-  __mf_55(paginatedItems, val => {
+  __mf_56(paginatedItems, val => {
     vm.emit('update:currentItems', val);
   });
   return {
@@ -16968,11 +16969,11 @@ function provideSelection(props, _ref9) {
     allSelected,
     showSelectAll
   };
-  __mf_49(VDataTableSelectionSymbol, data);
+  __mf_50(VDataTableSelectionSymbol, data);
   return data;
 }
 function useSelection() {
-  const data = __mf_36(VDataTableSelectionSymbol);
+  const data = __mf_37(VDataTableSelectionSymbol);
   if (!data) throw new Error('Missing selection!');
   return data;
 }
@@ -17039,11 +17040,11 @@ function provideSort(options) {
     toggleSort,
     isSorted
   };
-  __mf_49(VDataTableSortSymbol, data);
+  __mf_50(VDataTableSortSymbol, data);
   return data;
 }
 function useSort() {
-  const data = __mf_36(VDataTableSortSymbol);
+  const data = __mf_37(VDataTableSortSymbol);
   if (!data) throw new Error('Missing sort!');
   return data;
 }
@@ -17308,22 +17309,22 @@ const VDataIterator = genericComponent()({
       items: paginatedItemsWithoutGroups.value,
       groupedItems: paginatedItems.value
     }));
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-data-iterator', {
         'v-data-iterator--loading': props.loading
       }, props.class],
       "style": props.style
     }, {
-      default: () => [slots.header?.(slotProps.value), __mf_32(MaybeTransition, {
+      default: () => [slots.header?.(slotProps.value), __mf_33(MaybeTransition, {
         "transition": props.transition
       }, {
-        default: () => [props.loading ? __mf_32(LoaderSlot, {
+        default: () => [props.loading ? __mf_33(LoaderSlot, {
           "key": "loader",
           "name": "v-data-iterator",
           "active": true
         }, {
           default: slotProps => slots.loader?.(slotProps)
-        }) : __mf_32("div", {
+        }) : __mf_33("div", {
           "key": "items"
         }, [!paginatedItems.value.length ? slots['no-data']?.() : slots.default?.(slotProps.value)])]
       }), slots.footer?.(slotProps.value)]
@@ -17338,7 +17339,7 @@ const VDataIterator = genericComponent()({
 
 function useRefs() {
   const refs = __mf_13([]);
-  __mf_43(() => refs.value = []);
+  __mf_44(() => refs.value = []);
   function updateRef(e, i) {
     refs.value[i] = e;
   }
@@ -17607,13 +17608,13 @@ const VPagination = genericComponent()({
     function onKeydown(e) {
       if (e.key === keyValues.left && !props.disabled && page.value > +props.start) {
         page.value = page.value - 1;
-        __mf_39(updateFocus);
+        __mf_40(updateFocus);
       } else if (e.key === keyValues.right && !props.disabled && page.value < start.value + length.value - 1) {
         page.value = page.value + 1;
-        __mf_39(updateFocus);
+        __mf_40(updateFocus);
       }
     }
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "ref": resizeRef,
       "class": ['v-pagination', themeClasses.value, props.class],
       "style": props.style,
@@ -17622,41 +17623,41 @@ const VPagination = genericComponent()({
       "onKeydown": onKeydown,
       "data-test": "v-pagination-root"
     }, {
-      default: () => [__mf_32("ul", {
+      default: () => [__mf_33("ul", {
         "class": "v-pagination__list"
-      }, [props.showFirstLastPage && __mf_32("li", {
+      }, [props.showFirstLastPage && __mf_33("li", {
         "key": "first",
         "class": "v-pagination__first",
         "data-test": "v-pagination-first"
-      }, [slots.first ? slots.first(controls.value.first) : __mf_32(VBtn, __mf_38({
+      }, [slots.first ? slots.first(controls.value.first) : __mf_33(VBtn, __mf_39({
         "_as": "VPaginationBtn"
-      }, controls.value.first), null)]), __mf_32("li", {
+      }, controls.value.first), null)]), __mf_33("li", {
         "key": "prev",
         "class": "v-pagination__prev",
         "data-test": "v-pagination-prev"
-      }, [slots.prev ? slots.prev(controls.value.prev) : __mf_32(VBtn, __mf_38({
+      }, [slots.prev ? slots.prev(controls.value.prev) : __mf_33(VBtn, __mf_39({
         "_as": "VPaginationBtn"
-      }, controls.value.prev), null)]), items.value.map((item, index) => __mf_32("li", {
+      }, controls.value.prev), null)]), items.value.map((item, index) => __mf_33("li", {
         "key": item.key,
         "class": ['v-pagination__item', {
           'v-pagination__item--is-active': item.isActive
         }],
         "data-test": "v-pagination-item"
-      }, [slots.item ? slots.item(item) : __mf_32(VBtn, __mf_38({
+      }, [slots.item ? slots.item(item) : __mf_33(VBtn, __mf_39({
         "_as": "VPaginationBtn"
       }, item.props), {
         default: () => [item.page]
-      })])), __mf_32("li", {
+      })])), __mf_33("li", {
         "key": "next",
         "class": "v-pagination__next",
         "data-test": "v-pagination-next"
-      }, [slots.next ? slots.next(controls.value.next) : __mf_32(VBtn, __mf_38({
+      }, [slots.next ? slots.next(controls.value.next) : __mf_33(VBtn, __mf_39({
         "_as": "VPaginationBtn"
-      }, controls.value.next), null)]), props.showFirstLastPage && __mf_32("li", {
+      }, controls.value.next), null)]), props.showFirstLastPage && __mf_33("li", {
         "key": "last",
         "class": "v-pagination__last",
         "data-test": "v-pagination-last"
-      }, [slots.last ? slots.last(controls.value.last) : __mf_32(VBtn, __mf_38({
+      }, [slots.last ? slots.last(controls.value.last) : __mf_33(VBtn, __mf_39({
         "_as": "VPaginationBtn"
       }, controls.value.last), null)])])]
     }));
@@ -17759,22 +17760,22 @@ const VDataTableFooter = genericComponent()({
     }));
     useRender(() => {
       const paginationProps = VPagination.filterProps(props);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": "v-data-table-footer"
-      }, [slots.prepend?.(), __mf_32("div", {
+      }, [slots.prepend?.(), __mf_33("div", {
         "class": "v-data-table-footer__items-per-page"
-      }, [__mf_32("span", null, [t(props.itemsPerPageText)]), __mf_32(VSelect, {
+      }, [__mf_33("span", null, [t(props.itemsPerPageText)]), __mf_33(VSelect, {
         "items": itemsPerPageOptions.value,
         "modelValue": itemsPerPage.value,
         "onUpdate:modelValue": v => setItemsPerPage(Number(v)),
         "density": "compact",
         "variant": "outlined",
         "hide-details": true
-      }, null)]), __mf_32("div", {
+      }, null)]), __mf_33("div", {
         "class": "v-data-table-footer__info"
-      }, [__mf_32("div", null, [t(props.pageText, !itemsLength.value ? 0 : startIndex.value + 1, stopIndex.value, itemsLength.value)])]), __mf_32("div", {
+      }, [__mf_33("div", null, [t(props.pageText, !itemsLength.value ? 0 : startIndex.value + 1, stopIndex.value, itemsLength.value)])]), __mf_33("div", {
         "class": "v-data-table-footer__pagination"
-      }, [__mf_32(VPagination, __mf_38({
+      }, [__mf_33(VPagination, __mf_39({
         "modelValue": page.value,
         "onUpdate:modelValue": $event => page.value = $event,
         "density": "comfortable",
@@ -17812,7 +17813,7 @@ const VDataTableColumn = defineFunctionalComponent({
     slots
   } = _ref;
   const Tag = props.tag ?? 'td';
-  return __mf_32(Tag, {
+  return __mf_33(Tag, {
     "class": ['v-data-table__td', {
       'v-data-table-column--fixed': props.fixed,
       'v-data-table-column--last-fixed': props.lastFixed,
@@ -18032,7 +18033,7 @@ function createHeaders(props, options) {
   const sortFunctions = __mf_13({});
   const sortRawFunctions = __mf_13({});
   const filterFunctions = __mf_13({});
-  __mf_56(() => {
+  __mf_57(() => {
     const _headers = props.headers || Object.keys(props.items[0] ?? {}).map(key => ({
       key,
       title: __mf_20(key)
@@ -18084,11 +18085,11 @@ function createHeaders(props, options) {
     sortRawFunctions,
     filterFunctions
   };
-  __mf_49(VDataTableHeadersSymbol, data);
+  __mf_50(VDataTableHeadersSymbol, data);
   return data;
 }
 function useHeaders() {
-  const data = __mf_36(VDataTableHeadersSymbol);
+  const data = __mf_37(VDataTableHeadersSymbol);
   if (!data) throw new Error('Missing headers!');
   return data;
 }
@@ -18182,8 +18183,8 @@ const VDataTableHeaders = genericComponent()({
         y
       } = _ref2;
       const noPadding = column.key === 'data-table-select' || column.key === 'data-table-expand';
-      const headerProps = __mf_38(props.headerProps ?? {}, column.headerProps ?? {});
-      return __mf_32(VDataTableColumn, __mf_38({
+      const headerProps = __mf_39(props.headerProps ?? {}, column.headerProps ?? {});
+      return __mf_33(VDataTableColumn, __mf_39({
         "tag": "th",
         "align": column.align,
         "class": [{
@@ -18219,19 +18220,19 @@ const VDataTableHeaders = genericComponent()({
           };
           if (slots[columnSlotName]) return slots[columnSlotName](columnSlotProps);
           if (column.key === 'data-table-select') {
-            return slots['header.data-table-select']?.(columnSlotProps) ?? (showSelectAll.value && __mf_32(VCheckboxBtn, {
+            return slots['header.data-table-select']?.(columnSlotProps) ?? (showSelectAll.value && __mf_33(VCheckboxBtn, {
               "modelValue": allSelected.value,
               "indeterminate": someSelected.value && !allSelected.value,
               "onUpdate:modelValue": selectAll
             }, null));
           }
-          return __mf_32("div", {
+          return __mf_33("div", {
             "class": "v-data-table-header__content"
-          }, [__mf_32("span", null, [column.title]), column.sortable && !props.disableSort && __mf_32(VIcon, {
+          }, [__mf_33("span", null, [column.title]), column.sortable && !props.disableSort && __mf_33(VIcon, {
             "key": "icon",
             "class": "v-data-table-header__sort-icon",
             "icon": getSortIcon(column)
-          }, null), props.multiSort && isSorted(column) && __mf_32("div", {
+          }, null), props.multiSort && isSorted(column) && __mf_33("div", {
             "key": "badge",
             "class": ['v-data-table-header__sort-badge', ...backgroundColorClasses.value],
             "style": backgroundColorStyles.value
@@ -18240,7 +18241,7 @@ const VDataTableHeaders = genericComponent()({
       });
     };
     const VDataTableMobileHeaderCell = () => {
-      const headerProps = __mf_38(props.headerProps ?? {} ?? {});
+      const headerProps = __mf_39(props.headerProps ?? {} ?? {});
       const displayItems = __mf_27(() => {
         return columns.value.filter(column => column?.sortable && !props.disableSort);
       });
@@ -18249,14 +18250,14 @@ const VDataTableHeaders = genericComponent()({
         if (showSelectColumn == null) return;
         return allSelected.value ? '$checkboxOn' : someSelected.value ? '$checkboxIndeterminate' : '$checkboxOff';
       });
-      return __mf_32(VDataTableColumn, __mf_38({
+      return __mf_33(VDataTableColumn, __mf_39({
         "tag": "th",
         "class": [...headerCellClasses.value],
         "colspan": headers.value.length + 1
       }, headerProps), {
-        default: () => [__mf_32("div", {
+        default: () => [__mf_33("div", {
           "class": "v-data-table-header__content"
-        }, [__mf_32(VSelect, {
+        }, [__mf_33(VSelect, {
           "chips": true,
           "class": "v-data-table__td-sort-select",
           "clearable": true,
@@ -18270,14 +18271,14 @@ const VDataTableHeaders = genericComponent()({
           "onClick:append": () => selectAll(!allSelected.value)
         }, {
           ...slots,
-          chip: props => __mf_32(VChip, {
+          chip: props => __mf_33(VChip, {
             "onClick": props.item.raw?.sortable ? () => toggleSort(props.item.raw) : undefined,
             "onMousedown": e => {
               e.preventDefault();
               e.stopPropagation();
             }
           }, {
-            default: () => [props.item.title, __mf_32(VIcon, {
+            default: () => [props.item.title, __mf_33(VIcon, {
               "class": ['v-data-table__td-sort-icon', isSorted(props.item.raw) && 'v-data-table__td-sort-icon-active'],
               "icon": getSortIcon(props.item.raw),
               "size": "small"
@@ -18287,15 +18288,15 @@ const VDataTableHeaders = genericComponent()({
       });
     };
     useRender(() => {
-      return mobile.value ? __mf_32("tr", null, [__mf_32(VDataTableMobileHeaderCell, null, null)]) : __mf_32(__mf_23, null, [slots.headers ? slots.headers(slotProps.value) : headers.value.map((row, y) => __mf_32("tr", null, [row.map((column, x) => __mf_32(VDataTableHeaderCell, {
+      return mobile.value ? __mf_33("tr", null, [__mf_33(VDataTableMobileHeaderCell, null, null)]) : __mf_33(__mf_23, null, [slots.headers ? slots.headers(slotProps.value) : headers.value.map((row, y) => __mf_33("tr", null, [row.map((column, x) => __mf_33(VDataTableHeaderCell, {
         "column": column,
         "x": x,
         "y": y
-      }, null))])), props.loading && __mf_32("tr", {
+      }, null))])), props.loading && __mf_33("tr", {
         "class": "v-data-table-progress"
-      }, [__mf_32("th", {
+      }, [__mf_33("th", {
         "colspan": columns.value.length
-      }, [__mf_32(LoaderSlot, {
+      }, [__mf_33(LoaderSlot, {
         "name": "v-data-table-progress",
         "absolute": true,
         "active": true,
@@ -18337,7 +18338,7 @@ const VDataTableGroupHeaderRow = genericComponent()({
     const rows = __mf_27(() => {
       return extractRows([props.item]);
     });
-    return () => __mf_32("tr", {
+    return () => __mf_33("tr", {
       "class": "v-data-table-group-header-row",
       "style": {
         '--v-data-table-group-header-row-depth': props.item.depth
@@ -18353,15 +18354,15 @@ const VDataTableGroupHeaderRow = genericComponent()({
             icon,
             onClick
           }
-        }) ?? __mf_32(VDataTableColumn, {
+        }) ?? __mf_33(VDataTableColumn, {
           "class": "v-data-table-group-header-row__column"
         }, {
-          default: () => [__mf_32(VBtn, {
+          default: () => [__mf_33(VBtn, {
             "size": "small",
             "variant": "text",
             "icon": icon,
             "onClick": onClick
-          }, null), __mf_32("span", null, [props.item.value]), __mf_32("span", null, [__mf_31("("), rows.value.length, __mf_31(")")])]
+          }, null), __mf_33("span", null, [props.item.value]), __mf_33("span", null, [__mf_32("("), rows.value.length, __mf_32(")")])]
         });
       }
       if (column.key === 'data-table-select') {
@@ -18374,13 +18375,13 @@ const VDataTableGroupHeaderRow = genericComponent()({
             indeterminate,
             'onUpdate:modelValue': selectGroup
           }
-        }) ?? __mf_32("td", null, [__mf_32(VCheckboxBtn, {
+        }) ?? __mf_33("td", null, [__mf_33(VCheckboxBtn, {
           "modelValue": modelValue,
           "indeterminate": indeterminate,
           "onUpdate:modelValue": selectGroup
         }, null)]);
       }
-      return __mf_32("td", null, null);
+      return __mf_33("td", null, null);
     })]);
   }
 });
@@ -18424,7 +18425,7 @@ const VDataTableRow = genericComponent()({
     const {
       columns
     } = useHeaders();
-    useRender(() => __mf_32("tr", {
+    useRender(() => __mf_33("tr", {
       "class": ['v-data-table__tr', {
         'v-data-table__tr--clickable': !!(props.onClick || props.onContextmenu || props.onDblclick)
       }, displayClasses.value],
@@ -18469,7 +18470,7 @@ const VDataTableRow = genericComponent()({
         internalItem: slotProps.internalItem,
         value: slotProps.value
       }) : column.cellProps;
-      return __mf_32(VDataTableColumn, __mf_38({
+      return __mf_33(VDataTableColumn, __mf_39({
         "align": column.align,
         "class": {
           'v-data-table__td--expanded-row': column.key === 'data-table-expand',
@@ -18486,14 +18487,14 @@ const VDataTableRow = genericComponent()({
         default: () => {
           if (slots[slotName] && !mobile.value) return slots[slotName]?.(slotProps);
           if (column.key === 'data-table-select') {
-            return slots['item.data-table-select']?.(slotProps) ?? __mf_32(VCheckboxBtn, {
+            return slots['item.data-table-select']?.(slotProps) ?? __mf_33(VCheckboxBtn, {
               "disabled": !item.selectable,
               "modelValue": isSelected([item]),
               "onClick": __mf_6(() => toggleSelect(item), ['stop'])
             }, null);
           }
           if (column.key === 'data-table-expand') {
-            return slots['item.data-table-expand']?.(slotProps) ?? __mf_32(VBtn, {
+            return slots['item.data-table-expand']?.(slotProps) ?? __mf_33(VBtn, {
               "icon": isExpanded(item) ? '$collapse' : '$expand',
               "size": "small",
               "variant": "text",
@@ -18501,9 +18502,9 @@ const VDataTableRow = genericComponent()({
             }, null);
           }
           const displayValue = __mf_21(slotProps.value);
-          return !mobile.value ? displayValue : __mf_32(__mf_23, null, [__mf_32("div", {
+          return !mobile.value ? displayValue : __mf_33(__mf_23, null, [__mf_33("div", {
             "class": "v-data-table__td-title"
-          }, [slots[headerSlotName]?.(columnSlotProps) ?? column.title]), __mf_32("div", {
+          }, [slots[headerSlotName]?.(columnSlotProps) ?? column.title]), __mf_33("div", {
             "class": "v-data-table__td-value"
           }, [slots[slotName]?.(slotProps) ?? displayValue])]);
         }
@@ -18564,22 +18565,22 @@ const VDataTableRows = genericComponent()({
     } = useDisplay(props);
     useRender(() => {
       if (props.loading && (!props.items.length || slots.loading)) {
-        return __mf_32("tr", {
+        return __mf_33("tr", {
           "class": "v-data-table-rows-loading",
           "key": "loading"
-        }, [__mf_32("td", {
+        }, [__mf_33("td", {
           "colspan": columns.value.length
         }, [slots.loading?.() ?? t(props.loadingText)])]);
       }
       if (!props.loading && !props.items.length && !props.hideNoData) {
-        return __mf_32("tr", {
+        return __mf_33("tr", {
           "class": "v-data-table-rows-no-data",
           "key": "no-data"
-        }, [__mf_32("td", {
+        }, [__mf_33("td", {
           "colspan": columns.value.length
         }, [slots['no-data']?.() ?? t(props.noDataText)])]);
       }
-      return __mf_32(__mf_23, null, [props.items.map((item, index) => {
+      return __mf_33(__mf_23, null, [props.items.map((item, index) => {
         if (item.type === 'group') {
           const slotProps = {
             index,
@@ -18592,7 +18593,7 @@ const VDataTableRows = genericComponent()({
             toggleGroup,
             isGroupOpen
           };
-          return slots['group-header'] ? slots['group-header'](slotProps) : __mf_32(VDataTableGroupHeaderRow, __mf_38({
+          return slots['group-header'] ? slots['group-header'](slotProps) : __mf_33(VDataTableGroupHeaderRow, __mf_39({
             "key": `group-header_${item.id}`,
             "item": item
           }, getPrefixedEventHandlers(attrs, ':group-header', () => slotProps)), slots);
@@ -18609,7 +18610,7 @@ const VDataTableRows = genericComponent()({
         };
         const itemSlotProps = {
           ...slotProps,
-          props: __mf_38({
+          props: __mf_39({
             key: `item_${item.key ?? item.index}`,
             onClick: expandOnClick.value ? () => {
               toggleExpand(item);
@@ -18624,9 +18625,9 @@ const VDataTableRows = genericComponent()({
             internalItem: slotProps.internalItem
           }) : props.rowProps)
         };
-        return __mf_32(__mf_23, {
+        return __mf_33(__mf_23, {
           "key": itemSlotProps.props.key
-        }, [slots.item ? slots.item(itemSlotProps) : __mf_32(VDataTableRow, itemSlotProps.props, slots), isExpanded(item) && slots['expanded-row']?.(slotProps)]);
+        }, [slots.item ? slots.item(itemSlotProps) : __mf_33(VDataTableRow, itemSlotProps.props, slots), isExpanded(item) && slots['expanded-row']?.(slotProps)]);
       })]);
     });
     return {};
@@ -18657,7 +18658,7 @@ const VTable = genericComponent()({
     const {
       densityClasses
     } = useDensity(props);
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-table', {
         'v-table--fixed-height': !!props.height,
         'v-table--fixed-header': props.fixedHeader,
@@ -18668,12 +18669,12 @@ const VTable = genericComponent()({
       }, themeClasses.value, densityClasses.value, props.class],
       "style": props.style
     }, {
-      default: () => [slots.top?.(), slots.default ? __mf_32("div", {
+      default: () => [slots.top?.(), slots.default ? __mf_33("div", {
         "class": "v-table__wrapper",
         "style": {
           height: convertToUnit(props.height)
         }
-      }, [__mf_32("table", null, [slots.default()])]) : slots.wrapper?.(), slots.bottom?.()]
+      }, [__mf_33("table", null, [slots.default()])]) : slots.wrapper?.(), slots.bottom?.()]
     }));
     return {};
   }
@@ -18911,7 +18912,7 @@ const VDataTable = genericComponent()({
       const dataTableHeadersProps = VDataTableHeaders.filterProps(props);
       const dataTableRowsProps = VDataTableRows.filterProps(props);
       const tableProps = VTable.filterProps(props);
-      return __mf_32(VTable, __mf_38({
+      return __mf_33(VTable, __mf_39({
         "class": ['v-data-table', {
           'v-data-table--show-select': props.showSelect,
           'v-data-table--loading': props.loading
@@ -18919,12 +18920,12 @@ const VDataTable = genericComponent()({
         "style": props.style
       }, tableProps), {
         top: () => slots.top?.(slotProps.value),
-        default: () => slots.default ? slots.default(slotProps.value) : __mf_32(__mf_23, null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_32("thead", {
+        default: () => slots.default ? slots.default(slotProps.value) : __mf_33(__mf_23, null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_33("thead", {
           "key": "thead"
-        }, [__mf_32(VDataTableHeaders, dataTableHeadersProps, slots)]), slots.thead?.(slotProps.value), !props.hideDefaultBody && __mf_32("tbody", null, [slots['body.prepend']?.(slotProps.value), slots.body ? slots.body(slotProps.value) : __mf_32(VDataTableRows, __mf_38(attrs, dataTableRowsProps, {
+        }, [__mf_33(VDataTableHeaders, dataTableHeadersProps, slots)]), slots.thead?.(slotProps.value), !props.hideDefaultBody && __mf_33("tbody", null, [slots['body.prepend']?.(slotProps.value), slots.body ? slots.body(slotProps.value) : __mf_33(VDataTableRows, __mf_39(attrs, dataTableRowsProps, {
           "items": paginatedItems.value
         }), slots), slots['body.append']?.(slotProps.value)]), slots.tbody?.(slotProps.value), slots.tfoot?.(slotProps.value)]),
-        bottom: () => slots.bottom ? slots.bottom(slotProps.value) : !props.hideDefaultFooter && __mf_32(__mf_23, null, [__mf_32(VDivider, null, null), __mf_32(VDataTableFooter, dataTableFooterProps, {
+        bottom: () => slots.bottom ? slots.bottom(slotProps.value) : !props.hideDefaultFooter && __mf_33(__mf_23, null, [__mf_33(VDivider, null, null), __mf_33(VDataTableFooter, dataTableFooterProps, {
           prepend: slots['footer.prepend']
         })])
       });
@@ -19082,14 +19083,14 @@ const VDataTableVirtual = genericComponent()({
       const dataTableHeadersProps = VDataTableHeaders.filterProps(props);
       const dataTableRowsProps = VDataTableRows.filterProps(props);
       const tableProps = VTable.filterProps(props);
-      return __mf_32(VTable, __mf_38({
+      return __mf_33(VTable, __mf_39({
         "class": ['v-data-table', {
           'v-data-table--loading': props.loading
         }, props.class],
         "style": props.style
       }, tableProps), {
         top: () => slots.top?.(slotProps.value),
-        wrapper: () => __mf_32("div", {
+        wrapper: () => __mf_33("div", {
           "ref": containerRef,
           "onScrollPassive": handleScroll,
           "onScrollend": handleScrollend,
@@ -19097,27 +19098,27 @@ const VDataTableVirtual = genericComponent()({
           "style": {
             height: convertToUnit(props.height)
           }
-        }, [__mf_32("table", null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_32("thead", {
+        }, [__mf_33("table", null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_33("thead", {
           "key": "thead"
-        }, [__mf_32(VDataTableHeaders, __mf_38(dataTableHeadersProps, {
+        }, [__mf_33(VDataTableHeaders, __mf_39(dataTableHeadersProps, {
           "sticky": props.fixedHeader
-        }), slots)]), !props.hideDefaultBody && __mf_32("tbody", null, [__mf_32("tr", {
+        }), slots)]), !props.hideDefaultBody && __mf_33("tbody", null, [__mf_33("tr", {
           "ref": markerRef,
           "style": {
             height: convertToUnit(paddingTop.value),
             border: 0
           }
-        }, [__mf_32("td", {
+        }, [__mf_33("td", {
           "colspan": columns.value.length,
           "style": {
             height: 0,
             border: 0
           }
-        }, null)]), slots['body.prepend']?.(slotProps.value), __mf_32(VDataTableRows, __mf_38(attrs, dataTableRowsProps, {
+        }, null)]), slots['body.prepend']?.(slotProps.value), __mf_33(VDataTableRows, __mf_39(attrs, dataTableRowsProps, {
           "items": displayItems.value
         }), {
           ...slots,
-          item: itemSlotProps => __mf_32(VVirtualScrollItem, {
+          item: itemSlotProps => __mf_33(VVirtualScrollItem, {
             "key": itemSlotProps.internalItem.index,
             "renderless": true,
             "onUpdate:height": height => handleItemResize(itemSlotProps.internalItem.index, height)
@@ -19129,19 +19130,19 @@ const VDataTableVirtual = genericComponent()({
               return slots.item?.({
                 ...itemSlotProps,
                 itemRef
-              }) ?? __mf_32(VDataTableRow, __mf_38(itemSlotProps.props, {
+              }) ?? __mf_33(VDataTableRow, __mf_39(itemSlotProps.props, {
                 "ref": itemRef,
                 "key": itemSlotProps.internalItem.index,
                 "index": itemSlotProps.internalItem.index
               }), slots);
             }
           })
-        }), slots['body.append']?.(slotProps.value), __mf_32("tr", {
+        }), slots['body.append']?.(slotProps.value), __mf_33("tr", {
           "style": {
             height: convertToUnit(paddingBottom.value),
             border: 0
           }
-        }, [__mf_32("td", {
+        }, [__mf_33("td", {
           "colspan": columns.value.length,
           "style": {
             height: 0,
@@ -19259,7 +19260,7 @@ const VDataTableServer = genericComponent()({
       groupBy,
       search: __mf_16(props, 'search')
     });
-    __mf_49('v-data-table', {
+    __mf_50('v-data-table', {
       toggleSort,
       sortBy
     });
@@ -19299,26 +19300,26 @@ const VDataTableServer = genericComponent()({
       const dataTableHeadersProps = VDataTableHeaders.filterProps(props);
       const dataTableRowsProps = VDataTableRows.filterProps(props);
       const tableProps = VTable.filterProps(props);
-      return __mf_32(VTable, __mf_38({
+      return __mf_33(VTable, __mf_39({
         "class": ['v-data-table', {
           'v-data-table--loading': props.loading
         }, props.class],
         "style": props.style
       }, tableProps), {
         top: () => slots.top?.(slotProps.value),
-        default: () => slots.default ? slots.default(slotProps.value) : __mf_32(__mf_23, null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_32("thead", {
+        default: () => slots.default ? slots.default(slotProps.value) : __mf_33(__mf_23, null, [slots.colgroup?.(slotProps.value), !props.hideDefaultHeader && __mf_33("thead", {
           "key": "thead",
           "class": "v-data-table__thead",
           "role": "rowgroup"
-        }, [__mf_32(VDataTableHeaders, __mf_38(dataTableHeadersProps, {
+        }, [__mf_33(VDataTableHeaders, __mf_39(dataTableHeadersProps, {
           "sticky": props.fixedHeader
-        }), slots)]), slots.thead?.(slotProps.value), !props.hideDefaultBody && __mf_32("tbody", {
+        }), slots)]), slots.thead?.(slotProps.value), !props.hideDefaultBody && __mf_33("tbody", {
           "class": "v-data-table__tbody",
           "role": "rowgroup"
-        }, [slots['body.prepend']?.(slotProps.value), slots.body ? slots.body(slotProps.value) : __mf_32(VDataTableRows, __mf_38(attrs, dataTableRowsProps, {
+        }, [slots['body.prepend']?.(slotProps.value), slots.body ? slots.body(slotProps.value) : __mf_33(VDataTableRows, __mf_39(attrs, dataTableRowsProps, {
           "items": flatItems.value
         }), slots), slots['body.append']?.(slotProps.value)]), slots.tbody?.(slotProps.value), slots.tfoot?.(slotProps.value)]),
-        bottom: () => slots.bottom ? slots.bottom(slotProps.value) : !props.hideDefaultFooter && __mf_32(__mf_23, null, [__mf_32(VDivider, null, null), __mf_32(VDataTableFooter, dataTableFooterProps, {
+        bottom: () => slots.bottom ? slots.bottom(slotProps.value) : !props.hideDefaultFooter && __mf_33(__mf_23, null, [__mf_33(VDivider, null, null), __mf_33(VDataTableFooter, dataTableFooterProps, {
           prepend: slots['footer.prepend']
         })])
       });
@@ -19348,7 +19349,7 @@ const VContainer = genericComponent()({
     const {
       dimensionStyles
     } = useDimension(props);
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-container', {
         'v-container--fluid': props.fluid
       }, rtlClasses.value, props.class],
@@ -19471,7 +19472,7 @@ const VCol = genericComponent()({
       });
       return classList;
     });
-    return () => __mf_35(props.tag, {
+    return () => __mf_36(props.tag, {
       class: [classes.value, props.class],
       style: props.style
     }, slots.default?.());
@@ -19585,7 +19586,7 @@ const VRow = genericComponent()({
       });
       return classList;
     });
-    return () => __mf_35(props.tag, {
+    return () => __mf_36(props.tag, {
       class: ['v-row', classes.value, props.class],
       style: props.style
     }, slots.default?.());
@@ -19662,16 +19663,16 @@ const VDatePickerControls = genericComponent()({
     }
     useRender(() => {
       // TODO: add slot support and scope defaults
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-date-picker-controls']
-      }, [__mf_32(VBtn, {
+      }, [__mf_33(VBtn, {
         "class": "v-date-picker-controls__month-btn",
         "disabled": disableMonth.value,
         "text": props.text,
         "variant": "text",
         "rounded": true,
         "onClick": onClickMonth
-      }, null), __mf_32(VBtn, {
+      }, null), __mf_33(VBtn, {
         "key": "mode-btn",
         "class": "v-date-picker-controls__mode-btn",
         "disabled": disableYear.value,
@@ -19679,17 +19680,17 @@ const VDatePickerControls = genericComponent()({
         "icon": props.modeIcon,
         "variant": "text",
         "onClick": onClickYear
-      }, null), __mf_32(VSpacer, {
+      }, null), __mf_33(VSpacer, {
         "key": "mode-spacer"
-      }, null), __mf_32("div", {
+      }, null), __mf_33("div", {
         "key": "month-buttons",
         "class": "v-date-picker-controls__month"
-      }, [__mf_32(VBtn, {
+      }, [__mf_33(VBtn, {
         "disabled": disablePrev.value,
         "icon": props.prevIcon,
         "variant": "text",
         "onClick": onClickPrev
-      }, null), __mf_32(VBtn, {
+      }, null), __mf_33(VBtn, {
         "disabled": disableNext.value,
         "icon": props.nextIcon,
         "variant": "text",
@@ -19732,31 +19733,31 @@ const VDatePickerHeader = genericComponent()({
     useRender(() => {
       const hasContent = !!(slots.default || props.header);
       const hasAppend = !!(slots.append || props.appendIcon);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-date-picker-header', {
           'v-date-picker-header--clickable': !!props.onClick
         }, backgroundColorClasses.value],
         "style": backgroundColorStyles.value,
         "onClick": onClick
-      }, [slots.prepend && __mf_32("div", {
+      }, [slots.prepend && __mf_33("div", {
         "key": "prepend",
         "class": "v-date-picker-header__prepend"
-      }, [slots.prepend()]), hasContent && __mf_32(MaybeTransition, {
+      }, [slots.prepend()]), hasContent && __mf_33(MaybeTransition, {
         "key": "content",
         "name": props.transition
       }, {
-        default: () => [__mf_32("div", {
+        default: () => [__mf_33("div", {
           "key": props.header,
           "class": "v-date-picker-header__content"
         }, [slots.default?.() ?? props.header])]
-      }), hasAppend && __mf_32("div", {
+      }), hasAppend && __mf_33("div", {
         "class": "v-date-picker-header__append"
-      }, [!slots.append ? __mf_32(VBtn, {
+      }, [!slots.append ? __mf_33(VBtn, {
         "key": "append-btn",
         "icon": props.appendIcon,
         "variant": "text",
         "onClick": onClickAppend
-      }, null) : __mf_32(VDefaultsProvider, {
+      }, null) : __mf_33(VDefaultsProvider, {
         "key": "append-defaults",
         "disabled": !props.appendIcon,
         "defaults": {
@@ -19963,7 +19964,7 @@ const VDatePickerMonth = genericComponent()({
       const max = ['number', 'string'].includes(typeof props.multiple) ? Number(props.multiple) : Infinity;
       return model.value.length >= max;
     });
-    __mf_55(daysInMonth, (val, oldVal) => {
+    __mf_56(daysInMonth, (val, oldVal) => {
       if (!oldVal) return;
       isReverse.value = adapter.isBefore(val[0].date, oldVal[0].date);
     });
@@ -20022,24 +20023,24 @@ const VDatePickerMonth = genericComponent()({
         model.value = [value];
       }
     }
-    return () => __mf_32("div", {
+    return () => __mf_33("div", {
       "class": "v-date-picker-month"
-    }, [props.showWeek && __mf_32("div", {
+    }, [props.showWeek && __mf_33("div", {
       "key": "weeks",
       "class": "v-date-picker-month__weeks"
-    }, [!props.hideWeekdays && __mf_32("div", {
+    }, [!props.hideWeekdays && __mf_33("div", {
       "key": "hide-week-days",
       "class": "v-date-picker-month__day"
-    }, [__mf_31("\xA0")]), weekNumbers.value.map(week => __mf_32("div", {
+    }, [__mf_32("\xA0")]), weekNumbers.value.map(week => __mf_33("div", {
       "class": ['v-date-picker-month__day', 'v-date-picker-month__day--adjacent']
-    }, [week]))]), __mf_32(MaybeTransition, {
+    }, [week]))]), __mf_33(MaybeTransition, {
       "name": transition.value
     }, {
-      default: () => [__mf_32("div", {
+      default: () => [__mf_33("div", {
         "ref": daysRef,
         "key": daysInMonth.value[0].date?.toString(),
         "class": "v-date-picker-month__days"
-      }, [!props.hideWeekdays && adapter.getWeekdays(props.firstDayOfWeek).map(weekDay => __mf_32("div", {
+      }, [!props.hideWeekdays && adapter.getWeekdays(props.firstDayOfWeek).map(weekDay => __mf_33("div", {
         "class": ['v-date-picker-month__day', 'v-date-picker-month__weekday']
       }, [weekDay])), daysInMonth.value.map((item, i) => {
         const slotProps = {
@@ -20052,7 +20053,7 @@ const VDatePickerMonth = genericComponent()({
         if (atMax.value && !item.isSelected) {
           item.isDisabled = true;
         }
-        return __mf_32("div", {
+        return __mf_33("div", {
           "class": ['v-date-picker-month__day', {
             'v-date-picker-month__day--adjacent': item.isAdjacent,
             'v-date-picker-month__day--hide-adjacent': item.isHidden,
@@ -20061,7 +20062,7 @@ const VDatePickerMonth = genericComponent()({
             'v-date-picker-month__day--week-start': item.isWeekStart
           }],
           "data-v-date": !item.isDisabled ? item.isoDate : undefined
-        }, [(props.showAdjacentMonths || !item.isAdjacent) && __mf_32(VDefaultsProvider, {
+        }, [(props.showAdjacentMonths || !item.isAdjacent) && __mf_33(VDefaultsProvider, {
           "defaults": {
             VBtn: {
               class: 'v-date-picker-month__day-btn',
@@ -20075,7 +20076,7 @@ const VDatePickerMonth = genericComponent()({
             }
           }
         }, {
-          default: () => [slots.day?.(slotProps) ?? __mf_32(VBtn, slotProps.props, null)]
+          default: () => [slots.day?.(slotProps) ?? __mf_33(VBtn, slotProps.props, null)]
         })]);
       })])]
     })]);
@@ -20119,15 +20120,15 @@ const VDatePickerMonths = genericComponent()({
         };
       });
     });
-    __mf_56(() => {
+    __mf_57(() => {
       model.value = model.value ?? adapter.getMonth(adapter.date());
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": "v-date-picker-months",
       "style": {
         height: convertToUnit(props.height)
       }
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": "v-date-picker-months__content"
     }, [months.value.map((month, i) => {
       const btnProps = {
@@ -20150,7 +20151,7 @@ const VDatePickerMonths = genericComponent()({
         month,
         i,
         props: btnProps
-      }) ?? __mf_32(VBtn, __mf_38({
+      }) ?? __mf_33(VBtn, __mf_39({
         "key": "month"
       }, btnProps), null);
     })])]));
@@ -20200,22 +20201,22 @@ const VDatePickerYears = genericComponent()({
         };
       });
     });
-    __mf_56(() => {
+    __mf_57(() => {
       model.value = model.value ?? adapter.getYear(adapter.date());
     });
     const yearRef = templateRef();
-    __mf_45(async () => {
-      await __mf_39();
+    __mf_46(async () => {
+      await __mf_40();
       yearRef.el?.scrollIntoView({
         block: 'center'
       });
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": "v-date-picker-years",
       "style": {
         height: convertToUnit(props.height)
       }
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": "v-date-picker-years__content"
     }, [years.value.map((year, i) => {
       const btnProps = {
@@ -20237,7 +20238,7 @@ const VDatePickerYears = genericComponent()({
         year,
         i,
         props: btnProps
-      }) ?? __mf_32(VBtn, __mf_38({
+      }) ?? __mf_33(VBtn, __mf_39({
         "key": "month"
       }, btnProps), null);
     })])]));
@@ -20269,7 +20270,7 @@ const VPicker = genericComponent()({
     useRender(() => {
       const sheetProps = VSheet.filterProps(props);
       const hasTitle = !!(props.title || slots.title);
-      return __mf_32(VSheet, __mf_38(sheetProps, {
+      return __mf_33(VSheet, __mf_39(sheetProps, {
         "color": props.bgColor,
         "class": ['v-picker', {
           'v-picker--landscape': props.landscape,
@@ -20277,19 +20278,19 @@ const VPicker = genericComponent()({
         }, props.class],
         "style": props.style
       }), {
-        default: () => [!props.hideHeader && __mf_32("div", {
+        default: () => [!props.hideHeader && __mf_33("div", {
           "key": "header",
           "class": [backgroundColorClasses.value],
           "style": [backgroundColorStyles.value]
-        }, [hasTitle && __mf_32(VPickerTitle, {
+        }, [hasTitle && __mf_33(VPickerTitle, {
           "key": "picker-title"
         }, {
           default: () => [slots.title?.() ?? props.title]
-        }), slots.header && __mf_32("div", {
+        }), slots.header && __mf_33("div", {
           "class": "v-picker__header"
-        }, [slots.header()])]), __mf_32("div", {
+        }, [slots.header()])]), __mf_33("div", {
           "class": "v-picker__body"
-        }, [slots.default?.()]), slots.actions && __mf_32(VDefaultsProvider, {
+        }, [slots.default?.()]), slots.actions && __mf_33(VDefaultsProvider, {
           "defaults": {
             VBtn: {
               slim: true,
@@ -20297,7 +20298,7 @@ const VPicker = genericComponent()({
             }
           }
         }, {
-          default: () => [__mf_32("div", {
+          default: () => [__mf_33("div", {
             "class": "v-picker__actions"
           }, [slots.actions()])]
         })]
@@ -20459,7 +20460,7 @@ const VDatePicker = genericComponent()({
       if (viewMode.value === 'year') onClickYear();
       emit('update:year', value);
     }
-    __mf_55(model, (val, oldVal) => {
+    __mf_56(model, (val, oldVal) => {
       const arrBefore = wrapInArray(oldVal);
       const arrAfter = wrapInArray(val);
       if (!arrAfter.length) return;
@@ -20488,16 +20489,16 @@ const VDatePicker = genericComponent()({
         header: header.value,
         transition: headerTransition.value
       };
-      return __mf_32(VPicker, __mf_38(pickerProps, {
+      return __mf_33(VPicker, __mf_39(pickerProps, {
         "class": ['v-date-picker', `v-date-picker--${viewMode.value}`, {
           'v-date-picker--show-week': props.showWeek
         }, props.class],
         "style": props.style
       }), {
-        title: () => slots.title?.() ?? __mf_32("div", {
+        title: () => slots.title?.() ?? __mf_33("div", {
           "class": "v-date-picker__title"
         }, [t(props.title)]),
-        header: () => slots.header ? __mf_32(VDefaultsProvider, {
+        header: () => slots.header ? __mf_33(VDefaultsProvider, {
           "defaults": {
             VDatePickerHeader: {
               ...headerProps
@@ -20505,7 +20506,7 @@ const VDatePicker = genericComponent()({
           }
         }, {
           default: () => [slots.header?.(headerProps)]
-        }) : __mf_32(VDatePickerHeader, __mf_38({
+        }) : __mf_33(VDatePickerHeader, __mf_39({
           "key": "header"
         }, datePickerHeaderProps, headerProps, {
           "onClick": viewMode.value !== 'month' ? onClickDate : undefined
@@ -20513,17 +20514,17 @@ const VDatePicker = genericComponent()({
           ...slots,
           default: undefined
         }),
-        default: () => __mf_32(__mf_23, null, [__mf_32(VDatePickerControls, __mf_38(datePickerControlsProps, {
+        default: () => __mf_33(__mf_23, null, [__mf_33(VDatePickerControls, __mf_39(datePickerControlsProps, {
           "disabled": disabled.value,
           "text": text.value,
           "onClick:next": onClickNext,
           "onClick:prev": onClickPrev,
           "onClick:month": onClickMonth,
           "onClick:year": onClickYear
-        }), null), __mf_32(VFadeTransition, {
+        }), null), __mf_33(VFadeTransition, {
           "hideOnLeave": true
         }, {
-          default: () => [viewMode.value === 'months' ? __mf_32(VDatePickerMonths, __mf_38({
+          default: () => [viewMode.value === 'months' ? __mf_33(VDatePickerMonths, __mf_39({
             "key": "date-picker-months"
           }, datePickerMonthsProps, {
             "modelValue": month.value,
@@ -20531,14 +20532,14 @@ const VDatePicker = genericComponent()({
             "min": minDate.value,
             "max": maxDate.value,
             "year": year.value
-          }), null) : viewMode.value === 'year' ? __mf_32(VDatePickerYears, __mf_38({
+          }), null) : viewMode.value === 'year' ? __mf_33(VDatePickerYears, __mf_39({
             "key": "date-picker-years"
           }, datePickerYearsProps, {
             "modelValue": year.value,
             "onUpdate:modelValue": [$event => year.value = $event, onUpdateYear],
             "min": minDate.value,
             "max": maxDate.value
-          }), null) : __mf_32(VDatePickerMonth, __mf_38({
+          }), null) : __mf_33(VDatePickerMonth, __mf_39({
             "key": "date-picker-month"
           }, datePickerMonthProps, {
             "modelValue": model.value,
@@ -20619,24 +20620,24 @@ const VEmptyState = genericComponent()({
       const hasText = !!(slots.text || props.text);
       const hasMedia = !!(slots.media || props.image || props.icon);
       const size = props.size || (props.image ? 200 : 96);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": ['v-empty-state', {
           [`v-empty-state--${props.justify}`]: true
         }, themeClasses.value, backgroundColorClasses.value, displayClasses.value, props.class],
         "style": [backgroundColorStyles.value, dimensionStyles.value, props.style]
-      }, [hasMedia && __mf_32("div", {
+      }, [hasMedia && __mf_33("div", {
         "key": "media",
         "class": "v-empty-state__media"
-      }, [!slots.media ? __mf_32(__mf_23, null, [props.image ? __mf_32(VImg, {
+      }, [!slots.media ? __mf_33(__mf_23, null, [props.image ? __mf_33(VImg, {
         "key": "image",
         "src": props.image,
         "height": size
-      }, null) : props.icon ? __mf_32(VIcon, {
+      }, null) : props.icon ? __mf_33(VIcon, {
         "key": "icon",
         "color": props.color,
         "size": size,
         "icon": props.icon
-      }, null) : undefined]) : __mf_32(VDefaultsProvider, {
+      }, null) : undefined]) : __mf_33(VDefaultsProvider, {
         "key": "media-defaults",
         "defaults": {
           VImg: {
@@ -20650,25 +20651,25 @@ const VEmptyState = genericComponent()({
         }
       }, {
         default: () => [slots.media()]
-      })]), hasHeadline && __mf_32("div", {
+      })]), hasHeadline && __mf_33("div", {
         "key": "headline",
         "class": "v-empty-state__headline"
-      }, [slots.headline?.() ?? props.headline]), hasTitle && __mf_32("div", {
+      }, [slots.headline?.() ?? props.headline]), hasTitle && __mf_33("div", {
         "key": "title",
         "class": "v-empty-state__title"
-      }, [slots.title?.() ?? props.title]), hasText && __mf_32("div", {
+      }, [slots.title?.() ?? props.title]), hasText && __mf_33("div", {
         "key": "text",
         "class": "v-empty-state__text",
         "style": {
           maxWidth: convertToUnit(props.textWidth)
         }
-      }, [slots.text?.() ?? props.text]), slots.default && __mf_32("div", {
+      }, [slots.text?.() ?? props.text]), slots.default && __mf_33("div", {
         "key": "content",
         "class": "v-empty-state__content"
-      }, [slots.default()]), hasActions && __mf_32("div", {
+      }, [slots.default()]), hasActions && __mf_33("div", {
         "key": "actions",
         "class": "v-empty-state__actions"
-      }, [__mf_32(VDefaultsProvider, {
+      }, [__mf_33(VDefaultsProvider, {
         "defaults": {
           VBtn: {
             class: 'v-empty-state__action-btn',
@@ -20681,7 +20682,7 @@ const VEmptyState = genericComponent()({
           props: {
             onClick: onClickAction
           }
-        }) ?? __mf_32(VBtn, {
+        }) ?? __mf_33(VBtn, {
           "onClick": onClickAction
         }, null)]
       })])]);
@@ -20705,19 +20706,19 @@ const VExpansionPanelText = genericComponent()({
     let {
       slots
     } = _ref;
-    const expansionPanel = __mf_36(VExpansionPanelSymbol);
+    const expansionPanel = __mf_37(VExpansionPanelSymbol);
     if (!expansionPanel) throw new Error('[Vuetify] v-expansion-panel-text needs to be placed inside v-expansion-panel');
     const {
       hasContent,
       onAfterLeave
     } = useLazy(props, expansionPanel.isSelected);
-    useRender(() => __mf_32(VExpandTransition, {
+    useRender(() => __mf_33(VExpandTransition, {
       "onAfterLeave": onAfterLeave
     }, {
-      default: () => [__mf_58(__mf_32("div", {
+      default: () => [__mf_59(__mf_33("div", {
         "class": ['v-expansion-panel-text', props.class],
         "style": props.style
-      }, [slots.default && hasContent.value && __mf_32("div", {
+      }, [slots.default && hasContent.value && __mf_33("div", {
         "class": "v-expansion-panel-text__wrapper"
       }, [slots.default?.()])]), [[__mf_5, expansionPanel.isSelected.value]])]
     }));
@@ -20756,7 +20757,7 @@ const VExpansionPanelTitle = genericComponent()({
     let {
       slots
     } = _ref;
-    const expansionPanel = __mf_36(VExpansionPanelSymbol);
+    const expansionPanel = __mf_37(VExpansionPanelSymbol);
     if (!expansionPanel) throw new Error('[Vuetify] v-expansion-panel-title needs to be placed inside v-expansion-panel');
     const {
       backgroundColorClasses,
@@ -20773,7 +20774,7 @@ const VExpansionPanelTitle = genericComponent()({
       readonly: props.readonly
     }));
     const icon = __mf_27(() => expansionPanel.isSelected.value ? props.collapseIcon : props.expandIcon);
-    useRender(() => __mf_58(__mf_32("button", {
+    useRender(() => __mf_59(__mf_33("button", {
       "class": ['v-expansion-panel-title', {
         'v-expansion-panel-title--active': expansionPanel.isSelected.value,
         'v-expansion-panel-title--focusable': props.focusable,
@@ -20785,19 +20786,19 @@ const VExpansionPanelTitle = genericComponent()({
       "disabled": expansionPanel.disabled.value,
       "aria-expanded": expansionPanel.isSelected.value,
       "onClick": !props.readonly ? expansionPanel.toggle : undefined
-    }, [__mf_32("span", {
+    }, [__mf_33("span", {
       "class": "v-expansion-panel-title__overlay"
-    }, null), slots.default?.(slotProps.value), !props.hideActions && __mf_32(VDefaultsProvider, {
+    }, null), slots.default?.(slotProps.value), !props.hideActions && __mf_33(VDefaultsProvider, {
       "defaults": {
         VIcon: {
           icon: icon.value
         }
       }
     }, {
-      default: () => [__mf_32("span", {
+      default: () => [__mf_33("span", {
         "class": "v-expansion-panel-title__icon"
-      }, [slots.actions?.(slotProps.value) ?? __mf_32(VIcon, null, null)])]
-    })]), [[__mf_52("ripple"), props.ripple]]));
+      }, [slots.actions?.(slotProps.value) ?? __mf_33(VIcon, null, null)])]
+    })]), [[__mf_53("ripple"), props.ripple]]));
     return {};
   }
 });
@@ -20847,13 +20848,13 @@ const VExpansionPanel = genericComponent()({
       const index = groupItem.group.items.value.findIndex(item => item.id === groupItem.id);
       return !groupItem.isSelected.value && selectedIndices.value.some(selectedIndex => selectedIndex - index === -1);
     });
-    __mf_49(VExpansionPanelSymbol, groupItem);
+    __mf_50(VExpansionPanelSymbol, groupItem);
     useRender(() => {
       const hasText = !!(slots.text || props.text);
       const hasTitle = !!(slots.title || props.title);
       const expansionPanelTitleProps = VExpansionPanelTitle.filterProps(props);
       const expansionPanelTextProps = VExpansionPanelText.filterProps(props);
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-expansion-panel', {
           'v-expansion-panel--active': groupItem.isSelected.value,
           'v-expansion-panel--before-active': isBeforeSelected.value,
@@ -20862,9 +20863,9 @@ const VExpansionPanel = genericComponent()({
         }, roundedClasses.value, backgroundColorClasses.value, props.class],
         "style": [backgroundColorStyles.value, props.style]
       }, {
-        default: () => [__mf_32("div", {
+        default: () => [__mf_33("div", {
           "class": ['v-expansion-panel__shadow', ...elevationClasses.value]
-        }, null), __mf_32(VDefaultsProvider, {
+        }, null), __mf_33(VDefaultsProvider, {
           "defaults": {
             VExpansionPanelTitle: {
               ...expansionPanelTitleProps
@@ -20874,11 +20875,11 @@ const VExpansionPanel = genericComponent()({
             }
           }
         }, {
-          default: () => [hasTitle && __mf_32(VExpansionPanelTitle, {
+          default: () => [hasTitle && __mf_33(VExpansionPanelTitle, {
             "key": "title"
           }, {
             default: () => [slots.title ? slots.title() : props.title]
-          }), hasText && __mf_32(VExpansionPanelText, {
+          }), hasText && __mf_33(VExpansionPanelText, {
             "key": "text"
           }, {
             default: () => [slots.text ? slots.text() : props.text]
@@ -20940,7 +20941,7 @@ const VExpansionPanels = genericComponent()({
         static: __mf_16(props, 'static')
       }
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-expansion-panels', {
         'v-expansion-panels--flat': props.flat,
         'v-expansion-panels--tile': props.tile
@@ -21016,14 +21017,14 @@ const VFab = genericComponent()({
         active: __mf_27(() => props.app && model.value),
         absolute: __mf_16(props, 'absolute')
       });
-      __mf_56(() => {
+      __mf_57(() => {
         layoutItemStyles.value = layout.layoutItemStyles.value;
       });
     });
     const vFabRef = __mf_13();
     useRender(() => {
       const btnProps = VBtn.filterProps(props);
-      return __mf_32("div", {
+      return __mf_33("div", {
         "ref": vFabRef,
         "class": ['v-fab', {
           'v-fab--absolute': props.absolute,
@@ -21039,13 +21040,13 @@ const VFab = genericComponent()({
           height: 'inherit',
           width: undefined
         }, props.style]
-      }, [__mf_32("div", {
+      }, [__mf_33("div", {
         "class": "v-fab__container"
-      }, [__mf_32(MaybeTransition, {
+      }, [__mf_33(MaybeTransition, {
         "appear": props.appear,
         "transition": props.transition
       }, {
-        default: () => [__mf_58(__mf_32(VBtn, __mf_38({
+        default: () => [__mf_59(__mf_33(VBtn, __mf_39({
           "ref": resizeRef
         }, btnProps, {
           "active": undefined,
@@ -21159,12 +21160,12 @@ const VFileInput = genericComponent()({
     function onClear(e) {
       e.stopPropagation();
       onFocus();
-      __mf_39(() => {
+      __mf_40(() => {
         model.value = [];
         callEvent(props['onClick:clear'], e);
       });
     }
-    __mf_55(model, newValue => {
+    __mf_56(model, newValue => {
       const hasModelReset = !Array.isArray(newValue) || !newValue.length;
       if (hasModelReset && inputRef.value) {
         inputRef.value.value = '';
@@ -21179,7 +21180,7 @@ const VFileInput = genericComponent()({
         ...inputProps
       } = VInput.filterProps(props);
       const fieldProps = filterFieldProps(props);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "ref": vInputRef,
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
@@ -21203,7 +21204,7 @@ const VFileInput = genericComponent()({
             isReadonly,
             isValid
           } = _ref3;
-          return __mf_32(VField, __mf_38({
+          return __mf_33(VField, __mf_39({
             "ref": vFieldRef,
             "prepend-icon": props.prependIcon,
             "onMousedown": onControlMousedown,
@@ -21227,7 +21228,7 @@ const VFileInput = genericComponent()({
                   ...slotProps
                 }
               } = _ref4;
-              return __mf_32(__mf_23, null, [__mf_32("input", __mf_38({
+              return __mf_33(__mf_23, null, [__mf_33("input", __mf_39({
                 "ref": inputRef,
                 "type": "file",
                 "readonly": isReadonly.value,
@@ -21246,13 +21247,13 @@ const VFileInput = genericComponent()({
                 },
                 "onFocus": onFocus,
                 "onBlur": blur
-              }, slotProps, inputAttrs), null), __mf_32("div", {
+              }, slotProps, inputAttrs), null), __mf_33("div", {
                 "class": fieldClass
               }, [!!model.value?.length && !props.hideInput && (slots.selection ? slots.selection({
                 fileNames: fileNames.value,
                 totalBytes: totalBytes.value,
                 totalBytesReadable: totalBytesReadable.value
-              }) : props.chips ? fileNames.value.map(text => __mf_32(VChip, {
+              }) : props.chips ? fileNames.value.map(text => __mf_33(VChip, {
                 "key": text,
                 "size": "small",
                 "text": text
@@ -21260,7 +21261,7 @@ const VFileInput = genericComponent()({
             }
           });
         },
-        details: hasDetails ? slotProps => __mf_32(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_32(__mf_23, null, [__mf_32("span", null, null), __mf_32(VCounter, {
+        details: hasDetails ? slotProps => __mf_33(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_33(__mf_23, null, [__mf_33("span", null, null), __mf_33(VCounter, {
           "active": !!model.value?.length,
           "value": counterValue.value,
           "disabled": props.disabled
@@ -21330,11 +21331,11 @@ const VFooter = genericComponent()({
         active: __mf_27(() => props.app),
         absolute: __mf_16(props, 'absolute')
       });
-      __mf_56(() => {
+      __mf_57(() => {
         layoutItemStyles.value = layout.layoutItemStyles.value;
       });
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "ref": resizeRef,
       "class": ['v-footer', themeClasses.value, backgroundColorClasses.value, borderClasses.value, elevationClasses.value, roundedClasses.value, props.class],
       "style": [backgroundColorStyles.value, props.app ? layoutItemStyles.value : {
@@ -21386,7 +21387,7 @@ const VForm = genericComponent()({
       }
       e.preventDefault();
     }
-    useRender(() => __mf_32("form", {
+    useRender(() => __mf_33("form", {
       "ref": formRef,
       "class": ['v-form', props.class],
       "style": props.style,
@@ -21481,16 +21482,16 @@ const VInfiniteScrollIntersect = defineComponent({
       intersectionRef,
       isIntersecting
     } = useIntersectionObserver();
-    __mf_55(isIntersecting, async val => {
+    __mf_56(isIntersecting, async val => {
       emit('intersect', props.side, val);
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": "v-infinite-scroll-intersect",
       "style": {
         '--v-infinite-margin-size': props.rootMargin
       },
       "ref": intersectionRef
-    }, [__mf_31("\xA0")]));
+    }, [__mf_32("\xA0")]));
     return {};
   }
 });
@@ -21530,7 +21531,7 @@ const VInfiniteScroll = genericComponent()({
       const property = props.direction === 'vertical' ? 'clientHeight' : 'clientWidth';
       return rootEl.value[property];
     }
-    __mf_45(() => {
+    __mf_46(() => {
       if (!rootEl.value) return;
       if (props.side === 'start') {
         setScrollAmount(getScrollSize());
@@ -21563,13 +21564,13 @@ const VInfiniteScroll = genericComponent()({
       setStatus(side, 'loading');
       function done(status) {
         setStatus(side, status);
-        __mf_39(() => {
+        __mf_40(() => {
           if (status === 'empty' || status === 'error') return;
           if (status === 'ok' && side === 'start') {
             setScrollAmount(getScrollSize() - previousScrollSize + getScrollAmount());
           }
           if (props.mode !== 'manual') {
-            __mf_39(() => {
+            __mf_40(() => {
               window.requestAnimationFrame(() => {
                 window.requestAnimationFrame(() => {
                   window.requestAnimationFrame(() => {
@@ -21600,15 +21601,15 @@ const VInfiniteScroll = genericComponent()({
         }
       };
       if (status === 'error') return slots.error?.(slotProps);
-      if (status === 'empty') return slots.empty?.(slotProps) ?? __mf_32("div", null, [t(props.emptyText)]);
+      if (status === 'empty') return slots.empty?.(slotProps) ?? __mf_33("div", null, [t(props.emptyText)]);
       if (props.mode === 'manual') {
         if (status === 'loading') {
-          return slots.loading?.(slotProps) ?? __mf_32(VProgressCircular, {
+          return slots.loading?.(slotProps) ?? __mf_33(VProgressCircular, {
             "indeterminate": true,
             "color": props.color
           }, null);
         }
-        return slots['load-more']?.(slotProps) ?? __mf_32(VBtn, {
+        return slots['load-more']?.(slotProps) ?? __mf_33(VBtn, {
           "variant": "outlined",
           "color": props.color,
           "onClick": onClick
@@ -21616,7 +21617,7 @@ const VInfiniteScroll = genericComponent()({
           default: () => [t(props.loadMoreText)]
         });
       }
-      return slots.loading?.(slotProps) ?? __mf_32(VProgressCircular, {
+      return slots.loading?.(slotProps) ?? __mf_33(VProgressCircular, {
         "indeterminate": true,
         "color": props.color
       }, null);
@@ -21629,7 +21630,7 @@ const VInfiniteScroll = genericComponent()({
       const hasStartIntersect = props.side === 'start' || props.side === 'both';
       const hasEndIntersect = props.side === 'end' || props.side === 'both';
       const intersectMode = props.mode === 'intersect';
-      return __mf_32(Tag, {
+      return __mf_33(Tag, {
         "ref": rootEl,
         "class": ['v-infinite-scroll', `v-infinite-scroll--${props.direction}`, {
           'v-infinite-scroll--start': hasStartIntersect,
@@ -21637,19 +21638,19 @@ const VInfiniteScroll = genericComponent()({
         }],
         "style": dimensionStyles.value
       }, {
-        default: () => [__mf_32("div", {
+        default: () => [__mf_33("div", {
           "class": "v-infinite-scroll__side"
-        }, [renderSide('start', startStatus.value)]), hasStartIntersect && intersectMode && __mf_32(VInfiniteScrollIntersect, {
+        }, [renderSide('start', startStatus.value)]), hasStartIntersect && intersectMode && __mf_33(VInfiniteScrollIntersect, {
           "key": "start",
           "side": "start",
           "onIntersect": handleIntersect,
           "rootMargin": margin.value
-        }, null), slots.default?.(), hasEndIntersect && intersectMode && __mf_32(VInfiniteScrollIntersect, {
+        }, null), slots.default?.(), hasEndIntersect && intersectMode && __mf_33(VInfiniteScrollIntersect, {
           "key": "end",
           "side": "end",
           "onIntersect": handleIntersect,
           "rootMargin": margin.value
-        }, null), __mf_32("div", {
+        }, null), __mf_33("div", {
           "class": "v-infinite-scroll__side"
         }, [renderSide('end', endStatus.value)])]
       });
@@ -21686,7 +21687,7 @@ const VItemGroup = genericComponent()({
       prev,
       selected
     } = useGroup(props, VItemGroupSymbol);
-    return () => __mf_32(props.tag, {
+    return () => __mf_33(props.tag, {
       "class": ['v-item-group', themeClasses.value, props.class],
       "style": props.style
     }, {
@@ -21756,7 +21757,7 @@ const VLayout = genericComponent()({
     const {
       dimensionStyles
     } = useDimension(props);
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "ref": layoutRef,
       "class": [layoutClasses.value, props.class],
       "style": [dimensionStyles.value, layoutStyles.value, props.style]
@@ -21799,7 +21800,7 @@ const VLayoutItem = genericComponent()({
       active: __mf_16(props, 'modelValue'),
       absolute: __mf_16(props, 'absolute')
     });
-    return () => __mf_32("div", {
+    return () => __mf_33("div", {
       "class": ['v-layout-item', props.class],
       "style": [layoutItemStyles.value, props.style]
     }, [slots.default?.()]);
@@ -21846,17 +21847,17 @@ const VLazy = genericComponent()({
       if (isActive.value) return;
       isActive.value = isIntersecting;
     }
-    useRender(() => __mf_58(__mf_32(props.tag, {
+    useRender(() => __mf_59(__mf_33(props.tag, {
       "class": ['v-lazy', props.class],
       "style": [dimensionStyles.value, props.style]
     }, {
-      default: () => [isActive.value && __mf_32(MaybeTransition, {
+      default: () => [isActive.value && __mf_33(MaybeTransition, {
         "transition": props.transition,
         "appear": true
       }, {
         default: () => [slots.default?.()]
       })]
-    }), [[__mf_52("intersect"), {
+    }), [[__mf_53("intersect"), {
       handler: onIntersect,
       options: props.options
     }, null]]));
@@ -21884,7 +21885,7 @@ const VLocaleProvider = genericComponent()({
     const {
       rtlClasses
     } = provideLocale(props);
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-locale-provider', rtlClasses.value, props.class],
       "style": props.style
     }, [slots.default?.()]));
@@ -21916,13 +21917,13 @@ const VMain = genericComponent()({
     const {
       ssrBootStyles
     } = useSsrBoot();
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-main', {
         'v-main--scrollable': props.scrollable
       }, props.class],
       "style": [mainStyles.value, ssrBootStyles.value, dimensionStyles.value, props.style]
     }, {
-      default: () => [props.scrollable ? __mf_32("div", {
+      default: () => [props.scrollable ? __mf_33("div", {
         "class": "v-main__scroller"
       }, [slots.default?.()]) : slots.default?.()]
     }));
@@ -21951,8 +21952,8 @@ function useSticky(_ref) {
       top: layoutItemStyles.value.top
     }];
   });
-  __mf_45(() => {
-    __mf_55(isSticky, val => {
+  __mf_46(() => {
+    __mf_56(isSticky, val => {
       if (val) {
         window.addEventListener('scroll', onScroll, {
           passive: true
@@ -21964,7 +21965,7 @@ function useSticky(_ref) {
       immediate: true
     });
   });
-  __mf_42(() => {
+  __mf_43(() => {
     window.removeEventListener('scroll', onScroll);
   });
   let lastScrollTop = 0;
@@ -22117,7 +22118,7 @@ function useTouch(_ref) {
     touchless,
     position
   } = _ref;
-  __mf_45(() => {
+  __mf_46(() => {
     window.addEventListener('touchstart', onTouchstart, {
       passive: true
     });
@@ -22128,7 +22129,7 @@ function useTouch(_ref) {
       passive: true
     });
   });
-  __mf_42(() => {
+  __mf_43(() => {
     window.removeEventListener('touchstart', onTouchstart);
     window.removeEventListener('touchmove', onTouchmove);
     window.removeEventListener('touchend', onTouchend);
@@ -22226,7 +22227,7 @@ function useTouch(_ref) {
   useToggleScope(isDragging, () => {
     const transform = el.value?.style.transform ?? null;
     const transition = el.value?.style.transition ?? null;
-    __mf_56(() => {
+    __mf_57(() => {
       el.value?.style.setProperty('transform', dragStyles.value?.transform || 'none');
       el.value?.style.setProperty('transition', dragStyles.value?.transition || null);
     });
@@ -22359,15 +22360,15 @@ const VNavigationDrawer = genericComponent()({
     const isTemporary = __mf_27(() => !props.permanent && (mobile.value || props.temporary));
     const isSticky = __mf_27(() => props.sticky && !isTemporary.value && location.value !== 'bottom');
     useToggleScope(() => props.expandOnHover && props.rail != null, () => {
-      __mf_55(isHovering, val => emit('update:rail', !val));
+      __mf_56(isHovering, val => emit('update:rail', !val));
     });
     useToggleScope(() => !props.disableResizeWatcher, () => {
-      __mf_55(isTemporary, val => !props.permanent && __mf_39(() => isActive.value = !val));
+      __mf_56(isTemporary, val => !props.permanent && __mf_40(() => isActive.value = !val));
     });
     useToggleScope(() => !props.disableRouteWatcher && !!router, () => {
-      __mf_55(router.currentRoute, () => isTemporary.value && (isActive.value = false));
+      __mf_56(router.currentRoute, () => isTemporary.value && (isActive.value = false));
     });
-    __mf_55(() => props.permanent, val => {
+    __mf_56(() => props.permanent, val => {
       if (val) isActive.value = true;
     });
     if (props.modelValue == null && !isTemporary.value) {
@@ -22429,7 +22430,7 @@ const VNavigationDrawer = genericComponent()({
     });
     useRender(() => {
       const hasImage = slots.image || props.image;
-      return __mf_32(__mf_23, null, [__mf_32(props.tag, __mf_38({
+      return __mf_33(__mf_23, null, [__mf_33(props.tag, __mf_39({
         "ref": rootEl,
         "onMouseenter": runOpenDelay,
         "onMouseleave": runCloseDelay,
@@ -22447,16 +22448,16 @@ const VNavigationDrawer = genericComponent()({
           height: 'auto'
         } : {}]
       }, scopeId, attrs), {
-        default: () => [hasImage && __mf_32("div", {
+        default: () => [hasImage && __mf_33("div", {
           "key": "image",
           "class": "v-navigation-drawer__img"
-        }, [!slots.image ? __mf_32(VImg, {
+        }, [!slots.image ? __mf_33(VImg, {
           "key": "image-img",
           "alt": "",
           "cover": true,
           "height": "inherit",
           "src": props.image
-        }, null) : __mf_32(VDefaultsProvider, {
+        }, null) : __mf_33(VDefaultsProvider, {
           "key": "image-defaults",
           "disabled": !props.image,
           "defaults": {
@@ -22467,17 +22468,17 @@ const VNavigationDrawer = genericComponent()({
               src: props.image
             }
           }
-        }, slots.image)]), slots.prepend && __mf_32("div", {
+        }, slots.image)]), slots.prepend && __mf_33("div", {
           "class": "v-navigation-drawer__prepend"
-        }, [slots.prepend?.()]), __mf_32("div", {
+        }, [slots.prepend?.()]), __mf_33("div", {
           "class": "v-navigation-drawer__content"
-        }, [slots.default?.()]), slots.append && __mf_32("div", {
+        }, [slots.default?.()]), slots.append && __mf_33("div", {
           "class": "v-navigation-drawer__append"
         }, [slots.append?.()])]
-      }), __mf_32(__mf_0$1, {
+      }), __mf_33(__mf_0$1, {
         "name": "fade-transition"
       }, {
-        default: () => [isTemporary.value && (isDragging.value || isActive.value) && !!props.scrim && __mf_32("div", __mf_38({
+        default: () => [isTemporary.value && (isDragging.value || isActive.value) && !!props.scrim && __mf_33("div", __mf_39({
           "class": ['v-navigation-drawer__scrim', scrimColor.backgroundColorClasses.value],
           "style": [scrimStyles.value, scrimColor.backgroundColorStyles.value],
           "onClick": () => {
@@ -22645,38 +22646,38 @@ const VOtpInput = genericComponent()({
     }, {
       scoped: true
     });
-    __mf_55(model, val => {
+    __mf_56(model, val => {
       if (val.length === length.value) emit('finish', val.join(''));
     }, {
       deep: true
     });
-    __mf_55(focusIndex, val => {
+    __mf_56(focusIndex, val => {
       if (val < 0) return;
-      __mf_39(() => {
+      __mf_40(() => {
         inputRef.value[val]?.select();
       });
     });
     useRender(() => {
       const [rootAttrs, inputAttrs] = filterInputAttrs(attrs);
-      return __mf_32("div", __mf_38({
+      return __mf_33("div", __mf_39({
         "class": ['v-otp-input', {
           'v-otp-input--divided': !!props.divider
         }, props.class],
         "style": [props.style]
-      }, rootAttrs), [__mf_32("div", {
+      }, rootAttrs), [__mf_33("div", {
         "ref": contentRef,
         "class": "v-otp-input__content",
         "style": [dimensionStyles.value]
-      }, [fields.value.map((_, i) => __mf_32(__mf_23, null, [props.divider && i !== 0 && __mf_32("span", {
+      }, [fields.value.map((_, i) => __mf_33(__mf_23, null, [props.divider && i !== 0 && __mf_33("span", {
         "class": "v-otp-input__divider"
-      }, [props.divider]), __mf_32(VField, {
+      }, [props.divider]), __mf_33(VField, {
         "focused": isFocused.value && props.focusAll || focusIndex.value === i,
         "key": i
       }, {
         ...slots,
         loader: undefined,
         default: () => {
-          return __mf_32("input", {
+          return __mf_33("input", {
             "ref": val => inputRef.value[i] = val,
             "aria-label": t(props.label, i + 1),
             "autofocus": i === 0 && props.autofocus,
@@ -22696,18 +22697,18 @@ const VOtpInput = genericComponent()({
             "onPaste": event => onPaste(i, event)
           }, null);
         }
-      })])), __mf_32("input", __mf_38({
+      })])), __mf_33("input", __mf_39({
         "class": "v-otp-input-input",
         "type": "hidden"
       }, inputAttrs, {
         "value": model.value.join('')
-      }), null), __mf_32(VOverlay, {
+      }), null), __mf_33(VOverlay, {
         "contained": true,
         "content-class": "v-otp-input__loader",
         "model-value": !!props.loading,
         "persistent": true
       }, {
-        default: () => [slots.loader?.() ?? __mf_32(VProgressCircular, {
+        default: () => [slots.loader?.() ?? __mf_33(VProgressCircular, {
           "color": typeof props.loading === 'boolean' ? undefined : props.loading,
           "indeterminate": true,
           "size": "24",
@@ -22757,11 +22758,11 @@ const VParallax = genericComponent()({
       height: displayHeight
     } = useDisplay();
     const root = __mf_13();
-    __mf_56(() => {
+    __mf_57(() => {
       intersectionRef.value = resizeRef.value = root.value?.$el;
     });
     let scrollParent;
-    __mf_55(isIntersecting, val => {
+    __mf_56(isIntersecting, val => {
       if (val) {
         scrollParent = getScrollParent(intersectionRef.value);
         scrollParent = scrollParent === document.scrollingElement ? document : scrollParent;
@@ -22773,11 +22774,11 @@ const VParallax = genericComponent()({
         scrollParent.removeEventListener('scroll', onScroll);
       }
     });
-    __mf_42(() => {
+    __mf_43(() => {
       scrollParent?.removeEventListener('scroll', onScroll);
     });
-    __mf_55(displayHeight, onScroll);
-    __mf_55(() => contentRect.value?.height, onScroll);
+    __mf_56(displayHeight, onScroll);
+    __mf_56(() => contentRect.value?.height, onScroll);
     const scale = __mf_27(() => {
       return 1 - clamp(+props.scale);
     });
@@ -22798,7 +22799,7 @@ const VParallax = genericComponent()({
         el.style.setProperty('transform', `translateY(${translate}px) scale(${sizeScale})`);
       });
     }
-    useRender(() => __mf_32(VImg, {
+    useRender(() => __mf_33(VImg, {
       "class": ['v-parallax', {
         'v-parallax--active': isIntersecting.value
       }, props.class],
@@ -22827,7 +22828,7 @@ const VRadio = genericComponent()({
     } = _ref;
     useRender(() => {
       const controlProps = VSelectionControl.filterProps(props);
-      return __mf_32(VSelectionControl, __mf_38(controlProps, {
+      return __mf_33(VSelectionControl, __mf_39(controlProps, {
         "class": ['v-radio', props.class],
         "style": props.style,
         "type": "radio"
@@ -22882,7 +22883,7 @@ const VRadioGroup = genericComponent()({
           for: id.value
         }
       }) : props.label;
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "class": ['v-radio-group', props.class],
         "style": props.style
       }, rootAttrs, inputProps, {
@@ -22898,11 +22899,11 @@ const VRadioGroup = genericComponent()({
             isDisabled,
             isReadonly
           } = _ref2;
-          return __mf_32(__mf_23, null, [label && __mf_32(VLabel, {
+          return __mf_33(__mf_23, null, [label && __mf_33(VLabel, {
             "id": id.value
           }, {
             default: () => [label]
-          }), __mf_32(VSelectionControlGroup, __mf_38(controlProps, {
+          }), __mf_33(VSelectionControlGroup, __mf_39(controlProps, {
             "id": id.value,
             "aria-describedby": messagesId.value,
             "defaultsTarget": "VRadio",
@@ -23021,7 +23022,7 @@ const VRangeSlider = genericComponent()({
     useRender(() => {
       const inputProps = VInput.filterProps(props);
       const hasPrepend = !!(props.label || slots.label || slots.prepend);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "class": ['v-slider', 'v-range-slider', {
           'v-slider--has-labels': !!slots['tick-label'] || hasLabels.value,
           'v-slider--focused': isFocused.value,
@@ -23034,7 +23035,7 @@ const VRangeSlider = genericComponent()({
         "focused": isFocused.value
       }), {
         ...slots,
-        prepend: hasPrepend ? slotProps => __mf_32(__mf_23, null, [slots.label?.(slotProps) ?? (props.label ? __mf_32(VLabel, {
+        prepend: hasPrepend ? slotProps => __mf_33(__mf_23, null, [slots.label?.(slotProps) ?? (props.label ? __mf_33(VLabel, {
           "class": "v-slider__label",
           "text": props.label
         }, null) : undefined), slots.prepend?.(slotProps)]) : undefined,
@@ -23043,31 +23044,31 @@ const VRangeSlider = genericComponent()({
             id,
             messagesId
           } = _ref4;
-          return __mf_32("div", {
+          return __mf_33("div", {
             "class": "v-slider__container",
             "onMousedown": !readonly.value ? onSliderMousedown : undefined,
             "onTouchstartPassive": !readonly.value ? onSliderTouchstart : undefined
-          }, [__mf_32("input", {
+          }, [__mf_33("input", {
             "id": `${id.value}_start`,
             "name": props.name || id.value,
             "disabled": !!props.disabled,
             "readonly": !!props.readonly,
             "tabindex": "-1",
             "value": model.value[0]
-          }, null), __mf_32("input", {
+          }, null), __mf_33("input", {
             "id": `${id.value}_stop`,
             "name": props.name || id.value,
             "disabled": !!props.disabled,
             "readonly": !!props.readonly,
             "tabindex": "-1",
             "value": model.value[1]
-          }, null), __mf_32(VSliderTrack, {
+          }, null), __mf_33(VSliderTrack, {
             "ref": trackContainerRef,
             "start": trackStart.value,
             "stop": trackStop.value
           }, {
             'tick-label': slots['tick-label']
-          }), __mf_32(VSliderThumb, {
+          }), __mf_33(VSliderThumb, {
             "ref": startThumbRef,
             "aria-describedby": messagesId.value,
             "focused": isFocused && activeThumbRef.value === startThumbRef.value?.$el,
@@ -23096,7 +23097,7 @@ const VRangeSlider = genericComponent()({
             "ripple": props.ripple
           }, {
             'thumb-label': slots['thumb-label']
-          }), __mf_32(VSliderThumb, {
+          }), __mf_33(VSliderThumb, {
             "ref": stopThumbRef,
             "aria-describedby": messagesId.value,
             "focused": isFocused && activeThumbRef.value === stopThumbRef.value?.$el,
@@ -23250,7 +23251,7 @@ const VRating = genericComponent()({
         size: props.size,
         variant: 'plain'
       };
-      return __mf_32(__mf_23, null, [__mf_32("label", {
+      return __mf_33(__mf_23, null, [__mf_33("label", {
         "for": id,
         "class": {
           'v-rating__item--half': props.halfIncrements && value % 1 > 0,
@@ -23259,7 +23260,7 @@ const VRating = genericComponent()({
         "onMouseenter": onMouseenter,
         "onMouseleave": onMouseleave,
         "onClick": onClick
-      }, [__mf_32("span", {
+      }, [__mf_33("span", {
         "class": "v-rating__hidden"
       }, [t(props.itemAriaLabel, value, props.length)]), !showStar ? undefined : slots.item ? slots.item({
         ...itemState.value[index],
@@ -23267,9 +23268,9 @@ const VRating = genericComponent()({
         value,
         index,
         rating: normalizedValue.value
-      }) : __mf_32(VBtn, __mf_38({
+      }) : __mf_33(VBtn, __mf_39({
         "aria-label": t(props.itemAriaLabel, value, props.length)
-      }, btnProps), null)]), __mf_32("input", {
+      }, btnProps), null)]), __mf_33("input", {
         "class": "v-rating__hidden",
         "name": name.value,
         "id": id,
@@ -23283,37 +23284,37 @@ const VRating = genericComponent()({
     }
     function createLabel(labelProps) {
       if (slots['item-label']) return slots['item-label'](labelProps);
-      if (labelProps.label) return __mf_32("span", null, [labelProps.label]);
-      return __mf_32("span", null, [__mf_31("\xA0")]);
+      if (labelProps.label) return __mf_33("span", null, [labelProps.label]);
+      return __mf_33("span", null, [__mf_32("\xA0")]);
     }
     useRender(() => {
       const hasLabels = !!props.itemLabels?.length || slots['item-label'];
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-rating', {
           'v-rating--hover': props.hover,
           'v-rating--readonly': props.readonly
         }, themeClasses.value, props.class],
         "style": props.style
       }, {
-        default: () => [__mf_32(VRatingItem, {
+        default: () => [__mf_33(VRatingItem, {
           "value": 0,
           "index": -1,
           "showStar": false
-        }, null), range.value.map((value, i) => __mf_32("div", {
+        }, null), range.value.map((value, i) => __mf_33("div", {
           "class": "v-rating__wrapper"
         }, [hasLabels && props.itemLabelPosition === 'top' ? createLabel({
           value,
           index: i,
           label: props.itemLabels?.[i]
-        }) : undefined, __mf_32("div", {
+        }) : undefined, __mf_33("div", {
           "class": "v-rating__item"
-        }, [props.halfIncrements ? __mf_32(__mf_23, null, [__mf_32(VRatingItem, {
+        }, [props.halfIncrements ? __mf_33(__mf_23, null, [__mf_33(VRatingItem, {
           "value": value - 0.5,
           "index": i * 2
-        }, null), __mf_32(VRatingItem, {
+        }, null), __mf_33(VRatingItem, {
           "value": value,
           "index": i * 2 + 1
-        }, null)]) : __mf_32(VRatingItem, {
+        }, null)]) : __mf_33(VRatingItem, {
           "value": value,
           "index": i
         }, null)]), hasLabels && props.itemLabelPosition === 'bottom' ? createLabel({
@@ -23362,7 +23363,7 @@ const rootTypes = {
 };
 function genBone(type) {
   let children = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
-  return __mf_32("div", {
+  return __mf_33("div", {
     "class": ['v-skeleton-loader__bone', `v-skeleton-loader__${type}`]
   }, [children]);
 }
@@ -23449,7 +23450,7 @@ const VSkeletonLoader = genericComponent()({
         ariaLabel: t(props.loadingText),
         role: 'alert'
       };
-      return __mf_32("div", __mf_38({
+      return __mf_33("div", __mf_39({
         "class": ['v-skeleton-loader', {
           'v-skeleton-loader--boilerplate': props.boilerplate
         }, themeClasses.value, backgroundColorClasses.value, elevationClasses.value],
@@ -23489,7 +23490,7 @@ function useCountdown(milliseconds) {
   }
   function reset() {
     clear();
-    __mf_39(() => time.value = milliseconds());
+    __mf_40(() => time.value = milliseconds());
   }
   function start(el) {
     const style = el ? getComputedStyle(el) : {
@@ -23567,16 +23568,16 @@ const VSnackbar = genericComponent()({
     const isHovering = __mf_14(false);
     const startY = __mf_14(0);
     const mainStyles = __mf_13();
-    const hasLayout = __mf_36(VuetifyLayoutKey, undefined);
+    const hasLayout = __mf_37(VuetifyLayoutKey, undefined);
     useToggleScope(() => !!hasLayout, () => {
       const layout = useLayout();
-      __mf_56(() => {
+      __mf_57(() => {
         mainStyles.value = layout.mainStyles.value;
       });
     });
-    __mf_55(isActive, startTimeout);
-    __mf_55(() => props.timeout, startTimeout);
-    __mf_45(() => {
+    __mf_56(isActive, startTimeout);
+    __mf_56(() => props.timeout, startTimeout);
+    __mf_46(() => {
       if (isActive.value) startTimeout();
     });
     let activeTimeout = -1;
@@ -23623,7 +23624,7 @@ const VSnackbar = genericComponent()({
     useRender(() => {
       const overlayProps = VOverlay.filterProps(props);
       const hasContent = !!(slots.default || slots.text || props.text);
-      return __mf_32(VOverlay, __mf_38({
+      return __mf_33(VOverlay, __mf_39({
         "ref": overlay,
         "class": ['v-snackbar', {
           'v-snackbar--active': isActive.value,
@@ -23635,7 +23636,7 @@ const VSnackbar = genericComponent()({
       }, overlayProps, {
         "modelValue": isActive.value,
         "onUpdate:modelValue": $event => isActive.value = $event,
-        "contentProps": __mf_38({
+        "contentProps": __mf_39({
           class: ['v-snackbar__wrapper', themeClasses.value, colorClasses.value, roundedClasses.value, variantClasses.value],
           style: [colorStyles.value],
           onPointerenter,
@@ -23650,20 +23651,20 @@ const VSnackbar = genericComponent()({
         "onTouchend": onTouchend,
         "onAfterLeave": onAfterLeave
       }, scopeId), {
-        default: () => [genOverlays(false, 'v-snackbar'), props.timer && !isHovering.value && __mf_32("div", {
+        default: () => [genOverlays(false, 'v-snackbar'), props.timer && !isHovering.value && __mf_33("div", {
           "key": "timer",
           "class": "v-snackbar__timer"
-        }, [__mf_32(VProgressLinear, {
+        }, [__mf_33(VProgressLinear, {
           "ref": timerRef,
           "color": typeof props.timer === 'string' ? props.timer : 'info',
           "max": props.timeout,
           "model-value": countdown.time.value
-        }, null)]), hasContent && __mf_32("div", {
+        }, null)]), hasContent && __mf_33("div", {
           "key": "content",
           "class": "v-snackbar__content",
           "role": "status",
           "aria-live": "polite"
-        }, [slots.text?.() ?? props.text, slots.default?.()]), slots.actions && __mf_32(VDefaultsProvider, {
+        }, [slots.text?.() ?? props.text, slots.default?.()]), slots.actions && __mf_33(VDefaultsProvider, {
           "defaults": {
             VBtn: {
               variant: 'text',
@@ -23672,7 +23673,7 @@ const VSnackbar = genericComponent()({
             }
           }
         }, {
-          default: () => [__mf_32("div", {
+          default: () => [__mf_33("div", {
             "class": "v-snackbar__actions"
           }, [slots.actions({
             isActive
@@ -23816,57 +23817,57 @@ const VBarline = genericComponent()({
     const offsetX = __mf_27(() => (Math.abs(bars.value[0].x - bars.value[1].x) - lineWidth.value) / 2);
     useRender(() => {
       const gradientData = !props.gradient.slice().length ? [''] : props.gradient.slice().reverse();
-      return __mf_32("svg", {
+      return __mf_33("svg", {
         "display": "block"
-      }, [__mf_32("defs", null, [__mf_32("linearGradient", {
+      }, [__mf_33("defs", null, [__mf_33("linearGradient", {
         "id": id.value,
         "gradientUnits": "userSpaceOnUse",
         "x1": props.gradientDirection === 'left' ? '100%' : '0',
         "y1": props.gradientDirection === 'top' ? '100%' : '0',
         "x2": props.gradientDirection === 'right' ? '100%' : '0',
         "y2": props.gradientDirection === 'bottom' ? '100%' : '0'
-      }, [gradientData.map((color, index) => __mf_32("stop", {
+      }, [gradientData.map((color, index) => __mf_33("stop", {
         "offset": index / Math.max(gradientData.length - 1, 1),
         "stop-color": color || 'currentColor'
-      }, null))])]), __mf_32("clipPath", {
+      }, null))])]), __mf_33("clipPath", {
         "id": `${id.value}-clip`
-      }, [bars.value.map(item => __mf_32("rect", {
+      }, [bars.value.map(item => __mf_33("rect", {
         "x": item.x + offsetX.value,
         "y": item.y,
         "width": lineWidth.value,
         "height": item.height,
         "rx": typeof props.smooth === 'number' ? props.smooth : props.smooth ? 2 : 0,
         "ry": typeof props.smooth === 'number' ? props.smooth : props.smooth ? 2 : 0
-      }, [props.autoDraw && __mf_32(__mf_23, null, [__mf_32("animate", {
+      }, [props.autoDraw && __mf_33(__mf_23, null, [__mf_33("animate", {
         "attributeName": "y",
         "from": item.y + item.height,
         "to": item.y,
         "dur": `${autoDrawDuration.value}ms`,
         "fill": "freeze"
-      }, null), __mf_32("animate", {
+      }, null), __mf_33("animate", {
         "attributeName": "height",
         "from": "0",
         "to": item.height,
         "dur": `${autoDrawDuration.value}ms`,
         "fill": "freeze"
-      }, null)])]))]), hasLabels.value && __mf_32("g", {
+      }, null)])]))]), hasLabels.value && __mf_33("g", {
         "key": "labels",
         "style": {
           textAnchor: 'middle',
           dominantBaseline: 'mathematical',
           fill: 'currentColor'
         }
-      }, [parsedLabels.value.map((item, i) => __mf_32("text", {
+      }, [parsedLabels.value.map((item, i) => __mf_33("text", {
         "x": item.x + offsetX.value + lineWidth.value / 2,
         "y": parseInt(props.height, 10) - 2 + (parseInt(props.labelSize, 10) || 7 * 0.75),
         "font-size": Number(props.labelSize) || 7
       }, [slots.label?.({
         index: i,
         value: item.value
-      }) ?? item.value]))]), __mf_32("g", {
+      }) ?? item.value]))]), __mf_33("g", {
         "clip-path": `url(#${id.value}-clip)`,
         "fill": `url(#${id.value})`
-      }, [__mf_32("rect", {
+      }, [__mf_33("rect", {
         "x": 0,
         "y": 0,
         "width": Math.max(props.modelValue.length * lineWidth.value, Number(props.width)),
@@ -24006,8 +24007,8 @@ const VTrendline = genericComponent()({
       }
       return labels;
     });
-    __mf_55(() => props.modelValue, async () => {
-      await __mf_39();
+    __mf_56(() => props.modelValue, async () => {
+      await __mf_40();
       if (!props.autoDraw || !path.value) return;
       const pathRef = path.value;
       const length = pathRef.getTotalLength();
@@ -24040,39 +24041,39 @@ const VTrendline = genericComponent()({
     }
     useRender(() => {
       const gradientData = !props.gradient.slice().length ? [''] : props.gradient.slice().reverse();
-      return __mf_32("svg", {
+      return __mf_33("svg", {
         "display": "block",
         "stroke-width": parseFloat(props.lineWidth) ?? 4
-      }, [__mf_32("defs", null, [__mf_32("linearGradient", {
+      }, [__mf_33("defs", null, [__mf_33("linearGradient", {
         "id": id.value,
         "gradientUnits": "userSpaceOnUse",
         "x1": props.gradientDirection === 'left' ? '100%' : '0',
         "y1": props.gradientDirection === 'top' ? '100%' : '0',
         "x2": props.gradientDirection === 'right' ? '100%' : '0',
         "y2": props.gradientDirection === 'bottom' ? '100%' : '0'
-      }, [gradientData.map((color, index) => __mf_32("stop", {
+      }, [gradientData.map((color, index) => __mf_33("stop", {
         "offset": index / Math.max(gradientData.length - 1, 1),
         "stop-color": color || 'currentColor'
-      }, null))])]), hasLabels.value && __mf_32("g", {
+      }, null))])]), hasLabels.value && __mf_33("g", {
         "key": "labels",
         "style": {
           textAnchor: 'middle',
           dominantBaseline: 'mathematical',
           fill: 'currentColor'
         }
-      }, [parsedLabels.value.map((item, i) => __mf_32("text", {
+      }, [parsedLabels.value.map((item, i) => __mf_33("text", {
         "x": item.x + lineWidth.value / 2 + lineWidth.value / 2,
         "y": parseInt(props.height, 10) - 4 + (parseInt(props.labelSize, 10) || 7 * 0.75),
         "font-size": Number(props.labelSize) || 7
       }, [slots.label?.({
         index: i,
         value: item.value
-      }) ?? item.value]))]), __mf_32("path", {
+      }) ?? item.value]))]), __mf_33("path", {
         "ref": path,
         "d": genPath$1(props.fill),
         "fill": props.fill ? `url(#${id.value})` : 'none',
         "stroke": props.fill ? 'none' : `url(#${id.value})`
-      }, null), props.fill && __mf_32("path", {
+      }, null), props.fill && __mf_33("path", {
         "d": genPath$1(false),
         "fill": "none",
         "stroke": props.color ?? props.gradient?.[0]
@@ -24113,7 +24114,7 @@ const VSparkline = genericComponent()({
     useRender(() => {
       const Tag = props.type === 'trend' ? VTrendline : VBarline;
       const lineProps = props.type === 'trend' ? VTrendline.filterProps(props) : VBarline.filterProps(props);
-      return __mf_32(Tag, __mf_38({
+      return __mf_33(Tag, __mf_39({
         "key": props.type,
         "class": textColorClasses.value,
         "style": textColorStyles.value,
@@ -24155,7 +24156,7 @@ const VSpeedDial = genericComponent()({
     }));
     useRender(() => {
       const menuProps = VMenu.filterProps(props);
-      return __mf_32(VMenu, __mf_38(menuProps, {
+      return __mf_33(VMenu, __mf_39(menuProps, {
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
         "class": props.class,
@@ -24166,14 +24167,14 @@ const VSpeedDial = genericComponent()({
         "transition": "fade-transition"
       }), {
         ...slots,
-        default: slotProps => __mf_32(VDefaultsProvider, {
+        default: slotProps => __mf_33(VDefaultsProvider, {
           "defaults": {
             VBtn: {
               size: 'small'
             }
           }
         }, {
-          default: () => [__mf_32(MaybeTransition, {
+          default: () => [__mf_33(MaybeTransition, {
             "appear": true,
             "group": true,
             "transition": props.transition
@@ -24234,9 +24235,9 @@ const VStepperActions = genericComponent()({
       const nextSlotProps = {
         onClick: onClickNext
       };
-      return __mf_32("div", {
+      return __mf_33("div", {
         "class": "v-stepper-actions"
-      }, [__mf_32(VDefaultsProvider, {
+      }, [__mf_33(VDefaultsProvider, {
         "defaults": {
           VBtn: {
             disabled: ['prev', true].includes(props.disabled),
@@ -24247,8 +24248,8 @@ const VStepperActions = genericComponent()({
       }, {
         default: () => [slots.prev?.({
           props: prevSlotProps
-        }) ?? __mf_32(VBtn, prevSlotProps, null)]
-      }), __mf_32(VDefaultsProvider, {
+        }) ?? __mf_33(VBtn, prevSlotProps, null)]
+      }), __mf_33(VDefaultsProvider, {
         "defaults": {
           VBtn: {
             color: props.color,
@@ -24260,7 +24261,7 @@ const VStepperActions = genericComponent()({
       }, {
         default: () => [slots.next?.({
           props: nextSlotProps
-        }) ?? __mf_32(VBtn, nextSlotProps, null)]
+        }) ?? __mf_33(VBtn, nextSlotProps, null)]
       })]);
     });
     return {};
@@ -24345,7 +24346,7 @@ const VStepperItem = genericComponent()({
       function onClick() {
         group?.toggle();
       }
-      return __mf_58(__mf_32("button", {
+      return __mf_59(__mf_33("button", {
         "class": ['v-stepper-item', {
           'v-stepper-item--complete': hasCompleted.value,
           'v-stepper-item--disabled': props.disabled,
@@ -24353,24 +24354,24 @@ const VStepperItem = genericComponent()({
         }, group?.selectedClass.value],
         "disabled": !props.editable,
         "onClick": onClick
-      }, [isClickable.value && genOverlays(true, 'v-stepper-item'), __mf_32(VAvatar, {
+      }, [isClickable.value && genOverlays(true, 'v-stepper-item'), __mf_33(VAvatar, {
         "key": "stepper-avatar",
         "class": "v-stepper-item__avatar",
         "color": hasColor ? props.color : undefined,
         "size": 24
       }, {
-        default: () => [slots.icon?.(slotProps.value) ?? (icon.value ? __mf_32(VIcon, {
+        default: () => [slots.icon?.(slotProps.value) ?? (icon.value ? __mf_33(VIcon, {
           "icon": icon.value
         }, null) : step.value)]
-      }), __mf_32("div", {
+      }), __mf_33("div", {
         "class": "v-stepper-item__content"
-      }, [hasTitle && __mf_32("div", {
+      }, [hasTitle && __mf_33("div", {
         "key": "title",
         "class": "v-stepper-item__title"
-      }, [slots.title?.(slotProps.value) ?? props.title]), hasSubtitle && __mf_32("div", {
+      }, [slots.title?.(slotProps.value) ?? props.title]), hasSubtitle && __mf_33("div", {
         "key": "subtitle",
         "class": "v-stepper-item__subtitle"
-      }, [slots.subtitle?.(slotProps.value) ?? props.subtitle]), slots.default?.(slotProps.value)])]), [[__mf_52("ripple"), props.ripple && props.editable, null]]);
+      }, [slots.subtitle?.(slotProps.value) ?? props.subtitle]), slots.default?.(slotProps.value)])]), [[__mf_53("ripple"), props.ripple && props.editable, null]]);
     });
     return {};
   }
@@ -24389,7 +24390,7 @@ const VStepperWindow = genericComponent()({
     let {
       slots
     } = _ref;
-    const group = __mf_36(VStepperSymbol, null);
+    const group = __mf_37(VStepperSymbol, null);
     const _model = useProxiedModel(props, 'modelValue');
     const model = __mf_27({
       get() {
@@ -24407,7 +24408,7 @@ const VStepperWindow = genericComponent()({
     });
     useRender(() => {
       const windowProps = VWindow.filterProps(props);
-      return __mf_32(VWindow, __mf_38({
+      return __mf_33(VWindow, __mf_39({
         "_as": "VStepperWindow"
       }, windowProps, {
         "modelValue": model.value,
@@ -24434,7 +24435,7 @@ const VStepperWindowItem = genericComponent()({
     } = _ref;
     useRender(() => {
       const windowItemProps = VWindowItem.filterProps(props);
-      return __mf_32(VWindowItem, __mf_38({
+      return __mf_33(VWindowItem, __mf_39({
         "_as": "VStepperWindowItem"
       }, windowItemProps, {
         "class": ['v-stepper-window-item', props.class],
@@ -24546,7 +24547,7 @@ const VStepper = genericComponent()({
       const hasHeader = !!(slots.header || props.items.length);
       const hasWindow = props.items.length > 0;
       const hasActions = !props.hideActions && !!(hasWindow || slots.actions);
-      return __mf_32(VSheet, __mf_38(sheetProps, {
+      return __mf_33(VSheet, __mf_39(sheetProps, {
         "color": props.bgColor,
         "class": ['v-stepper', {
           'v-stepper--alt-labels': props.altLabels,
@@ -24556,7 +24557,7 @@ const VStepper = genericComponent()({
         }, displayClasses.value, props.class],
         "style": props.style
       }), {
-        default: () => [hasHeader && __mf_32(VStepperHeader, {
+        default: () => [hasHeader && __mf_33(VStepperHeader, {
           "key": "stepper-header"
         }, {
           default: () => [items.value.map((_ref2, index) => {
@@ -24564,17 +24565,17 @@ const VStepper = genericComponent()({
               raw,
               ...item
             } = _ref2;
-            return __mf_32(__mf_23, null, [!!index && __mf_32(VDivider, null, null), __mf_32(VStepperItem, item, {
+            return __mf_33(__mf_23, null, [!!index && __mf_33(VDivider, null, null), __mf_33(VStepperItem, item, {
               default: slots[`header-item.${item.value}`] ?? slots.header,
               icon: slots.icon,
               title: slots.title,
               subtitle: slots.subtitle
             })]);
           })]
-        }), hasWindow && __mf_32(VStepperWindow, {
+        }), hasWindow && __mf_33(VStepperWindow, {
           "key": "stepper-window"
         }, {
-          default: () => [items.value.map(item => __mf_32(VStepperWindowItem, {
+          default: () => [items.value.map(item => __mf_33(VStepperWindowItem, {
             "value": item.value
           }, {
             default: () => slots[`item.${item.value}`]?.(item) ?? slots.item?.(item)
@@ -24585,7 +24586,7 @@ const VStepper = genericComponent()({
         }), hasActions && (slots.actions?.({
           next,
           prev
-        }) ?? __mf_32(VStepperActions, {
+        }) ?? __mf_33(VStepperActions, {
           "key": "stepper-actions",
           "onClick:prev": prev,
           "onClick:next": next
@@ -24655,7 +24656,7 @@ const VSwitch = genericComponent()({
       const [rootAttrs, controlAttrs] = filterInputAttrs(attrs);
       const inputProps = VInput.filterProps(props);
       const controlProps = VSelectionControl.filterProps(props);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "class": ['v-switch', {
           'v-switch--flat': props.flat
         }, {
@@ -24683,7 +24684,7 @@ const VSwitch = genericComponent()({
             model,
             isValid
           };
-          return __mf_32(VSelectionControl, __mf_38({
+          return __mf_33(VSelectionControl, __mf_39({
             "ref": control
           }, controlProps, {
             "modelValue": model.value,
@@ -24703,14 +24704,14 @@ const VSwitch = genericComponent()({
                 backgroundColorClasses,
                 backgroundColorStyles
               } = _ref3;
-              return __mf_32("div", {
+              return __mf_33("div", {
                 "class": ['v-switch__track', !isForcedColorsModeActive ? backgroundColorClasses.value : undefined],
                 "style": backgroundColorStyles.value,
                 "onClick": onTrackClick
-              }, [slots['track-true'] && __mf_32("div", {
+              }, [slots['track-true'] && __mf_33("div", {
                 "key": "prepend",
                 "class": "v-switch__track-true"
-              }, [slots['track-true'](slotProps)]), slots['track-false'] && __mf_32("div", {
+              }, [slots['track-true'](slotProps)]), slots['track-false'] && __mf_33("div", {
                 "key": "append",
                 "class": "v-switch__track-false"
               }, [slots['track-false'](slotProps)])]);
@@ -24722,12 +24723,12 @@ const VSwitch = genericComponent()({
                 backgroundColorClasses,
                 backgroundColorStyles
               } = _ref4;
-              return __mf_32(__mf_23, null, [inputNode, __mf_32("div", {
+              return __mf_33(__mf_23, null, [inputNode, __mf_33("div", {
                 "class": ['v-switch__thumb', {
                   'v-switch__thumb--filled': icon || props.loading
                 }, props.inset || isForcedColorsModeActive ? undefined : backgroundColorClasses.value],
                 "style": props.inset ? undefined : backgroundColorStyles.value
-              }, [slots.thumb ? __mf_32(VDefaultsProvider, {
+              }, [slots.thumb ? __mf_33(VDefaultsProvider, {
                 "defaults": {
                   VIcon: {
                     icon,
@@ -24739,17 +24740,17 @@ const VSwitch = genericComponent()({
                   ...slotProps,
                   icon
                 })]
-              }) : __mf_32(VScaleTransition, null, {
-                default: () => [!props.loading ? icon && __mf_32(VIcon, {
+              }) : __mf_33(VScaleTransition, null, {
+                default: () => [!props.loading ? icon && __mf_33(VIcon, {
                   "key": String(icon),
                   "icon": icon,
                   "size": "x-small"
-                }, null) : __mf_32(LoaderSlot, {
+                }, null) : __mf_33(LoaderSlot, {
                   "name": "v-switch",
                   "active": true,
                   "color": isValid.value === false ? undefined : loaderColor.value
                 }, {
-                  default: slotProps => slots.loader ? slots.loader(slotProps) : __mf_32(VProgressCircular, {
+                  default: slotProps => slots.loader ? slots.loader(slotProps) : __mf_33(VProgressCircular, {
                     "active": slotProps.isActive,
                     "color": slotProps.color,
                     "indeterminate": true,
@@ -24813,7 +24814,7 @@ const VSystemBar = genericComponent()({
       active: __mf_27(() => true),
       absolute: __mf_16(props, 'absolute')
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-system-bar', {
         'v-system-bar--window': props.window
       }, themeClasses.value, backgroundColorClasses.value, elevationClasses.value, roundedClasses.value, props.class],
@@ -24891,7 +24892,7 @@ const VTab = genericComponent()({
     }
     useRender(() => {
       const btnProps = VBtn.filterProps(props);
-      return __mf_32(VBtn, __mf_38({
+      return __mf_33(VBtn, __mf_39({
         "symbol": VTabsSymbol,
         "ref": rootEl,
         "class": ['v-tab', props.class],
@@ -24906,7 +24907,7 @@ const VTab = genericComponent()({
         "onGroup:selected": updateSlider
       }), {
         ...slots,
-        default: () => __mf_32(__mf_23, null, [slots.default?.() ?? props.text, !props.hideSlider && __mf_32("div", {
+        default: () => __mf_33(__mf_23, null, [slots.default?.() ?? props.text, !props.hideSlider && __mf_33("div", {
           "ref": sliderEl,
           "class": ['v-tab__slider', sliderColorClasses.value],
           "style": sliderColorStyles.value
@@ -24930,7 +24931,7 @@ const VTabsWindow = genericComponent()({
     let {
       slots
     } = _ref;
-    const group = __mf_36(VTabsSymbol, null);
+    const group = __mf_37(VTabsSymbol, null);
     const _model = useProxiedModel(props, 'modelValue');
     const model = __mf_27({
       get() {
@@ -24948,7 +24949,7 @@ const VTabsWindow = genericComponent()({
     });
     useRender(() => {
       const windowProps = VWindow.filterProps(props);
-      return __mf_32(VWindow, __mf_38({
+      return __mf_33(VWindow, __mf_39({
         "_as": "VTabsWindow"
       }, windowProps, {
         "modelValue": model.value,
@@ -24975,7 +24976,7 @@ const VTabsWindowItem = genericComponent()({
     } = _ref;
     useRender(() => {
       const windowItemProps = VWindowItem.filterProps(props);
-      return __mf_32(VWindowItem, __mf_38({
+      return __mf_33(VWindowItem, __mf_39({
         "_as": "VTabsWindowItem"
       }, windowItemProps, {
         "class": ['v-tabs-window-item', props.class],
@@ -25059,7 +25060,7 @@ const VTabs = genericComponent()({
     useRender(() => {
       const slideGroupProps = VSlideGroup.filterProps(props);
       const hasWindow = !!(slots.window || props.items.length > 0);
-      return __mf_32(__mf_23, null, [__mf_32(VSlideGroup, __mf_38(slideGroupProps, {
+      return __mf_33(__mf_23, null, [__mf_33(VSlideGroup, __mf_39(slideGroupProps, {
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
         "class": ['v-tabs', `v-tabs--${props.direction}`, `v-tabs--align-tabs-${props.alignTabs}`, {
@@ -25075,7 +25076,7 @@ const VTabs = genericComponent()({
       }, scopeId, attrs), {
         default: () => [slots.default?.() ?? items.value.map(item => slots.tab?.({
           item
-        }) ?? __mf_32(VTab, __mf_38(item, {
+        }) ?? __mf_33(VTab, __mf_39(item, {
           "key": item.text,
           "value": item.value
         }), {
@@ -25083,14 +25084,14 @@ const VTabs = genericComponent()({
             item
           }) : undefined
         }))]
-      }), hasWindow && __mf_32(VTabsWindow, __mf_38({
+      }), hasWindow && __mf_33(VTabsWindow, __mf_39({
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
         "key": "tabs-window"
       }, scopeId), {
         default: () => [items.value.map(item => slots.item?.({
           item
-        }) ?? __mf_32(VTabsWindowItem, {
+        }) ?? __mf_33(VTabsWindowItem, {
           "value": item.value
         }, {
           default: () => slots[`item.${item.value}`]?.({
@@ -25185,7 +25186,7 @@ const VTextarea = genericComponent()({
     function onClear(e) {
       e.stopPropagation();
       onFocus();
-      __mf_39(() => {
+      __mf_40(() => {
         model.value = '';
         callEvent(props['onClick:clear'], e);
       });
@@ -25195,7 +25196,7 @@ const VTextarea = genericComponent()({
       model.value = el.value;
       if (props.modelModifiers?.trim) {
         const caretPosition = [el.selectionStart, el.selectionEnd];
-        __mf_39(() => {
+        __mf_40(() => {
           el.selectionStart = caretPosition[0];
           el.selectionEnd = caretPosition[1];
         });
@@ -25204,12 +25205,12 @@ const VTextarea = genericComponent()({
     const sizerRef = __mf_13();
     const rows = __mf_13(+props.rows);
     const isPlainOrUnderlined = __mf_27(() => ['plain', 'underlined'].includes(props.variant));
-    __mf_56(() => {
+    __mf_57(() => {
       if (!props.autoGrow) rows.value = +props.rows;
     });
     function calculateInputHeight() {
       if (!props.autoGrow) return;
-      __mf_39(() => {
+      __mf_40(() => {
         if (!sizerRef.value || !vFieldRef.value) return;
         const style = getComputedStyle(sizerRef.value);
         const fieldStyle = getComputedStyle(vFieldRef.value.$el);
@@ -25223,13 +25224,13 @@ const VTextarea = genericComponent()({
         controlHeight.value = convertToUnit(newHeight);
       });
     }
-    __mf_45(calculateInputHeight);
-    __mf_55(model, calculateInputHeight);
-    __mf_55(() => props.rows, calculateInputHeight);
-    __mf_55(() => props.maxRows, calculateInputHeight);
-    __mf_55(() => props.density, calculateInputHeight);
+    __mf_46(calculateInputHeight);
+    __mf_56(model, calculateInputHeight);
+    __mf_56(() => props.rows, calculateInputHeight);
+    __mf_56(() => props.maxRows, calculateInputHeight);
+    __mf_56(() => props.density, calculateInputHeight);
     let observer;
-    __mf_55(sizerRef, val => {
+    __mf_56(sizerRef, val => {
       if (val) {
         observer = new ResizeObserver(calculateInputHeight);
         observer.observe(sizerRef.value);
@@ -25237,7 +25238,7 @@ const VTextarea = genericComponent()({
         observer?.disconnect();
       }
     });
-    __mf_42(() => {
+    __mf_43(() => {
       observer?.disconnect();
     });
     useRender(() => {
@@ -25249,7 +25250,7 @@ const VTextarea = genericComponent()({
         ...inputProps
       } = VInput.filterProps(props);
       const fieldProps = filterFieldProps(props);
-      return __mf_32(VInput, __mf_38({
+      return __mf_33(VInput, __mf_39({
         "ref": vInputRef,
         "modelValue": model.value,
         "onUpdate:modelValue": $event => model.value = $event,
@@ -25276,7 +25277,7 @@ const VTextarea = genericComponent()({
             isReadonly,
             isValid
           } = _ref2;
-          return __mf_32(VField, __mf_38({
+          return __mf_33(VField, __mf_39({
             "ref": vFieldRef,
             "style": {
               '--v-textarea-control-height': controlHeight.value
@@ -25303,9 +25304,9 @@ const VTextarea = genericComponent()({
                   ...slotProps
                 }
               } = _ref3;
-              return __mf_32(__mf_23, null, [props.prefix && __mf_32("span", {
+              return __mf_33(__mf_23, null, [props.prefix && __mf_33("span", {
                 "class": "v-text-field__prefix"
-              }, [props.prefix]), __mf_58(__mf_32("textarea", __mf_38({
+              }, [props.prefix]), __mf_59(__mf_33("textarea", __mf_39({
                 "ref": textareaRef,
                 "class": fieldClass,
                 "value": model.value,
@@ -25318,24 +25319,24 @@ const VTextarea = genericComponent()({
                 "name": props.name,
                 "onFocus": onFocus,
                 "onBlur": blur
-              }, slotProps, inputAttrs), null), [[__mf_52("intersect"), {
+              }, slotProps, inputAttrs), null), [[__mf_53("intersect"), {
                 handler: onIntersect
               }, null, {
                 once: true
-              }]]), props.autoGrow && __mf_58(__mf_32("textarea", {
+              }]]), props.autoGrow && __mf_59(__mf_33("textarea", {
                 "class": [fieldClass, 'v-textarea__sizer'],
                 "id": `${slotProps.id}-sizer`,
                 "onUpdate:modelValue": $event => model.value = $event,
                 "ref": sizerRef,
                 "readonly": true,
                 "aria-hidden": "true"
-              }, null), [[__mf_4, model.value]]), props.suffix && __mf_32("span", {
+              }, null), [[__mf_4, model.value]]), props.suffix && __mf_33("span", {
                 "class": "v-text-field__suffix"
               }, [props.suffix])]);
             }
           });
         },
-        details: hasDetails ? slotProps => __mf_32(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_32(__mf_23, null, [__mf_32("span", null, null), __mf_32(VCounter, {
+        details: hasDetails ? slotProps => __mf_33(__mf_23, null, [slots.details?.(slotProps), hasCounter && __mf_33(__mf_23, null, [__mf_33("span", null, null), __mf_33(VCounter, {
           "active": props.persistentCounter || isFocused.value,
           "value": counterValue.value,
           "max": max.value,
@@ -25365,7 +25366,7 @@ const VThemeProvider = genericComponent()({
     } = provideTheme(props);
     return () => {
       if (!props.withBackground) return slots.default?.();
-      return __mf_32(props.tag, {
+      return __mf_33(props.tag, {
         "class": ['v-theme-provider', themeClasses.value, props.class],
         "style": props.style
       }, {
@@ -25412,27 +25413,27 @@ const VTimelineDivider = genericComponent()({
       backgroundColorClasses: lineColorClasses,
       backgroundColorStyles: lineColorStyles
     } = useBackgroundColor(__mf_16(props, 'lineColor'));
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-timeline-divider', {
         'v-timeline-divider--fill-dot': props.fillDot
       }, props.class],
       "style": props.style
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": ['v-timeline-divider__before', lineColorClasses.value],
       "style": lineColorStyles.value
-    }, null), !props.hideDot && __mf_32("div", {
+    }, null), !props.hideDot && __mf_33("div", {
       "key": "dot",
       "class": ['v-timeline-divider__dot', elevationClasses.value, roundedClasses.value, sizeClasses.value],
       "style": sizeStyles.value
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": ['v-timeline-divider__inner-dot', backgroundColorClasses.value, roundedClasses.value],
       "style": backgroundColorStyles.value
-    }, [!slots.default ? __mf_32(VIcon, {
+    }, [!slots.default ? __mf_33(VIcon, {
       "key": "icon",
       "color": props.iconColor,
       "icon": props.icon,
       "size": props.size
-    }, null) : __mf_32(VDefaultsProvider, {
+    }, null) : __mf_33(VDefaultsProvider, {
       "key": "icon-defaults",
       "disabled": !props.icon,
       "defaults": {
@@ -25442,7 +25443,7 @@ const VTimelineDivider = genericComponent()({
           size: props.size
         }
       }
-    }, slots.default)])]), __mf_32("div", {
+    }, slots.default)])]), __mf_33("div", {
       "class": ['v-timeline-divider__after', lineColorClasses.value],
       "style": lineColorStyles.value
     }, null)]));
@@ -25482,13 +25483,13 @@ const VTimelineItem = genericComponent()({
     } = useDimension(props);
     const dotSize = __mf_14(0);
     const dotRef = __mf_13();
-    __mf_55(dotRef, newValue => {
+    __mf_56(dotRef, newValue => {
       if (!newValue) return;
       dotSize.value = newValue.$el.querySelector('.v-timeline-divider__dot')?.getBoundingClientRect().width ?? 0;
     }, {
       flush: 'post'
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-timeline-item', {
         'v-timeline-item--fill-dot': props.fillDot
       }, props.class],
@@ -25496,10 +25497,10 @@ const VTimelineItem = genericComponent()({
         '--v-timeline-dot-size': convertToUnit(dotSize.value),
         '--v-timeline-line-inset': props.lineInset ? `calc(var(--v-timeline-dot-size) / 2 + ${convertToUnit(props.lineInset)})` : convertToUnit(0)
       }, props.style]
-    }, [__mf_32("div", {
+    }, [__mf_33("div", {
       "class": "v-timeline-item__body",
       "style": dimensionStyles.value
-    }, [slots.default?.()]), __mf_32(VTimelineDivider, {
+    }, [slots.default?.()]), __mf_33(VTimelineDivider, {
       "ref": dotRef,
       "hideDot": props.hideDot,
       "icon": props.icon,
@@ -25511,7 +25512,7 @@ const VTimelineItem = genericComponent()({
       "rounded": props.rounded
     }, {
       default: slots.icon
-    }), props.density !== 'compact' && __mf_32("div", {
+    }), props.density !== 'compact' && __mf_33("div", {
       "class": "v-timeline-item__opposite"
     }, [!props.hideOpposite && slots.opposite?.()])]));
     return {};
@@ -25603,7 +25604,7 @@ const VTimeline = genericComponent()({
           return null;
       }
     });
-    useRender(() => __mf_32(props.tag, {
+    useRender(() => __mf_33(props.tag, {
       "class": ['v-timeline', `v-timeline--${props.direction}`, `v-timeline--align-${props.align}`, `v-timeline--justify-${props.justify}`, truncateClasses.value, {
         'v-timeline--inset-line': !!props.lineInset
       }, themeClasses.value, densityClasses.value, sideClasses.value, rtlClasses.value, props.class],
@@ -25635,7 +25636,7 @@ const VToolbarItems = genericComponent()({
         variant: __mf_16(props, 'variant')
       }
     });
-    useRender(() => __mf_32("div", {
+    useRender(() => __mf_33("div", {
       "class": ['v-toolbar-items', props.class],
       "style": props.style
     }, [slots.default?.()]));
@@ -25688,12 +25689,12 @@ const VTooltip = genericComponent()({
       if (props.transition) return props.transition;
       return isActive.value ? 'scale-transition' : 'fade-transition';
     });
-    const activatorProps = __mf_27(() => __mf_38({
+    const activatorProps = __mf_27(() => __mf_39({
       'aria-describedby': id.value
     }, props.activatorProps));
     useRender(() => {
       const overlayProps = VOverlay.filterProps(props);
-      return __mf_32(VOverlay, __mf_38({
+      return __mf_33(VOverlay, __mf_39({
         "ref": overlay,
         "class": ['v-tooltip', props.class],
         "style": props.style,
@@ -26029,7 +26030,7 @@ const Scroll = {
 
 // Utilities
 function useDirectiveComponent(component, props) {
-  const concreteComponent = typeof component === 'string' ? __mf_51(component) : component;
+  const concreteComponent = typeof component === 'string' ? __mf_52(component) : component;
   const hook = mountComponent(concreteComponent, props);
   return {
     mounted: hook,
@@ -26051,7 +26052,7 @@ function mountComponent(component, props) {
     // If vnode.ctx is the same as the instance, then we're bound to a plain element
     // and need to find the nearest parent component instance to inherit provides from
     const provides = (vnode.ctx === binding.instance.$ ? findComponentParent(vnode, binding.instance.$)?.provides : vnode.ctx?.provides) ?? binding.instance.$.provides;
-    const node = __mf_35(component, __mf_38(_props, value), children);
+    const node = __mf_36(component, __mf_39(_props, value), children);
     node.appContext = Object.assign(Object.create(null), binding.instance.$.appContext, {
       provides
     });
@@ -26477,7 +26478,7 @@ const theme = {
   }
 };
 
-const __mfPromiseGlobalKey = "__mf_init__virtual:mf:__mfe_internal__P115Flow__mf_owner__247737586720625__mf_v__runtimeInit__mf_v__.js__";
+const __mfPromiseGlobalKey = "__mf_init__virtual:mf:__mfe_internal__P115Flow__mf_owner__9228325393399__mf_v__runtimeInit__mf_v__.js__";
 let __mfPromiseState = globalThis[__mfPromiseGlobalKey];
 if (!__mfPromiseState) {
   let initResolve, initReject;
