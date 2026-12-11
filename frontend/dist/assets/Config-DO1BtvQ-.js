@@ -1,4 +1,4 @@
-import { a2 as _export_sfc, _ as __mf_13, g as __mf_11, A as __mf_46, y as __mf_56, a as __mf_52, b as __mf_49, a3 as __mf_30, e as __mf_33, d as __mf_58, f as __mf_32, Z as __mf_21, c as __mf_28, a4 as __mf_29, l as __mf_23, a5 as __mf_51 } from './_plugin-vue_export-helper-B20out9V.js';
+import { a2 as _export_sfc, _ as __mf_13, g as __mf_11, A as __mf_47, y as __mf_57, a as __mf_53, b as __mf_50, a3 as __mf_31, e as __mf_34, d as __mf_59, f as __mf_33, Z as __mf_22, c as __mf_29, a4 as __mf_30, l as __mf_24, a5 as __mf_52 } from './_plugin-vue_export-helper-DXjOwu6T.js';
 
 const _hoisted_1 = { class: "p115-config" };
 const _hoisted_2 = {
@@ -80,8 +80,8 @@ function loadFrom(initial) {
   mappings.value = list.slice(0, 8);
 }
 
-__mf_46(() => loadFrom(props.initialConfig));
-__mf_56(() => props.initialConfig, (v) => loadFrom(v), { deep: true });
+__mf_47(() => loadFrom(props.initialConfig));
+__mf_57(() => props.initialConfig, (v) => loadFrom(v), { deep: true });
 
 function addMapping() {
   if (mappings.value.length < 8) mappings.value.push({ local: '', cloud: '' });
@@ -114,48 +114,48 @@ function saveConfig() {
 }
 
 return (_ctx, _cache) => {
-  const _component_v_icon = __mf_52("v-icon");
-  const _component_v_avatar = __mf_52("v-avatar");
-  const _component_v_card_title = __mf_52("v-card-title");
-  const _component_v_card_subtitle = __mf_52("v-card-subtitle");
-  const _component_v_chip = __mf_52("v-chip");
-  const _component_v_card_item = __mf_52("v-card-item");
-  const _component_v_card = __mf_52("v-card");
-  const _component_v_alert = __mf_52("v-alert");
-  const _component_v_tab = __mf_52("v-tab");
-  const _component_v_tabs = __mf_52("v-tabs");
-  const _component_v_switch = __mf_52("v-switch");
-  const _component_v_col = __mf_52("v-col");
-  const _component_v_row = __mf_52("v-row");
-  const _component_v_text_field = __mf_52("v-text-field");
-  const _component_v_card_text = __mf_52("v-card-text");
-  const _component_v_window_item = __mf_52("v-window-item");
-  const _component_v_combobox = __mf_52("v-combobox");
-  const _component_v_btn = __mf_52("v-btn");
-  const _component_v_window = __mf_52("v-window");
-  const _component_v_spacer = __mf_52("v-spacer");
-  const _component_v_card_actions = __mf_52("v-card-actions");
+  const _component_v_icon = __mf_53("v-icon");
+  const _component_v_avatar = __mf_53("v-avatar");
+  const _component_v_card_title = __mf_53("v-card-title");
+  const _component_v_card_subtitle = __mf_53("v-card-subtitle");
+  const _component_v_chip = __mf_53("v-chip");
+  const _component_v_card_item = __mf_53("v-card-item");
+  const _component_v_card = __mf_53("v-card");
+  const _component_v_alert = __mf_53("v-alert");
+  const _component_v_tab = __mf_53("v-tab");
+  const _component_v_tabs = __mf_53("v-tabs");
+  const _component_v_switch = __mf_53("v-switch");
+  const _component_v_col = __mf_53("v-col");
+  const _component_v_row = __mf_53("v-row");
+  const _component_v_text_field = __mf_53("v-text-field");
+  const _component_v_card_text = __mf_53("v-card-text");
+  const _component_v_window_item = __mf_53("v-window-item");
+  const _component_v_combobox = __mf_53("v-combobox");
+  const _component_v_btn = __mf_53("v-btn");
+  const _component_v_window = __mf_53("v-window");
+  const _component_v_spacer = __mf_53("v-spacer");
+  const _component_v_card_actions = __mf_53("v-card-actions");
 
-  return (__mf_49(), __mf_30("div", _hoisted_1, [
-    __mf_33(_component_v_card, {
+  return (__mf_50(), __mf_31("div", _hoisted_1, [
+    __mf_34(_component_v_card, {
       class: "mb-4",
       variant: "tonal",
       color: "primary"
     }, {
-      default: __mf_58(() => [
-        __mf_33(_component_v_card_item, null, {
-          prepend: __mf_58(() => [
-            __mf_33(_component_v_avatar, {
+      default: __mf_59(() => [
+        __mf_34(_component_v_card_item, null, {
+          prepend: __mf_59(() => [
+            __mf_34(_component_v_avatar, {
               size: "42",
               rounded: ""
             }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_icon, {
+              default: __mf_59(() => [
+                __mf_34(_component_v_icon, {
                   size: "26",
                   color: "primary"
                 }, {
-                  default: __mf_58(() => [...(_cache[22] || (_cache[22] = [
-                    __mf_32("mdi-cloud-sync-outline", -1)
+                  default: __mf_59(() => [...(_cache[22] || (_cache[22] = [
+                    __mf_33("mdi-cloud-sync-outline", -1)
                   ]))]),
                   _: 1
                 })
@@ -163,28 +163,28 @@ return (_ctx, _cache) => {
               _: 1
             })
           ]),
-          append: __mf_58(() => [
-            __mf_33(_component_v_chip, {
+          append: __mf_59(() => [
+            __mf_34(_component_v_chip, {
               color: config.enabled ? 'success' : 'default',
               size: "small",
               variant: "flat"
             }, {
-              default: __mf_58(() => [
-                __mf_32(__mf_21(config.enabled ? '已启用' : '未启用'), 1)
+              default: __mf_59(() => [
+                __mf_33(__mf_22(config.enabled ? '已启用' : '未启用'), 1)
               ]),
               _: 1
             }, 8, ["color"])
           ]),
-          default: __mf_58(() => [
-            __mf_33(_component_v_card_title, { class: "text-body-1 font-weight-bold" }, {
-              default: __mf_58(() => [...(_cache[23] || (_cache[23] = [
-                __mf_32("115 订阅直连", -1)
+          default: __mf_59(() => [
+            __mf_34(_component_v_card_title, { class: "text-body-1 font-weight-bold" }, {
+              default: __mf_59(() => [...(_cache[23] || (_cache[23] = [
+                __mf_33("115 订阅直连", -1)
               ]))]),
               _: 1
             }),
-            __mf_33(_component_v_card_subtitle, { class: "text-caption" }, {
-              default: __mf_58(() => [...(_cache[24] || (_cache[24] = [
-                __mf_32(" 订阅缺集 → 找源 → 转存/离线 → STRM → 刷新媒体库 ", -1)
+            __mf_34(_component_v_card_subtitle, { class: "text-caption" }, {
+              default: __mf_59(() => [...(_cache[24] || (_cache[24] = [
+                __mf_33(" 订阅缺集 → 找源 → 转存/离线 → STRM → 刷新媒体库 ", -1)
               ]))]),
               _: 1
             })
@@ -195,7 +195,7 @@ return (_ctx, _cache) => {
       _: 1
     }),
     (error.value)
-      ? (__mf_49(), __mf_28(_component_v_alert, {
+      ? (__mf_50(), __mf_29(_component_v_alert, {
           key: 0,
           type: "error",
           variant: "tonal",
@@ -203,13 +203,13 @@ return (_ctx, _cache) => {
           closable: "",
           "onClick:close": _cache[0] || (_cache[0] = $event => (error.value = null))
         }, {
-          default: __mf_58(() => [
-            __mf_32(__mf_21(error.value), 1)
+          default: __mf_59(() => [
+            __mf_33(__mf_22(error.value), 1)
           ]),
           _: 1
         }))
-      : __mf_29("", true),
-    __mf_33(_component_v_tabs, {
+      : __mf_30("", true),
+    __mf_34(_component_v_tabs, {
       modelValue: tab.value,
       "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => ((tab).value = $event)),
       color: "primary",
@@ -217,23 +217,23 @@ return (_ctx, _cache) => {
       "show-arrows": "",
       class: "mb-3"
     }, {
-      default: __mf_58(() => [
-        (__mf_49(), __mf_30(__mf_23, null, __mf_51(tabs, (item) => {
-          return __mf_33(_component_v_tab, {
+      default: __mf_59(() => [
+        (__mf_50(), __mf_31(__mf_24, null, __mf_52(tabs, (item) => {
+          return __mf_34(_component_v_tab, {
             key: item.key,
             value: item.key
           }, {
-            default: __mf_58(() => [
-              __mf_33(_component_v_icon, {
+            default: __mf_59(() => [
+              __mf_34(_component_v_icon, {
                 start: "",
                 size: "18"
               }, {
-                default: __mf_58(() => [
-                  __mf_32(__mf_21(item.icon), 1)
+                default: __mf_59(() => [
+                  __mf_33(__mf_22(item.icon), 1)
                 ]),
                 _: 2
               }, 1024),
-              __mf_32(__mf_21(item.title), 1)
+              __mf_33(__mf_22(item.title), 1)
             ]),
             _: 2
           }, 1032, ["value"])
@@ -241,39 +241,39 @@ return (_ctx, _cache) => {
       ]),
       _: 1
     }, 8, ["modelValue"]),
-    __mf_33(_component_v_window, {
+    __mf_34(_component_v_window, {
       modelValue: tab.value,
       "onUpdate:modelValue": _cache[20] || (_cache[20] = $event => ((tab).value = $event))
     }, {
-      default: __mf_58(() => [
-        __mf_33(_component_v_window_item, { value: "basic" }, {
-          default: __mf_58(() => [
-            __mf_33(_component_v_card, {
+      default: __mf_59(() => [
+        __mf_34(_component_v_window_item, { value: "basic" }, {
+          default: __mf_59(() => [
+            __mf_34(_component_v_card, {
               variant: "outlined",
               class: "mb-3"
             }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_card_item, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_card_title, { class: "text-subtitle-1" }, {
-                      default: __mf_58(() => [...(_cache[25] || (_cache[25] = [
-                        __mf_32("运行设置", -1)
+              default: __mf_59(() => [
+                __mf_34(_component_v_card_item, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_card_title, { class: "text-subtitle-1" }, {
+                      default: __mf_59(() => [...(_cache[25] || (_cache[25] = [
+                        __mf_33("运行设置", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                __mf_33(_component_v_card_text, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_row, { dense: "" }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                __mf_34(_component_v_card_text, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_row, { dense: "" }, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_switch, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_switch, {
                               modelValue: config.enabled,
                               "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => ((config.enabled) = $event)),
                               label: "启用插件",
@@ -284,12 +284,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_switch, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_switch, {
                               modelValue: config.dry_run,
                               "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => ((config.dry_run) = $event)),
                               label: "试运行",
@@ -302,12 +302,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_switch, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_switch, {
                               modelValue: config.notify,
                               "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => ((config.notify) = $event)),
                               label: "同步后通知",
@@ -321,17 +321,17 @@ return (_ctx, _cache) => {
                       ]),
                       _: 1
                     }),
-                    __mf_33(_component_v_row, {
+                    __mf_34(_component_v_row, {
                       dense: "",
                       class: "mt-2"
                     }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "6"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.cron,
                               "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => ((config.cron) = $event)),
                               label: "兜底同步周期（Cron）",
@@ -355,34 +355,34 @@ return (_ctx, _cache) => {
           ]),
           _: 1
         }),
-        __mf_33(_component_v_window_item, { value: "search" }, {
-          default: __mf_58(() => [
-            __mf_33(_component_v_card, {
+        __mf_34(_component_v_window_item, { value: "search" }, {
+          default: __mf_59(() => [
+            __mf_34(_component_v_card, {
               variant: "outlined",
               class: "mb-3"
             }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_card_item, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_card_title, { class: "text-subtitle-1" }, {
-                      default: __mf_58(() => [...(_cache[26] || (_cache[26] = [
-                        __mf_32("网盘搜索（pansou）", -1)
+              default: __mf_59(() => [
+                __mf_34(_component_v_card_item, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_card_title, { class: "text-subtitle-1" }, {
+                      default: __mf_59(() => [...(_cache[26] || (_cache[26] = [
+                        __mf_33("网盘搜索（pansou）", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                __mf_33(_component_v_card_text, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_row, { dense: "" }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                __mf_34(_component_v_card_text, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_row, { dense: "" }, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "8"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.pansou_url,
                               "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => ((config.pansou_url) = $event)),
                               label: "搜索地址 *",
@@ -395,12 +395,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "6",
                           md: "2"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.pansou_result_limit,
                               "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => ((config.pansou_result_limit) = $event)),
                               modelModifiers: { number: true },
@@ -412,12 +412,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "6",
                           md: "2"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.pansou_timeout,
                               "onUpdate:modelValue": _cache[8] || (_cache[8] = $event => ((config.pansou_timeout) = $event)),
                               modelModifiers: { number: true },
@@ -432,17 +432,17 @@ return (_ctx, _cache) => {
                       ]),
                       _: 1
                     }),
-                    __mf_33(_component_v_row, {
+                    __mf_34(_component_v_row, {
                       dense: "",
                       class: "mt-2"
                     }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "6"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_combobox, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_combobox, {
                               modelValue: config.pansou_channels,
                               "onUpdate:modelValue": _cache[9] || (_cache[9] = $event => ((config.pansou_channels) = $event)),
                               label: "频道白名单",
@@ -458,12 +458,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "6"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_combobox, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_combobox, {
                               modelValue: config.quality_prefer,
                               "onUpdate:modelValue": _cache[10] || (_cache[10] = $event => ((config.quality_prefer) = $event)),
                               label: "画质偏好",
@@ -483,14 +483,14 @@ return (_ctx, _cache) => {
                       ]),
                       _: 1
                     }),
-                    __mf_33(_component_v_row, {
+                    __mf_34(_component_v_row, {
                       dense: "",
                       class: "mt-2"
                     }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, { cols: "12" }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_switch, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, { cols: "12" }, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_switch, {
                               modelValue: config.strict_quality,
                               "onUpdate:modelValue": _cache[11] || (_cache[11] = $event => ((config.strict_quality) = $event)),
                               label: "画质不降级",
@@ -515,31 +515,31 @@ return (_ctx, _cache) => {
           ]),
           _: 1
         }),
-        __mf_33(_component_v_window_item, { value: "netdisk" }, {
-          default: __mf_58(() => [
-            __mf_33(_component_v_card, {
+        __mf_34(_component_v_window_item, { value: "netdisk" }, {
+          default: __mf_59(() => [
+            __mf_34(_component_v_card, {
               variant: "outlined",
               class: "mb-3"
             }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_card_item, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_card_title, { class: "text-subtitle-1" }, {
-                      default: __mf_58(() => [...(_cache[27] || (_cache[27] = [
-                        __mf_32("115 账号与转存", -1)
+              default: __mf_59(() => [
+                __mf_34(_component_v_card_item, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_card_title, { class: "text-subtitle-1" }, {
+                      default: __mf_59(() => [...(_cache[27] || (_cache[27] = [
+                        __mf_33("115 账号与转存", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                __mf_33(_component_v_card_text, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_row, { dense: "" }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, { cols: "12" }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                __mf_34(_component_v_card_text, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_row, { dense: "" }, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, { cols: "12" }, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.p115_cookie,
                               "onUpdate:modelValue": _cache[12] || (_cache[12] = $event => ((config.p115_cookie) = $event)),
                               label: "115 Cookie *",
@@ -557,17 +557,17 @@ return (_ctx, _cache) => {
                       ]),
                       _: 1
                     }),
-                    __mf_33(_component_v_row, {
+                    __mf_34(_component_v_row, {
                       dense: "",
                       class: "mt-2"
                     }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "6"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.transfer_root,
                               "onUpdate:modelValue": _cache[14] || (_cache[14] = $event => ((config.transfer_root) = $event)),
                               label: "转存根目录",
@@ -580,12 +580,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "6",
                           md: "3"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.max_transfer_per_run,
                               "onUpdate:modelValue": _cache[15] || (_cache[15] = $event => ((config.max_transfer_per_run) = $event)),
                               modelModifiers: { number: true },
@@ -597,12 +597,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "6",
                           md: "3"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_switch, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_switch, {
                               modelValue: config.enable_offline,
                               "onUpdate:modelValue": _cache[16] || (_cache[16] = $event => ((config.enable_offline) = $event)),
                               label: "无源时离线",
@@ -627,34 +627,34 @@ return (_ctx, _cache) => {
           ]),
           _: 1
         }),
-        __mf_33(_component_v_window_item, { value: "strm" }, {
-          default: __mf_58(() => [
-            __mf_33(_component_v_card, {
+        __mf_34(_component_v_window_item, { value: "strm" }, {
+          default: __mf_59(() => [
+            __mf_34(_component_v_card, {
               variant: "outlined",
               class: "mb-3"
             }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_card_item, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_card_title, { class: "text-subtitle-1" }, {
-                      default: __mf_58(() => [...(_cache[28] || (_cache[28] = [
-                        __mf_32("STRM 与媒体库", -1)
+              default: __mf_59(() => [
+                __mf_34(_component_v_card_item, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_card_title, { class: "text-subtitle-1" }, {
+                      default: __mf_59(() => [...(_cache[28] || (_cache[28] = [
+                        __mf_33("STRM 与媒体库", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                __mf_33(_component_v_card_text, null, {
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_row, { dense: "" }, {
-                      default: __mf_58(() => [
-                        __mf_33(_component_v_col, {
+                __mf_34(_component_v_card_text, null, {
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_row, { dense: "" }, {
+                      default: __mf_59(() => [
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.strm_local_root,
                               "onUpdate:modelValue": _cache[17] || (_cache[17] = $event => ((config.strm_local_root) = $event)),
                               label: "STRM 根目录",
@@ -665,12 +665,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.moviepilot_address,
                               "onUpdate:modelValue": _cache[18] || (_cache[18] = $event => ((config.moviepilot_address) = $event)),
                               label: "MoviePilot 地址 *",
@@ -681,12 +681,12 @@ return (_ctx, _cache) => {
                           ]),
                           _: 1
                         }),
-                        __mf_33(_component_v_col, {
+                        __mf_34(_component_v_col, {
                           cols: "12",
                           md: "4"
                         }, {
-                          default: __mf_58(() => [
-                            __mf_33(_component_v_text_field, {
+                          default: __mf_59(() => [
+                            __mf_34(_component_v_text_field, {
                               modelValue: config.mediaserver_name,
                               "onUpdate:modelValue": _cache[19] || (_cache[19] = $event => ((config.mediaserver_name) = $event)),
                               label: "媒体服务器名称",
@@ -707,19 +707,19 @@ return (_ctx, _cache) => {
               ]),
               _: 1
             }),
-            __mf_33(_component_v_card, { variant: "outlined" }, {
-              default: __mf_58(() => [
-                __mf_33(_component_v_card_item, null, {
-                  prepend: __mf_58(() => [
-                    __mf_33(_component_v_icon, { color: "primary" }, {
-                      default: __mf_58(() => [...(_cache[29] || (_cache[29] = [
-                        __mf_32("mdi-swap-horizontal", -1)
+            __mf_34(_component_v_card, { variant: "outlined" }, {
+              default: __mf_59(() => [
+                __mf_34(_component_v_card_item, null, {
+                  prepend: __mf_59(() => [
+                    __mf_34(_component_v_icon, { color: "primary" }, {
+                      default: __mf_59(() => [...(_cache[29] || (_cache[29] = [
+                        __mf_33("mdi-swap-horizontal", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
-                  append: __mf_58(() => [
-                    __mf_33(_component_v_btn, {
+                  append: __mf_59(() => [
+                    __mf_34(_component_v_btn, {
                       size: "small",
                       variant: "tonal",
                       color: "primary",
@@ -727,43 +727,43 @@ return (_ctx, _cache) => {
                       disabled: mappings.value.length >= 8,
                       onClick: addMapping
                     }, {
-                      default: __mf_58(() => [...(_cache[32] || (_cache[32] = [
-                        __mf_32(" 添加 ", -1)
+                      default: __mf_59(() => [...(_cache[32] || (_cache[32] = [
+                        __mf_33(" 添加 ", -1)
                       ]))]),
                       _: 1
                     }, 8, ["disabled"])
                   ]),
-                  default: __mf_58(() => [
-                    __mf_33(_component_v_card_title, { class: "text-subtitle-1" }, {
-                      default: __mf_58(() => [...(_cache[30] || (_cache[30] = [
-                        __mf_32("路径映射", -1)
+                  default: __mf_59(() => [
+                    __mf_34(_component_v_card_title, { class: "text-subtitle-1" }, {
+                      default: __mf_59(() => [...(_cache[30] || (_cache[30] = [
+                        __mf_33("路径映射", -1)
                       ]))]),
                       _: 1
                     }),
-                    __mf_33(_component_v_card_subtitle, { class: "text-caption" }, {
-                      default: __mf_58(() => [...(_cache[31] || (_cache[31] = [
-                        __mf_32(" 本地目录与 115 目录一一对应，STRM 会写到对应的本地目录 ", -1)
+                    __mf_34(_component_v_card_subtitle, { class: "text-caption" }, {
+                      default: __mf_59(() => [...(_cache[31] || (_cache[31] = [
+                        __mf_33(" 本地目录与 115 目录一一对应，STRM 会写到对应的本地目录 ", -1)
                       ]))]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                __mf_33(_component_v_card_text, null, {
-                  default: __mf_58(() => [
-                    (__mf_49(true), __mf_30(__mf_23, null, __mf_51(mappings.value, (m, i) => {
-                      return (__mf_49(), __mf_28(_component_v_row, {
+                __mf_34(_component_v_card_text, null, {
+                  default: __mf_59(() => [
+                    (__mf_50(true), __mf_31(__mf_24, null, __mf_52(mappings.value, (m, i) => {
+                      return (__mf_50(), __mf_29(_component_v_row, {
                         key: i,
                         align: "center",
                         class: "mb-1"
                       }, {
-                        default: __mf_58(() => [
-                          __mf_33(_component_v_col, {
+                        default: __mf_59(() => [
+                          __mf_34(_component_v_col, {
                             cols: "12",
                             sm: "5"
                           }, {
-                            default: __mf_58(() => [
-                              __mf_33(_component_v_text_field, {
+                            default: __mf_59(() => [
+                              __mf_34(_component_v_text_field, {
                                 modelValue: m.local,
                                 "onUpdate:modelValue": $event => ((m.local) = $event),
                                 label: `本地目录 ${i + 1}`,
@@ -775,27 +775,27 @@ return (_ctx, _cache) => {
                             ]),
                             _: 2
                           }, 1024),
-                          __mf_33(_component_v_col, {
+                          __mf_34(_component_v_col, {
                             cols: "12",
                             sm: "1",
                             class: "text-center"
                           }, {
-                            default: __mf_58(() => [
-                              __mf_33(_component_v_icon, { color: "primary" }, {
-                                default: __mf_58(() => [...(_cache[33] || (_cache[33] = [
-                                  __mf_32("mdi-arrow-left-right-bold", -1)
+                            default: __mf_59(() => [
+                              __mf_34(_component_v_icon, { color: "primary" }, {
+                                default: __mf_59(() => [...(_cache[33] || (_cache[33] = [
+                                  __mf_33("mdi-arrow-left-right-bold", -1)
                                 ]))]),
                                 _: 1
                               })
                             ]),
                             _: 1
                           }),
-                          __mf_33(_component_v_col, {
+                          __mf_34(_component_v_col, {
                             cols: "12",
                             sm: "5"
                           }, {
-                            default: __mf_58(() => [
-                              __mf_33(_component_v_text_field, {
+                            default: __mf_59(() => [
+                              __mf_34(_component_v_text_field, {
                                 modelValue: m.cloud,
                                 "onUpdate:modelValue": $event => ((m.cloud) = $event),
                                 label: `115 目录 ${i + 1}`,
@@ -807,23 +807,23 @@ return (_ctx, _cache) => {
                             ]),
                             _: 2
                           }, 1024),
-                          __mf_33(_component_v_col, {
+                          __mf_34(_component_v_col, {
                             cols: "12",
                             sm: "1",
                             class: "text-right"
                           }, {
-                            default: __mf_58(() => [
-                              __mf_33(_component_v_btn, {
+                            default: __mf_59(() => [
+                              __mf_34(_component_v_btn, {
                                 icon: "",
                                 variant: "text",
                                 color: "error",
                                 size: "small",
                                 onClick: $event => (removeMapping(i))
                               }, {
-                                default: __mf_58(() => [
-                                  __mf_33(_component_v_icon, null, {
-                                    default: __mf_58(() => [...(_cache[34] || (_cache[34] = [
-                                      __mf_32("mdi-delete-outline", -1)
+                                default: __mf_59(() => [
+                                  __mf_34(_component_v_icon, null, {
+                                    default: __mf_59(() => [...(_cache[34] || (_cache[34] = [
+                                      __mf_33("mdi-delete-outline", -1)
                                     ]))]),
                                     _: 1
                                   })
@@ -838,8 +838,8 @@ return (_ctx, _cache) => {
                       }, 1024))
                     }), 128)),
                     (!mappings.value.length)
-                      ? (__mf_49(), __mf_30("div", _hoisted_2, " 还没有映射，点右上角「添加」 "))
-                      : __mf_29("", true)
+                      ? (__mf_50(), __mf_31("div", _hoisted_2, " 还没有映射，点右上角「添加」 "))
+                      : __mf_30("", true)
                   ]),
                   _: 1
                 })
@@ -852,40 +852,40 @@ return (_ctx, _cache) => {
       ]),
       _: 1
     }, 8, ["modelValue"]),
-    __mf_33(_component_v_card, {
+    __mf_34(_component_v_card, {
       class: "mt-4",
       variant: "flat"
     }, {
-      default: __mf_58(() => [
-        __mf_33(_component_v_card_actions, null, {
-          default: __mf_58(() => [
-            __mf_33(_component_v_btn, {
+      default: __mf_59(() => [
+        __mf_34(_component_v_card_actions, null, {
+          default: __mf_59(() => [
+            __mf_34(_component_v_btn, {
               variant: "text",
               onClick: resetConfig
             }, {
-              default: __mf_58(() => [...(_cache[35] || (_cache[35] = [
-                __mf_32("恢复初始值", -1)
+              default: __mf_59(() => [...(_cache[35] || (_cache[35] = [
+                __mf_33("恢复初始值", -1)
               ]))]),
               _: 1
             }),
-            __mf_33(_component_v_spacer),
-            __mf_33(_component_v_btn, {
+            __mf_34(_component_v_spacer),
+            __mf_34(_component_v_btn, {
               variant: "text",
               onClick: _cache[21] || (_cache[21] = $event => (_ctx.$emit('close')))
             }, {
-              default: __mf_58(() => [...(_cache[36] || (_cache[36] = [
-                __mf_32("关闭", -1)
+              default: __mf_59(() => [...(_cache[36] || (_cache[36] = [
+                __mf_33("关闭", -1)
               ]))]),
               _: 1
             }),
-            __mf_33(_component_v_btn, {
+            __mf_34(_component_v_btn, {
               color: "primary",
               variant: "flat",
               loading: saving.value,
               onClick: saveConfig
             }, {
-              default: __mf_58(() => [...(_cache[37] || (_cache[37] = [
-                __mf_32("保存", -1)
+              default: __mf_59(() => [...(_cache[37] || (_cache[37] = [
+                __mf_33("保存", -1)
               ]))]),
               _: 1
             }, 8, ["loading"])
