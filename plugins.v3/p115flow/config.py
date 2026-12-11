@@ -115,7 +115,7 @@ def _textarea(model: str, label: str, hint: str = "") -> dict:
     props = {"model": model, "label": label, "rows": 4, "persistent-hint": True}
     if hint:
         props["hint"] = hint
-    return {"component": "VTextArea", "props": props}
+    return {"component": "VTextarea", "props": props}
 
 
 def _row(*items: dict) -> dict:
