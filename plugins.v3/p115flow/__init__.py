@@ -112,10 +112,20 @@ class P115Flow(_PluginBase):
 
     # ---------- 界面 ----------
 
-    def get_form(self) -> Tuple[List[dict], Dict[str, Any]]:
-        return build_form(dict(DEFAULT_CONFIG)), dict(DEFAULT_CONFIG)
+    @staticmethod
+    def get_render_mode() -> Tuple[str, Optional[str]]:
+        """使用 Vue 远程组件渲染配置页（前端产物在同包 dist/assets 下）。"""
+        return "vue", "dist/assets"
+
+    def get_form(self) -> Tuple[Optional[List[dict]], Dict[str, Any]]:
+        """Vue 模式下返回 (None, 当前配置) 作为组件的 initialConfig。"""
+        return None, dict(self._config)
 
     def get_page(self) -> Optional[List[dict]]:
+        """Vue 模式不使用 Vuetify 页面定义。"""
+        return None
+
+    def _legacy_page(self) -> Optional[List[dict]]:
         if self._store is None:
             return None
         rows = self._store.history(limit=30)
